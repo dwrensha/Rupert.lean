@@ -34,15 +34,16 @@ abbrev outer_rot : Matrix (Fin 3) (Fin 3) ℝ :=
 private
 lemma outer_rot_o3_lemma1 : (star outer_rot_denorm) * outer_rot_denorm = 6 • 1 := by
   (ext i j; fin_cases i, j) <;>
-  · simp only [mul_apply, of_apply, cons_val', star_apply, Fin.sum_univ_three, cons_val]
+  · simp only [Matrix.mul_apply, of_apply, cons_val', star_apply, Fin.sum_univ_three, cons_val]
     norm_num
 
 private
 lemma outer_rot_o3_lemma2 : (outer_rot_denorm) * (star outer_rot_denorm) = 6 • 1 := by
-  (ext i j; fin_cases i, j) <;>
-  · simp only [mul_apply, of_apply, cons_val', star_apply, Fin.sum_univ_three, cons_val]
-    try norm_num
-    try ring_nf
+  ext i j
+  fin_cases i, j <;>
+    simp only [Matrix.mul_apply, of_apply, cons_val', star_apply, Fin.sum_univ_three, cons_val] <;>
+    norm_num <;>
+    ring
 
 lemma two_three_six : √3 * √2 = √6 := by calc √3 * √2
      _ = √(3 * 2) := (Real.sqrt_mul' 3 zero_le_two).symm
@@ -99,7 +100,7 @@ lemma outer_shadow_points_in_shadow : ∀ (i : Fin 8), (1/√6) • (outer_shado
     simp only [ ← proj_xy_linear.map_smul]
     fin_cases w <;>
     simp [matrix_simps, proj_xy, one_div, smul_of, smul_cons, smul_eq_mul, mul_zero, mul_neg, smul_empty,
-      mul_one, cube, Fin.isValue, toLin'_apply,
+      mul_one, cube, Fin.isValue,
       vecHead, vecTail, Nat.succ_eq_add_one, Nat.reduceAdd,
       Function.comp_apply, Fin.succ_zero_eq_one, Fin.succ_one_eq_two,
       add_zero, zero_add, cons_val_zero, cons_val_one,
@@ -354,8 +355,8 @@ lemma nontrivial_rectangle1 : rnn 1 < rpp 1 := by
   field_simp
   norm_num
 
-def closed_mediant : Set ℝ² := closed_rectangle (rnn 0) (rpp 0) (rnn 1) (rpp 1)
-def open_mediant : Set ℝ² := open_rectangle (rnn 0) (rpp 0) (rnn 1) (rpp 1)
+noncomputable def closed_mediant : Set ℝ² := closed_rectangle (rnn 0) (rpp 0) (rnn 1) (rpp 1)
+noncomputable def open_mediant : Set ℝ² := open_rectangle (rnn 0) (rpp 0) (rnn 1) (rpp 1)
 
 lemma rect_fact1 : ![rpp 0, rnn 1] = rpn := by
   have coord0 : rpp 0 = rpn 0 := by
@@ -382,10 +383,11 @@ lemma mediant_sub_hull_outer : Set.range (rect_vertices (rnn 0) (rpp 0) (rnn 1) 
   fin_cases i <;>
   · rw [← hx]
     simp [matrix_simps, rect_vertices, vector_ext, rect_fact1, rect_fact2, Fin.isValue]
-    try apply rnn_in_shadow
-    try apply rpn_in_shadow
-    try apply rnp_in_shadow
-    try apply rpp_in_shadow
+    first
+    | exact rnn_in_shadow
+    | exact rpn_in_shadow
+    | exact rnp_in_shadow
+    | exact rpp_in_shadow
 
 lemma mediant_sub_outer : closed_mediant ⊆ convexHull ℝ outer_shadow := by
   have : Convex ℝ (convexHull ℝ outer_shadow) := by apply convex_convexHull
