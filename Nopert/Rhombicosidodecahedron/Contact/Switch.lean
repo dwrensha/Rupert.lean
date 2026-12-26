@@ -28,7 +28,7 @@ theorem choose {R C : Icosahedral.Sep.Mat} {n m d : V} (hr : R ∈ SO3) (look : 
   have nz : s ≠ 0 := by intro e; simp [e] at sp
   let e := s⁻¹ • alt n m d
   refine ⟨e,?_,?_,bound _ ?_⟩
-  · have p := rupPair_inner_rot 24 (rupPair_inner_halfturn h)
+  · have p := symmetries.rupPair_inner_rot 24 (symmetries.rupPair_inner_halfturn h)
     rw [← Matrix.mul_assoc ZR,half_view hr look,Matrix.mul_assoc R,Matrix.mul_assoc R,
       Matrix.mul_assoc (Q 0 n),Matrix.mul_assoc (cayV d),sym,← Matrix.mul_assoc (cayV d),
       ← Matrix.mul_assoc (Q 0 n),product,Q_cay _ _ (neg_ne_zero.mpr nz),inv_neg,neg_smul,

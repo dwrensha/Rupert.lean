@@ -2,7 +2,7 @@ module
 public import Nopert.DeltoidalHexecontahedron.Support
 public import Nopert.DeltoidalHexecontahedron.Endpoint
 public import Nopert.DeltoidalHexecontahedron.Check
-public import Nopert.DeltoidalHexecontahedron.Moves
+public import Nopert.Icosahedral.Moves
 public import Nopert.Icosahedral.Separation.Gap
 @[expose] public section
 namespace Icosahedral.DH

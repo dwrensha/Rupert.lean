@@ -3,7 +3,7 @@ public import Nopert.Icosahedral.Separation.Geometry
 public import Nopert.Rhombicosidodecahedron.Separation.Check
 public import Nopert.Rhombicosidodecahedron.Support
 public import Nopert.Rhombicosidodecahedron.Endpoint
-public import Nopert.Rhombicosidodecahedron.Moves
+public import Nopert.Icosahedral.Moves
 
 @[expose] public section
 namespace Icosahedral.RID.Sep

@@ -8,7 +8,7 @@ namespace Icosahedral.DH
 open Cayley Cayley.K Cayley.Pack
 
 theorem cover (done : Local.Checked) {b : KBox} (hb : Inv b) (hk : b.chart = 0)
-    (ok : Certified b) : ∀ p ∈ b.pts, GlobalExcluded b.face p := by
+    (ok : Certified b) : ∀ p ∈ b.pts, Polyhedron.GlobalExcluded vertex b.face p := by
   obtain ⟨t,ok⟩ := ok
   induction t generalizing b with
   | split d l r left right =>
@@ -42,7 +42,7 @@ theorem cover (done : Local.Checked) {b : KBox} (hb : Inv b) (hk : b.chart = 0)
 theorem sound (done : Local.Checked) (roots : ∀ f < 6, Certified (globalRoot f)) :
     ¬ IsRupertFinset deltoidalHexecontahedron := by
   apply standard_of_table
-  apply not_rupert_of_roots
+  apply symmetries.not_rupert_of_roots
   intro f hf t ht
   have hb := globalRoot_inv f hf
   exact cover done hb rfl (roots f hf) _ (kpt_mem_pts hb ht)

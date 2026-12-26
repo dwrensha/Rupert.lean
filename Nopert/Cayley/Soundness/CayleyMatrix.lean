@@ -2,7 +2,7 @@ module
 -- Ported from NopertTriakisTetrahedron (Apache-2.0): Noperts/Cayley.lean
 
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
-public import Nopert.Geometry.Projection
+public import Rupert.Coordinates
 
 @[expose] public section
 

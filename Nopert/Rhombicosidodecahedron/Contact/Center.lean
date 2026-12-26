@@ -56,7 +56,7 @@ theorem recenter {p : V} {R : Icosahedral.Sep.Mat} {f : ℕ}
   unfold signed at rp
   split at rp
   · rwa [anchor_eq] at rp
-  · have r := rupPair_inner_rot (inverseIndex 18) rp
+  · have r := symmetries.rupPair_inner_rot (inverseIndex 18) rp
     rw [anchor_neg,rot_inverse,Matrix.mul_assoc R,Matrix.mul_assoc (cayV d),
       Matrix.mul_assoc (base .upper),rot_orthogonal,mul_one] at r
     exact r

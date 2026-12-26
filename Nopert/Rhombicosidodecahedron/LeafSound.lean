@@ -18,7 +18,7 @@ def CornerExcluded (chart face : Nat) (y : Fin 5 → ℝ) : Prop :=
 
 theorem global_domain_leaf (b : KBox) (hc : b.chart = 0) (hb : Inv b) (code : Nat)
     (hok : Packed.domain b code = true)
-    (t : Fin 5 → ℝ) (ht : ∀ i, |t i| ≤ 1) : GlobalExcluded b.face (kpt b t) := by
+    (t : Fin 5 → ℝ) (ht : ∀ i, |t i| ≤ 1) : Polyhedron.GlobalExcluded vertex b.face (kpt b t) := by
   intro _ _ _ _ _ hch hm
   apply False.elim
   apply Packed.domain_sound b code hok hb.hpos t ht hch
@@ -44,7 +44,7 @@ theorem corner_hole_excluded (face : Nat) (p : Fin 5 → ℝ)
     (hroots : ∀ chart < 5, ∀ t : Fin 5 → ℝ, (∀ i, |t i| ≤ 1) →
       CornerExcluded chart face (kpt (cornerRoot face chart) t))
     (hu' : p 0 ≤ 1/16) (hv' : p 1 ≤ 1/16) (hr' : p 4 ≤ 1/16)
-    (hz : |if face < 2 then p 3 else p 2| ≤ 1/16) : GlobalExcluded face p := by
+    (hz : |if face < 2 then p 3 else p 2| ≤ 1/16) : Polyhedron.GlobalExcluded vertex face p := by
   intro hu hv hr hs0 hs1 _ hm
   have hfree : |if face < 2 then p 2 else p 3| ≤ 1 := by
     split_ifs <;> assumption

@@ -66,14 +66,15 @@ theorem local_proof (roots : ∀ f < 4, ∀ j < 5, Certified true (cornerRoot f 
   | gap s a d => exact blocked_gap fit ok
   | domain code => exact blocked_turn fit ok
 
-theorem nonRupert (patches : ∀ b : KBox, ∀ X ∈ b.pts, RID.patch b = true → GlobalExcluded b.face X)
+theorem nonRupert
+    (patches : ∀ b : KBox, ∀ X ∈ b.pts, RID.patch b = true → Polyhedron.GlobalExcluded vertex b.face X)
     (global : ∀ f < 6, Certified false (globalRoot f))
     (corners : ∀ f < 4, ∀ j < 5, Certified true (cornerRoot f j)) : ¬ IsRupertFinset vertices := by
   have hlocal := local_proof corners
-  apply not_rupert_of_roots
+  apply symmetries.not_rupert_of_roots
   intro f hf t ht
   have hb := globalRoot_inv f hf
-  refine cover (fun k i X => k = 0 → GlobalExcluded i X) ?_ hb (global f hf)
+  refine cover (fun k i X => k = 0 → Polyhedron.GlobalExcluded vertex i X) ?_ hb (global f hf)
     _ (kpt_mem_pts hb ht) rfl
   intro c hc tree ns ok X hx hk
   have fit := global_fit hx

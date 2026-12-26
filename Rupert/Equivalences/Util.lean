@@ -7,19 +7,6 @@ public import Rupert.Coordinates
 open Pointwise
 open Matrix
 
-/-- Projecting from ℝ³ to ℝ² is linear -/
-noncomputable
-def proj_xy_linear : ℝ³ →ₗ[ℝ] ℝ² :=
-  {
-   toFun := proj_xy,
-   map_add' := by
-     intro x y;
-     ext i; fin_cases i <;> simp [proj_xy]
-   ,
-   map_smul' := by
-     intro x y; ext i; fin_cases i <;> simp [proj_xy]
-   }
-
 noncomputable
 def rotation_affine (rot : SO3) : ℝ³ →ᵃ[ℝ] ℝ³ := (Matrix.toEuclideanLin rot).toAffineMap
 

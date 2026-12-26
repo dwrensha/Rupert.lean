@@ -143,8 +143,7 @@ theorem reduction (h : IsRupertFinset vertices) :
     ext j; fin_cases j <;> simp [screen_apply,U]
   have hs : ∀ w ∈ shadowAt I, o + w ∈ interior (shadowAt O) := by
     rintro _ ⟨a,ha,rfl⟩
-    have hm := h (show o + proj_xy (I.toEuclideanLin a) ∈ _ from ⟨a,ha,rfl⟩)
-    simpa [shadowAt,screen,Set.image,proj_xy_eq_proj_xyL] using hm
+    exact h ⟨a, ha, rfl⟩
   rw [← reindex I k, hi, ← reindex O g] at hs
   refine ⟨p,q,x,y,z,hq0,hqp,hp1,hx,hy,hz,T 1-p*T 0,T 2-q*T 0,?_⟩
   intro i u v hn

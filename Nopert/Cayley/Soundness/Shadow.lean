@@ -2,6 +2,7 @@ module
 
 public import Nopert.Geometry.CommonCenter
 public import Nopert.Geometry.Vertices.Exact
+public import Rupert.Vertices
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
@@ -35,11 +36,7 @@ def RupPair (Ro Ri : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
   shadow Ri ⊆ interior (shadow Ro)
 
 theorem screen_apply (R : Matrix (Fin 3) (Fin 3) ℝ) (x : ℝ³) :
-    screen R x = !₂[(R *ᵥ x.ofLp) 0, (R *ᵥ x.ofLp) 1] := by
-  ext i
-  fin_cases i <;>
-    simp [screen, proj_xyL, proj_xy_mat, Matrix.toLpLin_apply, Matrix.mulVec, Matrix.vecMul,
-      dotProduct, Fin.sum_univ_three]
+    screen R x = !₂[(R *ᵥ x.ofLp) 0, (R *ᵥ x.ofLp) 1] := rfl
 
 theorem screen_mul (L R : Matrix (Fin 3) (Fin 3) ℝ) (x : ℝ³) :
     screen (L * R) x = screen L (R.toEuclideanLin x) := by
@@ -56,7 +53,7 @@ theorem exists_rupPair (h : IsRupertFinset exactVerts) :
   have hconv : Convex ℝ (shadow Ro) :=
     (convex_convexHull ℝ _).linear_image (screen Ro : ℝ³ →ₗ[ℝ] ℝ²)
   refine common_center (hsym Ri) (interior_preserves_point_sym (hsym Ro)) hconv.interior o ?_
-  simpa [shadow, screen, Set.image, proj_xy_eq_proj_xyL, add_comm] using h
+  simpa only [shadow, Set.image_image, add_comm] using! h
 
 /-- The linear functional `x ↦ w₀ x₀ + w₁ x₁` on the first two coordinates. -/
 def lin (w0 w1 : ℝ) (x : Fin 3 → ℝ) : ℝ := w0 * x 0 + w1 * x 1

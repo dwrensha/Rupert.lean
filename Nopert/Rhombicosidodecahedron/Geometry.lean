@@ -1,7 +1,7 @@
 module
 public import Nopert.Rhombicosidodecahedron.VertexData
 public import Nopert.Icosahedral.Rotations
-public import Nopert.Geometry.PointSym
+public import Nopert.Icosahedral.Shadow
 
 @[expose] public section
 
@@ -11,7 +11,7 @@ open scoped Matrix
 noncomputable def vertex (i : Fin 60) : ℝ³ :=
   WithLp.toLp 2 (fun k => Golden.valHom (vZ i k) / 80)
 
-noncomputable def hull : Set ℝ³ := convexHull ℝ (Set.range vertex)
+abbrev RupPair := Polyhedron.RupPair vertex
 
 noncomputable def vertices : Finset ℝ³ := Finset.univ.image vertex
 
@@ -58,23 +58,9 @@ theorem vertex_antipode (i : Fin 60) : vertex (negativeIndex i) = -vertex i := b
   ext k
   simp [vertex, vertex_negative, Pi.neg_apply, map_neg, neg_div]
 
-theorem hull_pointSym : PointSym hull := by
-  apply hull_preserves_pointsym
-  rintro _ ⟨i, rfl⟩
-  exact ⟨negativeIndex i, vertex_antipode i⟩
-
-theorem rot_hull (i : Fin 60) : (rot i).toEuclideanLin '' hull = hull := by
-  have hsub (j : Fin 60) : (rot j).toEuclideanLin '' Set.range vertex ⊆ Set.range vertex := by
-    rintro _ ⟨_, ⟨k, rfl⟩, rfl⟩
-    exact ⟨actionIndex j k, (rot_vertex j k).symm⟩
-  have himage : (rot i).toEuclideanLin '' Set.range vertex = Set.range vertex := by
-    apply Set.Subset.antisymm (hsub i)
-    intro p hp
-    refine ⟨(rot (inverseIndex i)).toEuclideanLin p, hsub _ ⟨p, hp, rfl⟩, ?_⟩
-    rw [rot_inverse]
-    simp only [Matrix.toLpLin_apply, Matrix.mulVec_mulVec,
-      rot_orthogonal, Matrix.one_mulVec, WithLp.toLp_ofLp]
-  rw [hull, LinearMap.image_convexHull, himage]
+theorem symmetries : Polyhedron.Symmetries vertex :=
+  .of_vertices (fun j => ⟨negativeIndex j, vertex_antipode j⟩)
+    (fun i j => ⟨actionIndex i j, (rot_vertex i j).symm⟩)
 
 end Icosahedral.RID
 

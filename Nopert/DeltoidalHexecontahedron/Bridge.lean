@@ -1,5 +1,5 @@
 module
-public import Nopert.DeltoidalHexecontahedron.RootBoxes
+public import Nopert.Icosahedral.RootBoxes
 public import Nopert.DeltoidalHexecontahedron.Tubes
 public import Nopert.Icosahedral.Contact.Ranges
 
@@ -26,7 +26,7 @@ theorem rotation_has {b : KBox} {p : Fin 5 → ℝ} (hp : p ∈ b.pts)
       Pi.smul_apply,smul_eq_mul] <;> first | exact x | exact y | exact sg
 
 theorem redirect_sound (done : Checked) {b : KBox} {p : Fin 5 → ℝ} {code : Nat}
-    (hp : p ∈ b.pts) (ok : redirect b code = true) : GlobalExcluded b.face p := by
+    (hp : p ∈ b.pts) (ok : redirect b code = true) : Polyhedron.GlobalExcluded vertex b.face p := by
   intro _ _ _ _ _ hc _
   simp only [redirect,Bool.and_eq_true,decide_eq_true_eq] at ok
   obtain ⟨⟨sc,pos⟩,ok⟩ := ok

@@ -35,7 +35,7 @@ theorem kpt_abs_sixteenth (b : KBox) (i : Fin 5)
 theorem holeBounds_sound (b : KBox) (hb : Inv b) (hok : Icosahedral.RID.Sep.hole b = true)
     (hroots : ∀ f < 4, ∀ chart < 5, ∀ t : Fin 5 → ℝ, (∀ i, |t i| ≤ 1) →
       CornerExcluded chart f (kpt (cornerRoot f chart) t))
-    (t : Fin 5 → ℝ) (ht : ∀ i, |t i| ≤ 1) : GlobalExcluded b.face (kpt b t) := by
+    (t : Fin 5 → ℝ) (ht : ∀ i, |t i| ≤ 1) : Polyhedron.GlobalExcluded vertex b.face (kpt b t) := by
   simp only [Icosahedral.RID.Sep.hole, decide_eq_true_eq, Int.ofNat_eq_natCast, Int.natCast_natAbs] at hok
   obtain ⟨_,hf,h0,h1,h4,hz⟩ := hok
   apply corner_hole_excluded b.face (kpt b t) (hroots b.face hf)

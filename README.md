@@ -215,6 +215,11 @@ For a solid with icosahedral symmetry, start with [Icosahedral](Nopert/Icosahedr
   [ChamberOrbit](Nopert/Icosahedral/ChamberOrbit.lean) puts a viewing direction
   in a fundamental chamber and [Reduction](Nopert/Icosahedral/Reduction.lean)
   bounds the Cayley coordinates of a maximal-trace rotation.
+- For a centrally symmetric solid, use `Polyhedron.Symmetries.of_vertices`
+  in [Shadow](Nopert/Icosahedral/Shadow.lean) to verify the symmetries
+  on the vertices. Then `symmetries.not_rupert_of_roots` in
+  [RootBoxes](Nopert/Icosahedral/RootBoxes.lean) reduces the proof to
+  excluding six boxes, one for each face of the cube.
 - [Separation](Nopert/Icosahedral/Separation) gives bounds for separating
   projections using supporting normals. [Contact](Nopert/Icosahedral/Contact)
   supplies interval arithmetic and local coordinate frames for poses

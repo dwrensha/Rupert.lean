@@ -1,6 +1,6 @@
 module
 
-public import Nopert.Geometry.Projection
+public import Rupert.Coordinates
 
 @[expose] public section
 

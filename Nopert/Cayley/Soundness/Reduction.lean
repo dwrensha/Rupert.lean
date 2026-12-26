@@ -102,6 +102,29 @@ theorem outerRot_row2 (u v : ℝ) :
   simp
   refine ⟨?_, ?_, ?_⟩ <;> ring_nf
 
+/-- The viewing direction of a rotation is a unit vector. -/
+theorem view_unit {R : Matrix (Fin 3) (Fin 3) ℝ} (h : R ∈ SO3) :
+    R 2 0 ^ 2 + R 2 1 ^ 2 + R 2 2 ^ 2 = 1 := by
+  simpa [Matrix.mul_apply, Fin.sum_univ_three, pow_two] using
+    congrFun (congrFun (SO3_mul_transpose h) 2) 2
+
+/-- Stereographic coordinates recover the original view on the upper hemisphere. -/
+theorem outerRot_stereographic (n : Fin 3 → ℝ)
+    (h : n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1) (hz : 0 ≤ n 2) :
+    outerRot (n 0 / (1 + n 2)) (n 1 / (1 + n 2)) 2 = n := by
+  let u := n 0 / (1 + n 2)
+  let v := n 1 / (1 + n 2)
+  have hd : 0 < 1 + n 2 := by positivity
+  have hD : 1 + u ^ 2 + v ^ 2 = 2 / (1 + n 2) := by
+    simp only [u, v]; field_simp; nlinarith
+  obtain ⟨r0, r1, r2⟩ := outerRot_row2 u v
+  change outerRot u v 2 = n
+  funext j
+  fin_cases j <;> simp only [Fin.reduceFinMk]
+  · rw [r0, hD]; simp only [u]; field_simp
+  · rw [r1, hD]; simp only [v]; field_simp
+  · rw [r2, hD]; simp only [u, v]; field_simp; nlinarith
+
 /-- Two rotations with the same view (third row) differ by a left factor that fixes the
 z-axis, so the outer rotation of a Rupert pair can be replaced by any rotation with the same
 view. -/
@@ -137,25 +160,15 @@ theorem step_outer {Ro Ri : Matrix (Fin 3) (Fin 3) ℝ}
   have hb : 0 ≤ b := by simp only [b, Ro2]; rw [e1]; exact hk1
   have hab : b ≤ 57 / 128 * a := by simp only [a, b, Ro2]; rw [e0, e1]; exact hk2
   have hc : 0 ≤ c := by simp only [c, Ro2]; rw [e2]; exact hz
-  have hunit : a ^ 2 + b ^ 2 + c ^ 2 = 1 := by
-    have := congrFun (congrFun (SO3_mul_transpose hRo2) 2) 2
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply] at this
-    simp only [a, b, c]; nlinarith
+  have hunit : a ^ 2 + b ^ 2 + c ^ 2 = 1 := view_unit hRo2
   set u := a / (1 + c)
   set v := b / (1 + c)
-  have hc1 : 0 < 1 + c := by linarith
-  have hD : 1 + u ^ 2 + v ^ 2 = 2 / (1 + c) := by
-    simp only [u, v]; field_simp; nlinarith
-  obtain ⟨r0, r1, r2⟩ := outerRot_row2 u v
+  have hc1 : 0 < 1 + c := by positivity
   have hS := outerRot_mem_SO3 u v
-  have h0 : outerRot u v 2 0 = a := by rw [r0, hD]; simp only [u]; field_simp
-  have h1 : outerRot u v 2 1 = b := by rw [r1, hD]; simp only [v]; field_simp
-  have h2' : outerRot u v 2 2 = c := by rw [r2, hD]; simp only [u, v]; field_simp; nlinarith
-  have hrow : ∀ j, outerRot u v 2 j = Ro2 2 j := by
-    intro j; fin_cases j <;> first | exact h0 | exact h1 | exact h2'
+  have hrow : outerRot u v 2 = Ro2 2 := outerRot_stereographic (Ro2 2) hunit hc
   refine ⟨u, v, by positivity, by positivity, ?_, ?_, _,
     Submonoid.mul_mem _ (Submonoid.mul_mem _ hS (SO3_transpose_mem hRo2)) hRi1,
-    rupPair_of_row2_eq hRo2 hS hrow h2⟩
+    rupPair_of_row2_eq hRo2 hS (congrFun hrow) h2⟩
   · simp only [u, v]; rw [div_le_iff₀ hc1]; field_simp; linarith
   · simp only [u, v]; rw [div_pow, div_pow, ← add_div, div_le_one (by positivity)]; nlinarith
 

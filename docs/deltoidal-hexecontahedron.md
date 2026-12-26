@@ -18,7 +18,7 @@ rotations and a planar translation. Central symmetry eliminates the translation.
 If the inner shadow fits strictly at an offset, it fits at the opposite
 offset too. Convexity of the outer shadow's interior gives a fit at zero.
 
-The [reduction](../Nopert/DeltoidalHexecontahedron/Reduction.lean) uses the same
+The [reduction](../Nopert/Icosahedral/Reduction.lean) uses the same
 [60 rotations](../Nopert/Icosahedral/Rotations.lean) as the
 [rhombicosidodecahedron proof](rhombicosidodecahedron.md).
 For φ = (1 + √5)/2 the outer viewing direction can be taken proportional

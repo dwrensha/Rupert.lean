@@ -20,7 +20,7 @@ half-turn about m. Both representations describe the same containment. -/
 theorem flip {R : Sep.Mat} {n m d : V} (hr : R ∈ SO3) (look : Looks R n)
     (nz : m ⬝ᵥ m ≠ 0) (hw : score n m d ≠ 0) (fit : RupPair R (R * cayV d)) :
     RupPair R (R * (cayV ((score n m d)⁻¹ • alt n m d) * Q 0 m)) := by
-  have f := rupPair_inner_halfturn fit
+  have f := symmetries.rupPair_inner_halfturn fit
   rw [← Matrix.mul_assoc,half_view hr look,Matrix.mul_assoc] at f
   have e := product n m d
   rw [Q_cay _ _ (neg_ne_zero.mpr hw),inv_neg,neg_smul,smul_neg,neg_neg] at e

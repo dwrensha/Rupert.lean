@@ -1,6 +1,7 @@
 module
 
 public import Nopert.Cayley.Soundness.Shadow
+public import Nopert.Icosahedral.Rotations
 
 @[expose] public section
 
@@ -18,6 +19,32 @@ noncomputable def shadow {ι : Type} (V : ι → ℝ³)
 
 def RupPair {ι : Type} (V : ι → ℝ³) (Ro Ri : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
   shadow V Ri ⊆ interior (shadow V Ro)
+
+/-- The symmetries used to reduce a Rupert passage to the six global boxes. -/
+structure Symmetries {ι : Type} (V : ι → ℝ³) : Prop where
+  central : PointSym (convexHull ℝ (Set.range V))
+  rotate (i : Fin 60) :
+    (rot i).toEuclideanLin '' convexHull ℝ (Set.range V) = convexHull ℝ (Set.range V)
+
+/-- It suffices to check the antipode and the rotations on the generators. -/
+theorem Symmetries.of_vertices {ι : Type} {V : ι → ℝ³}
+    (neg : ∀ j, -V j ∈ Set.range V)
+    (act : ∀ i j, (rot i).toEuclideanLin (V j) ∈ Set.range V) : Symmetries V where
+  central := by
+    apply hull_preserves_pointsym
+    rintro _ ⟨j, rfl⟩
+    exact neg j
+  rotate i := by
+    rw [LinearMap.image_convexHull]
+    congr 1
+    apply Set.Subset.antisymm
+    · rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
+      exact act i j
+    · rintro _ ⟨j, rfl⟩
+      refine ⟨_, act (inverseIndex i) j, ?_⟩
+      rw [rot_inverse]
+      simp only [Matrix.toLpLin_apply, Matrix.mulVec_mulVec,
+        rot_orthogonal, Matrix.one_mulVec, WithLp.toLp_ofLp]
 
 theorem vertex_mem_hull {ι : Type} (V : ι → ℝ³) (i : ι) :
     V i ∈ convexHull ℝ (Set.range V) := subset_convexHull ℝ _ ⟨i, rfl⟩
@@ -39,7 +66,7 @@ theorem exists_rupPair {ι : Type} [Fintype ι] (V : ι → ℝ³)
   refine common_center (shadow_pointSym V hsym Ri)
     (interior_preserves_point_sym (shadow_pointSym V hsym Ro)) hconv.interior o ?_
   simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ] at h
-  simpa [shadow, screen, Set.image, proj_xy_eq_proj_xyL, add_comm] using h
+  simpa only [shadow, Set.image_image, add_comm] using! h
 
 /-- The separation criterion. -/
 theorem not_rupPair_of_sep {ι : Type} (V : ι → ℝ³) (Ro Ri : Matrix (Fin 3) (Fin 3) ℝ) (S : ι)

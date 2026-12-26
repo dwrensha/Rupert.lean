@@ -39,7 +39,7 @@ private theorem cap (ok : Checked) (m : Nat) (hm : m < 5)
       fin_cases i <;> fin_cases j <;>
         norm_num [N,hw,ev,applyVec,Q,num,dotProduct,Fin.sum_univ_three,map_ofNat]
     rw [eq,← Matrix.mul_assoc] at f
-    have ff := rupPair_inner_rot (inverseIndex 54) f
+    have ff := symmetries.rupPair_inner_rot (inverseIndex 54) f
     rw [rot_inverse,Matrix.mul_assoc,rot_orthogonal,mul_one] at ff
     exact first ff
   have nw : N (m+3) = N m := by interval_cases m <;> rfl

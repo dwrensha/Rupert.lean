@@ -12,7 +12,7 @@ open Cayley.K
 
 theorem patch_sound (diag : Complete .diagonal) (lo : Complete .lower) (hi : Complete .upper)
     (b : KBox) (p : Fin 5 → ℝ) (hp : p ∈ b.pts) (ok : patch b = true) :
-    GlobalExcluded b.face p := by
+    Polyhedron.GlobalExcluded vertex b.face p := by
   intro _ _ hr hx hy hc _
   simp only [patch,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ok
   obtain ⟨⟨sc,pos⟩,ok⟩ := ok

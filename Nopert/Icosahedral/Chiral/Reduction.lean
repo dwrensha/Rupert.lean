@@ -144,8 +144,7 @@ theorem reduction {S : Finset ℝ³} {v : Cloud} {n : ℕ}
     ext j; fin_cases j <;> simp [screen_apply,U]
   have hs : ∀ w ∈ shadow S I, o + w ∈ interior (shadow S O) := by
     rintro _ ⟨a,ha,rfl⟩
-    have hm := h (show o + proj_xy (I.toEuclideanLin a) ∈ _ from ⟨a,ha,rfl⟩)
-    simpa [shadow,screen,Set.image,proj_xy_eq_proj_xyL] using hm
+    exact h ⟨a, ha, rfl⟩
   rw [← reindex hsym I k, hi, ← reindex hsym O g] at hs
   refine ⟨p,q,x,y,z,hc,hr,scale*(T 1-p*T 0),scale*(T 2-q*T 0),?_⟩
   intro i hi u w hn
