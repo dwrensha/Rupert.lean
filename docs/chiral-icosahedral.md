@@ -1,13 +1,13 @@
 # The snub dodecahedron and pentagonal hexecontahedron
 
-Run `lake build SnubDodecahedron` or `lake build PentagonalHexecontahedron`.
+Run `lake build Nopert.SnubDodecahedron` or `lake build Nopert.PentagonalHexecontahedron`.
 The two proofs use the same [exclusion theorem](../Nopert/Icosahedral/Chiral/Reduction.lean)
 with different vertex sets and certificate trees. The second imports the
 geometry of the first and can be built without its certificates.
 
 ## Snub dodecahedron
 
-Let $\varphi=(1+\sqrt 5)/2$. The [geometry proof](../SnubDodecahedron/Geometry.lean)
+Let $\varphi=(1+\sqrt 5)/2$. The [geometry proof](../Nopert/SnubDodecahedron/Geometry.lean)
 proves that $\xi^3+2\xi^2=\varphi^2$ has a unique real solution and
 isolates it in an interval of width $10^{-30}$ around $0.94315125924\ldots$.
 The vertices form the orbit of
@@ -35,7 +35,7 @@ $$
 d=\frac{1-Q_z/z}{Q_x y-Q_y x},\qquad h=\frac{1}{y+\varphi z}.
 $$
 
-The [vertex definition](../PentagonalHexecontahedron/Geometry.lean) uses
+The [vertex definition](../Nopert/PentagonalHexecontahedron/Geometry.lean) uses
 three orbits of poles.
 
 | Face indices | Pole | Orbit size |
@@ -50,7 +50,7 @@ the formula for $d$. The other two poles lie on threefold and fivefold
 axes. Lean checks repeated images on these axes over $\mathbb Z[\sqrt 5]$
 and proves there are exactly 92 distinct vertices.
 
-The [supporting face proof](../PentagonalHexecontahedron/Faces.lean)
+The [supporting face proof](../Nopert/PentagonalHexecontahedron/Faces.lean)
 establishes the exact incidences in the table. For each of the 92 poles
 $Y$, Lean proves $X\cdot Y\le 1$ for every snub dodecahedron vertex $X$,
 with equality at three linearly independent vertices. These three vertices
@@ -81,8 +81,8 @@ remaining leaves rule out strict containment directly.
 
 | Plan | Outside view | Outside rotation | Support checks | Total leaves |
 | --- | ---: | ---: | ---: | ---: |
-| [Snub dodecahedron](../SnubDodecahedron/Certificates/Plan.lean) | 773 | 1,050 | 18,962 | 20,785 |
-| [Pentagonal hexecontahedron](../PentagonalHexecontahedron/Certificates/Plan.lean) | 951 | 1,356 | 28,944 | 31,251 |
+| [Snub dodecahedron](../Nopert/SnubDodecahedron/Certificates/Plan.lean) | 773 | 1,050 | 18,962 | 20,785 |
+| [Pentagonal hexecontahedron](../Nopert/PentagonalHexecontahedron/Certificates/Plan.lean) | 951 | 1,356 | 28,944 | 31,251 |
 
 A support check chooses inner vertices and nonzero integer pairs $(u,v)$
 that sum to $(0,0)$. Each pair gives a direction $(-up-vq,u,v)$ in the

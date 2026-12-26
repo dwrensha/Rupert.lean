@@ -18,13 +18,13 @@ equivalence proofs and positive results. The larger certificate proofs are opt-i
 
 | Command | What it checks |
 | --- | --- |
-| `lake build SnubCube` | One negative result. Substitute any target from the table below. |
-| `lake build Nopert` | The shared library for negative proofs |
-| `lake build NopertsRoundup` | All five negative results |
+| `lake build Nopert.SnubCube` | One negative result. Substitute any target from the table below. |
+| `lake build Nopert` | All five negative results |
 | `lake build RupertAll` | All positive and negative results |
 
-The same names work as Lean imports. After `lake build RupertAll`, you can
-use positive and negative results together.
+The same names work as Lean imports. For example, `import Nopert.SnubCube`
+gives you `SnubCube.not_rupert`. After `lake build RupertAll`, you can use
+positive and negative results together.
 
 ```lean
 import RupertAll
@@ -101,7 +101,7 @@ is the golden ratio. This describes the coordinate choices. The Lean
 proofs establish the Rupert property directly for each explicit convex hull.
 
 The [pentagonal icositetrahedron](Rupert/PentagonalIcositetrahedron.lean)
-is also Rupert, while its dual, the [snub cube](SnubCube.lean), is not.
+is also Rupert, while its dual, the [snub cube](Nopert/SnubCube.lean), is not.
 Let $t$ be the [tribonacci constant](Rupert/Tribonacci.lean).
 The 38 vertices are the orbits of $(t^2,t^2,t^2)$, $(t^3,0,0)$ and
 $(1,1+2t,t^2)$ under rotations of the cube. The support constant with
@@ -134,11 +134,11 @@ and a planar translation puts one projection strictly inside the other.
 
 | Solid | Lake target and Lean import | Vertices | Proof |
 | --- | --- | ---: | --- |
-| Rhombicosidodecahedron (RID) | [`Rhombicosidodecahedron`](Rhombicosidodecahedron.lean) | [60](Rhombicosidodecahedron/Standard.lean) | [Proof notes](docs/rhombicosidodecahedron.md) |
-| Deltoidal hexecontahedron | [`DeltoidalHexecontahedron`](DeltoidalHexecontahedron.lean) | [62](DeltoidalHexecontahedron/Standard.lean) | [Proof notes](docs/deltoidal-hexecontahedron.md) |
-| Snub cube | [`SnubCube`](SnubCube.lean) | [24](SnubCube/Geometry.lean) | [Proof notes](docs/snub-cube.md) |
-| Snub dodecahedron | [`SnubDodecahedron`](SnubDodecahedron.lean) | [60](SnubDodecahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#snub-dodecahedron) |
-| Pentagonal hexecontahedron | [`PentagonalHexecontahedron`](PentagonalHexecontahedron.lean) | [92](PentagonalHexecontahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#pentagonal-hexecontahedron) |
+| Rhombicosidodecahedron (RID) | [`Nopert.Rhombicosidodecahedron`](Nopert/Rhombicosidodecahedron.lean) | [60](Nopert/Rhombicosidodecahedron/Standard.lean) | [Proof notes](docs/rhombicosidodecahedron.md) |
+| Deltoidal hexecontahedron | [`Nopert.DeltoidalHexecontahedron`](Nopert/DeltoidalHexecontahedron.lean) | [62](Nopert/DeltoidalHexecontahedron/Standard.lean) | [Proof notes](docs/deltoidal-hexecontahedron.md) |
+| Snub cube | [`Nopert.SnubCube`](Nopert/SnubCube.lean) | [24](Nopert/SnubCube/Geometry.lean) | [Proof notes](docs/snub-cube.md) |
+| Snub dodecahedron | [`Nopert.SnubDodecahedron`](Nopert/SnubDodecahedron.lean) | [60](Nopert/SnubDodecahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#snub-dodecahedron) |
+| Pentagonal hexecontahedron | [`Nopert.PentagonalHexecontahedron`](Nopert/PentagonalHexecontahedron.lean) | [92](Nopert/PentagonalHexecontahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#pentagonal-hexecontahedron) |
 
 Each module exports `vertices`, `card_vertices`, `solid` and `not_rupert`.
 Lean's kernel checks the embedded certificates. Each build prints the axioms of
@@ -171,7 +171,7 @@ directly in the trees, which takes more bytes per leaf.
 Run [`python3 scripts/tree_stats.py`](scripts/tree_stats.py) to reproduce
 the counts from the Lean sources.
 
-These timings come from [NopertsRoundup before the merge](https://github.com/dwrensha/NopertsRoundup/tree/8c3c45d5b3e2923d6283efcbf52486690cd6d850).
+These timings predate the [integration of the five proofs](https://github.com/dwrensha/Rupert.lean/commit/3f9cf23834233b99dac251fc789ce30175630777).
 They are wall-clock measurements rounded to the nearest second, using
 Lean 4.37.1 and cached Mathlib on a Ryzen 9 5950X with 16 logical CPUs
 available. The shared library, including the packed checker, took
@@ -179,24 +179,25 @@ available. The shared library, including the packed checker, took
 hexecontahedron reuses the snub dodecahedron geometry built in the
 preceding step.
 
-To benchmark the current sources, start with a fresh project build directory
-and run the targets in order.
+To benchmark the current sources, start with a fresh project build directory.
+Build the shared modules first, then time each solid separately.
 
 ```sh
 lake exe cache get
-time lake build Nopert
-time lake build DeltoidalHexecontahedron
-time lake build Rhombicosidodecahedron
-time lake build SnubCube
-time lake build SnubDodecahedron
-time lake build PentagonalHexecontahedron
+shared=$(find Nopert/Cayley Nopert/Chiral Nopert/Geometry Nopert/Icosahedral -name '*.lean')
+time lake build Nopert.Basic $shared
+time lake build Nopert.DeltoidalHexecontahedron
+time lake build Nopert.Rhombicosidodecahedron
+time lake build Nopert.SnubCube
+time lake build Nopert.SnubDodecahedron
+time lake build Nopert.PentagonalHexecontahedron
 ```
 
 ## Reusing the Nopert proofs
 
-`lake build Nopert` builds the shared library. For a new proof, `import Nopert`
-provides the affine and finite-set definitions, their equivalence and the
-axiom check. Import the modules you need from [Geometry](Nopert/Geometry)
+For a new proof, `import Nopert.Basic` provides the affine and finite-set
+definitions, their equivalence and the axiom check.
+Import the modules you need from [Geometry](Nopert/Geometry)
 for Euclidean geometry or [Cayley](Nopert/Cayley) for rotation coordinates
 and polynomial bounds.
 
@@ -213,11 +214,11 @@ For a solid with icosahedral symmetry, start with [Icosahedral](Nopert/Icosahedr
   near contact.
 
 Each negative result has its own directory with a `Certificates/` subdirectory for
-the plans, batches and their checks. The [RID](Rhombicosidodecahedron)
-and [deltoidal](DeltoidalHexecontahedron) proofs use the Lean namespaces
+the plans, batches and their checks. The [RID](Nopert/Rhombicosidodecahedron)
+and [deltoidal](Nopert/DeltoidalHexecontahedron) proofs use the Lean namespaces
 `Icosahedral.RID` and `Icosahedral.DH`. To follow either proof back to the
-checks, start with [RID](Rhombicosidodecahedron/Certificates/Main.lean)
-or [deltoidal](DeltoidalHexecontahedron/Certificates/Main.lean) certificate assembly.
+checks, start with [RID](Nopert/Rhombicosidodecahedron/Certificates/Main.lean)
+or [deltoidal](Nopert/DeltoidalHexecontahedron/Certificates/Main.lean) certificate assembly.
 
 The snub cube, snub dodecahedron and pentagonal hexecontahedron share
 [Chiral](Nopert/Chiral). The `Chiral` namespace contains the polynomial
@@ -225,15 +226,15 @@ The snub cube, snub dodecahedron and pentagonal hexecontahedron share
 and [box subdivision](Nopert/Chiral/Boxes.lean). `Chiral.Packed` adds
 [support checks](Nopert/Chiral/Check.lean) for approximate vertex coordinates.
 [Icosahedral/Chiral](Nopert/Icosahedral/Chiral) specializes the search region
-and tree checker to icosahedral symmetry. The [snub cube](SnubCube) has
-its own search region and a [three-model check](SnubCube/Check.lean)
+and tree checker to icosahedral symmetry. The [snub cube](Nopert/SnubCube) has
+its own search region and a [three-model check](Nopert/SnubCube/Check.lean)
 for close comparisons.
 
 After `lake build RupertAll`, run [`lake env lean scripts/check_imports.lean`](scripts/check_imports.lean)
 to check that `Rupert` stays independent of the negative proofs and that
-`Nopert` imports none of the five solids. The only import between these
-proofs is the pentagonal hexecontahedron's use of the
-[snub dodecahedron geometry](SnubDodecahedron/Geometry.lean) to define
+the shared modules under `Nopert/` import none of the five solids.
+The only import between these proofs is the pentagonal hexecontahedron's use of the
+[snub dodecahedron geometry](Nopert/SnubDodecahedron/Geometry.lean) to define
 its polar dual.
 
 ## Related projects
@@ -272,7 +273,8 @@ visualized in this video.
 Licensed under the [Apache License, Version 2.0](LICENSE).
 
 The five negative results, their certificates, scripts and proof notes were
-imported from [NopertsRoundup at 8c3c45d](https://github.com/dwrensha/NopertsRoundup/tree/8c3c45d5b3e2923d6283efcbf52486690cd6d850).
+[integrated in commit 3f9cf23](https://github.com/dwrensha/Rupert.lean/commit/3f9cf23834233b99dac251fc789ce30175630777)
+from upstream revision `8c3c45d5b3e2923d6283efcbf52486690cd6d850`.
 
 The RID and deltoidal proof sources and accompanying notes come from
 [Noperthedron](https://github.com/jcreedcmu/Noperthedron), branch

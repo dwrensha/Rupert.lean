@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "Nopert"
 
 
 def strings(path):

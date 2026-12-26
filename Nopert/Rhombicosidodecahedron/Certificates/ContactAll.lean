@@ -1,0 +1,22 @@
+module
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact0
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact1
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact2
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact3
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact4
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact5
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact6
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact7
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact8
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact9
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact10
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact11
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact12
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact13
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact14
+public import Nopert.Rhombicosidodecahedron.Certificates.Contact15
+public meta import Nopert.Rhombicosidodecahedron.Certificates.Contacts
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+rid_contact_roots

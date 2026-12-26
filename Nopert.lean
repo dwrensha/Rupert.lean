@@ -1,6 +1,7 @@
 module
 
-public import Rupert.Equivalences.CoordinatesVertices
-public meta import Rupert.CheckAxioms
-
-public meta abbrev Nopert.checkAxioms := Rupert.checkAxioms
+public import Nopert.DeltoidalHexecontahedron
+public import Nopert.PentagonalHexecontahedron
+public import Nopert.Rhombicosidodecahedron
+public import Nopert.SnubCube
+public import Nopert.SnubDodecahedron

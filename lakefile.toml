@@ -22,25 +22,6 @@ name = "Rupert"
 
 [[lean_lib]]
 name = "Nopert"
-globs = ["Nopert", "Nopert.+"]
-
-[[lean_lib]]
-name = "Rhombicosidodecahedron"
-
-[[lean_lib]]
-name = "DeltoidalHexecontahedron"
-
-[[lean_lib]]
-name = "SnubCube"
-
-[[lean_lib]]
-name = "SnubDodecahedron"
-
-[[lean_lib]]
-name = "PentagonalHexecontahedron"
-
-[[lean_lib]]
-name = "NopertsRoundup"
 
 [[lean_lib]]
 name = "RupertAll"

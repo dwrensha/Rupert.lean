@@ -1,0 +1,22 @@
+module
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch0
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch1
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch2
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch3
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch4
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch5
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch6
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch7
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch8
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch9
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch10
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch11
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch12
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch13
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch14
+public import Nopert.Rhombicosidodecahedron.Certificates.Batch15
+public meta import Nopert.Rhombicosidodecahedron.Certificates.Load
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+rid_roots
