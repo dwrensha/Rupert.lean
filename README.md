@@ -26,6 +26,7 @@ equivalence proofs and positive results. The larger certificate proofs are opt-i
 | --- | --- |
 | `lake build Nopert.SnubCube` | One negative result. Substitute any target from the table above. |
 | `lake build Nopert` | All five negative results |
+| `lake build RupertAll` | All positive and negative results |
 
 
 ## Main Definitions
