@@ -4,35 +4,6 @@ This project formalizes the [Rupert problem](https://en.wikipedia.org/wiki/Princ
 in [Lean](https://lean-lang.org/). Given two congruent copies of a convex
 polyhedron, can we cut a hole in one copy that the other fits through?
 
-## Build
-
-With [elan](https://lean-lang.org/install/) installed, run
-
-```sh
-lake exe cache get
-lake build
-```
-
-The default build and CI check `Rupert`, which includes the shared definitions,
-equivalence proofs and positive results. The larger certificate proofs are opt-in.
-
-| Command | What it checks |
-| --- | --- |
-| `lake build Nopert.SnubCube` | One negative result. Substitute any target from the table below. |
-| `lake build Nopert` | All five negative results |
-| `lake build RupertAll` | All positive and negative results |
-
-The same names work as Lean imports. For example, `import Nopert.SnubCube`
-gives you `SnubCube.not_rupert`. After `lake build RupertAll`, you can use
-positive and negative results together.
-
-```lean
-import RupertAll
-
-example : IsRupert Cube.solid := Cube.rupert
-example : ¬ IsRupert SnubCube.solid := SnubCube.not_rupert
-```
-
 ## Definition
 
 [`IsRupert`](Rupert/Basic.lean) applies to sets in any finite-dimensional Euclidean
@@ -144,6 +115,35 @@ Each module exports `vertices`, `card_vertices`, `solid` and `not_rupert`.
 Lean's kernel checks the embedded certificates. Each build prints the axioms of
 `not_rupert` and fails if it depends on any axiom outside `propext`,
 `Classical.choice` and `Quot.sound`.
+
+## Build
+
+With [elan](https://lean-lang.org/install/) installed, run
+
+```sh
+lake exe cache get
+lake build
+```
+
+The default build and CI check `Rupert`, which includes the shared definitions,
+equivalence proofs and positive results. The larger certificate proofs are opt-in.
+
+| Command | What it checks |
+| --- | --- |
+| `lake build Nopert.SnubCube` | One negative result. Substitute any target from the table below. |
+| `lake build Nopert` | All five negative results |
+| `lake build RupertAll` | All positive and negative results |
+
+The same names work as Lean imports. For example, `import Nopert.SnubCube`
+gives you `SnubCube.not_rupert`. After `lake build RupertAll`, you can use
+positive and negative results together.
+
+```lean
+import RupertAll
+
+example : IsRupert Cube.solid := Cube.rupert
+example : ¬ IsRupert SnubCube.solid := SnubCube.not_rupert
+```
 
 ## Compile times and tree sizes
 
@@ -267,28 +267,3 @@ Known solutions for Platonic, Catalan, and Archimedean solids are
 visualized in this video.
 
 [<img src="http://img.youtube.com/vi/evKFok65t_E/maxresdefault.jpg" height="300px">](https://youtu.be/evKFok65t_E)
-
-## License and provenance
-
-Licensed under the [Apache License, Version 2.0](LICENSE).
-
-The five negative results, their certificates, scripts and proof notes were
-[integrated in commit 3f9cf23](https://github.com/dwrensha/Rupert.lean/commit/3f9cf23834233b99dac251fc789ce30175630777)
-from upstream revision `8c3c45d5b3e2923d6283efcbf52486690cd6d850`.
-
-The RID and deltoidal proof sources and accompanying notes come from
-[Noperthedron](https://github.com/jcreedcmu/Noperthedron), branch
-`research/deltoidal-hexecontahedron`, commit
-`12384b0c41342c2c322d84aaa14c6af37a7759ac`. This project separates the
-shared icosahedral geometry from the two proofs, parallelizes the RID
-contact checks and adapts the notes to the new layout.
-
-The [snub cube notes](docs/snub-cube.md#checking-and-provenance) describe
-the proof and its use of code from NopertTriakisTetrahedron and Noperthedron.
-The [icosahedral proof notes](docs/chiral-icosahedral.md#sources) link the
-sources for the snub dodecahedron and pentagonal hexecontahedron coordinates.
-
-Upstream credits include [NopertTriakisTetrahedron](https://github.com/dwrensha/NopertTriakisTetrahedron)
-for the Cayley matrix code and
-[badly-drawn-wizards/noperthedron](https://github.com/badly-drawn-wizards/noperthedron)
-© 2025 Reuben Steenekamp. Both are licensed under Apache 2.0.
