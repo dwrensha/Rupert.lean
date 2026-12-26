@@ -59,6 +59,12 @@ example : IsRupertVertices Cube.cube :=
 
 ## Positive results
 
+The project covers all five Platonic solids, all 13 Archimedean solids and
+12 of the 13 Catalan solids, counting the [negative results](#negative-results)
+below. The pentagonal icositetrahedron remains open in this formalization.
+
+### Platonic solids and other examples
+
 | Shape | Theorem |
 | --- | --- |
 | Square | [`Square.square_is_rupert`](Rupert/Square.lean) |
@@ -67,8 +73,47 @@ example : IsRupertVertices Cube.cube :=
 | Octahedron | [`Octahedron.rupert`](Rupert/Octahedron.lean) |
 | Dodecahedron | [`Dodecahedron.rupert`](Rupert/Dodecahedron.lean) |
 | Icosahedron | [`Icosahedron.rupert`](Rupert/Icosahedron.lean) |
-| Triakis tetrahedron | [`TriakisTetrahedron.rupert`](Rupert/TriakisTetrahedron.lean) |
 | Nopert #214 | [`Nopert214.rupert`](Rupert/Nopert214.lean) |
+
+### Archimedean solids and their Catalan duals
+
+Each linked module proves `rupert : IsRupert solid` in its own namespace.
+For example, `TruncatedCube.rupert` and `TriakisOctahedron.rupert` give
+independent passages for a dual pair.
+
+| Archimedean | Catalan | Support constant h |
+| --- | --- | ---: |
+| [Truncated tetrahedron](Rupert/TruncatedTetrahedron.lean) | [Triakis tetrahedron](Rupert/TriakisTetrahedron.lean) | 3 |
+| [Cuboctahedron](Rupert/Cuboctahedron.lean) | [Rhombic dodecahedron](Rupert/RhombicDodecahedron.lean) | 2 |
+| [Truncated octahedron](Rupert/TruncatedOctahedron.lean) | [Tetrakis hexahedron](Rupert/TetrakisHexahedron.lean) | 6 |
+| [Truncated cube](Rupert/TruncatedCube.lean) | [Triakis octahedron](Rupert/TriakisOctahedron.lean) | 1 |
+| [Rhombicuboctahedron](Rupert/Rhombicuboctahedron.lean) | [Deltoidal icositetrahedron](Rupert/DeltoidalIcositetrahedron.lean) | 2 + 3√2 |
+| [Truncated cuboctahedron](Rupert/TruncatedCuboctahedron.lean) | [Disdyakis dodecahedron](Rupert/DisdyakisDodecahedron.lean) | 42 + 21√2 |
+| [Icosidodecahedron](Rupert/Icosidodecahedron.lean) | [Rhombic triacontahedron](Rupert/RhombicTriacontahedron.lean) | 2 + 2φ |
+| [Truncated dodecahedron](Rupert/TruncatedDodecahedron.lean) | [Triakis icosahedron](Rupert/TriakisIcosahedron.lean) | 8 + 9φ |
+| [Truncated icosahedron](Rupert/TruncatedIcosahedron.lean) | [Pentakis dodecahedron](Rupert/PentakisDodecahedron.lean) | 9 + 21φ |
+| [Truncated icosidodecahedron](Rupert/TruncatedIcosidodecahedron.lean) | [Disdyakis triacontahedron](Rupert/DisdyakisTriacontahedron.lean) | 30 + 120φ |
+
+The coordinates use a common orientation for each pair. For an Archimedean
+vertex $x$ and a Catalan vertex $y$, the scaling gives $x\cdot y \le h$,
+with equality precisely on the face corresponding to $y$. Here $\varphi$
+is the golden ratio. This describes the coordinate choices. The Lean
+proofs establish the Rupert property directly for each explicit convex hull.
+
+### How the positive proofs work
+
+[VertexOrbits](Rupert/VertexOrbits.lean) generates vertices by sign changes
+and cyclic permutations. For example, the 120 vertices of the truncated
+icosidodecahedron come from five triples. Two rational quaternions specify the
+rotations. A [triangle certificate](Rupert/RationalShadow.lean) then places
+each projected inner vertex strictly inside a triangle of projected outer
+vertices. Convexity gives containment of the whole inner shadow.
+
+For quadratic coordinates, [QuadraticShadow](Rupert/QuadraticShadow.lean)
+reduces each signed area to $a + bt$ with rational $a,b$ and $t$ equal to
+$\sqrt 2$ or $\varphi$. The sign of $b$ tells us which end of a rational
+interval around $t$ gives a lower bound. Lean checks that bound using
+exact arithmetic.
 
 ## Negative results
 

@@ -1,6 +1,6 @@
 module
 
-public import Rupert.GoldenShadow
+public import Rupert.QuadraticShadow
 public import Rupert.RationalShadow
 
 @[expose] public section
