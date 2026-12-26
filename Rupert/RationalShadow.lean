@@ -18,6 +18,13 @@ def realPoint {n : ℕ} (p : Fin n → ℚ) : E n :=
 def realQuat (q : Quaternion ℚ) : Quaternion ℝ :=
   ⟨q.re, q.imI, q.imJ, q.imK⟩
 
+/-- Check the nonzero quaternion condition before casting to the reals. -/
+lemma rotation_mem_SO3 (q : Quaternion ℚ) (h : q.normSq ≠ 0) :
+    matrix_of_quat (realQuat q) ∈ SO3 := by
+  apply matrix_of_quat_is_s03
+  simp only [Quaternion.normSq_def', realQuat] at h ⊢
+  exact_mod_cast h
+
 /-- Twice the signed area of triangle `abp`, positive when `p` lies to the left of `a → b`. -/
 def area {K : Type} [Ring K] (a b p : Fin 2 → K) :=
   (a 0 - p 0) * (b 1 - p 1) - (a 1 - p 1) * (b 0 - p 0)

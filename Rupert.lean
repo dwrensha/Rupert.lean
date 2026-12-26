@@ -10,6 +10,7 @@ public import Rupert.Icosahedron
 public meta import Rupert.MatrixSimps
 public import Rupert.Nopert214
 public import Rupert.Quaternion
+public import Rupert.RationalShadow
 public import Rupert.Equivalences.RupertEquivRupertPrime
 public import Rupert.Equivalences.RupertEquivRupertSet
 public import Rupert.Equivalences.AffineRupertEquivRupertSet
@@ -29,6 +30,11 @@ info: 'Cube.rupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 #guard_msgs in
 #print axioms Cube.rupert
 
+/--
+info: 'Square.square_is_rupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Square.square_is_rupert
 
 /--
 info: 'Tetrahedron.rupert' depends on axioms: [propext, Classical.choice, Quot.sound]

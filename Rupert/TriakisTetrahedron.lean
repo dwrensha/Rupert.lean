@@ -37,13 +37,8 @@ def inner_offset : ℝ² := realPoint inner_offsetQ
 noncomputable def inner_rot := matrix_of_quat inner_quat
 noncomputable def outer_rot := matrix_of_quat outer_quat
 
-lemma inner_rot_so3 : inner_rot ∈ SO3 := by
-  apply matrix_of_quat_is_s03
-  norm_num [inner_quat, realQuat, inner_quatQ, Quaternion.normSq_def]
-
-lemma outer_rot_so3 : outer_rot ∈ SO3 := by
-  apply matrix_of_quat_is_s03
-  norm_num [outer_quat, realQuat, outer_quatQ, Quaternion.normSq_def]
+lemma inner_rot_so3 : inner_rot ∈ SO3 := rotation_mem_SO3 inner_quatQ (by decide +kernel)
+lemma outer_rot_so3 : outer_rot ∈ SO3 := rotation_mem_SO3 outer_quatQ (by decide +kernel)
 
 /- In the outer shadow, triangle (0, 3, 1) contains inner vertices 0, 1, 5, 6.
    Triangle (0, 4, 6) contains the other four. -/
