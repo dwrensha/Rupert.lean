@@ -13,7 +13,6 @@ public import Rupert.Nopert214
 public import Rupert.Octahedron
 public import Rupert.Quaternion
 public import Rupert.RationalShadow
-public import Rupert.SnubCube
 public import Rupert.Square
 public import Rupert.Tetrahedron
 public import Rupert.TriakisTetrahedron
@@ -82,3 +81,9 @@ info: 'rupert_iff_rupert_vertices' depends on axioms: [propext, Classical.choice
 -/
 #guard_msgs in
 #print axioms rupert_iff_rupert_vertices
+
+/--
+info: 'rupert_iff_rupert_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms rupert_iff_rupert_finset

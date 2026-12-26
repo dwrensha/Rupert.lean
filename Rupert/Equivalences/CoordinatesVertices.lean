@@ -39,3 +39,9 @@ rotation-and-projection criterion for any finite list of its generators. -/
 theorem rupert_iff_rupert_vertices {ι : Type} [Fintype ι] (v : ι → ℝ³) :
     IsRupert (convexHull ℝ (Set.range v)) ↔ IsRupertVertices v :=
   (affine_rupert_iff_rupert_set _).trans (rupert_iff_rupert_set v).symm
+
+/-- The same criterion for solids specified by a finite set of vertices. -/
+theorem rupert_iff_rupert_finset (s : Finset ℝ³) :
+    IsRupert (convexHull ℝ (s : Set ℝ³)) ↔ IsRupertFinset s := by
+  simpa [IsRupertVertices, IsRupertFinset] using
+    (rupert_iff_rupert_vertices (fun x : ↥s => (x : ℝ³)))

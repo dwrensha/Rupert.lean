@@ -1,0 +1,22 @@
+module
+public import DeltoidalHexecontahedron.Certificates.Batch0
+public import DeltoidalHexecontahedron.Certificates.Batch1
+public import DeltoidalHexecontahedron.Certificates.Batch2
+public import DeltoidalHexecontahedron.Certificates.Batch3
+public import DeltoidalHexecontahedron.Certificates.Batch4
+public import DeltoidalHexecontahedron.Certificates.Batch5
+public import DeltoidalHexecontahedron.Certificates.Batch6
+public import DeltoidalHexecontahedron.Certificates.Batch7
+public import DeltoidalHexecontahedron.Certificates.Batch8
+public import DeltoidalHexecontahedron.Certificates.Batch9
+public import DeltoidalHexecontahedron.Certificates.Batch10
+public import DeltoidalHexecontahedron.Certificates.Batch11
+public import DeltoidalHexecontahedron.Certificates.Batch12
+public import DeltoidalHexecontahedron.Certificates.Batch13
+public import DeltoidalHexecontahedron.Certificates.Batch14
+public import DeltoidalHexecontahedron.Certificates.Batch15
+public meta import DeltoidalHexecontahedron.Certificates.Load
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+deltoidal_roots

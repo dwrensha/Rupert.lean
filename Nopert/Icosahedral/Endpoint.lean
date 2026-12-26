@@ -1,0 +1,33 @@
+module
+public import Nopert.Icosahedral.EndpointData
+public import Nopert.Icosahedral.Rotations
+
+@[expose] public section
+
+namespace Icosahedral.Endpoint
+open scoped Matrix
+
+theorem sqrt_bounds : (lower : ℝ) < denominator * Real.sqrt 5 ∧
+    (denominator : ℝ) * Real.sqrt 5 < lower + 1 := by
+  have hd : (0 : ℝ) < denominator := by norm_num [denominator]
+  have hl : (0 : ℝ) ≤ lower := by norm_num [lower]
+  have h1 : lower * lower < 5 * denominator * denominator := by decide +kernel
+  have h2 : 5 * denominator * denominator < (lower + 1) * (lower + 1) := by decide +kernel
+  have h1' : (lower : ℝ) * lower < 5 * denominator * denominator := by exact_mod_cast h1
+  have h2' : 5 * (denominator : ℝ) * denominator < (lower + 1) * (lower + 1) := by exact_mod_cast h2
+  have hs : ((denominator : ℝ) * Real.sqrt 5) ^ 2 = 5 * (denominator : ℝ) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+    ring
+  have hn : 0 ≤ (denominator : ℝ) * Real.sqrt 5 := mul_nonneg hd.le (Real.sqrt_nonneg _)
+  constructor <;> nlinarith
+
+noncomputable def weight : ℝ := denominator * Real.sqrt 5 - lower
+
+theorem weight_bounds : 0 ≤ weight ∧ weight ≤ 1 := by
+  have h := sqrt_bounds
+  unfold weight
+  constructor <;> linarith
+
+end Icosahedral.Endpoint
+
+end
