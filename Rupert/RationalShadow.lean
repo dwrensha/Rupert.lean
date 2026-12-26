@@ -1,9 +1,8 @@
 module
 
-public import Rupert.Basic
+public import Rupert.Equivalences.CoordinatesVertices
+public import Rupert.Equivalences.Vertices
 public import Rupert.Quaternion
-public import Rupert.Equivalences.RupertEquivRupertPrime
-public import Rupert.Equivalences.RupertEquivRupertSet
 
 @[expose] public section
 

@@ -1,36 +1,25 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Rupert.Affine
+public import Mathlib.Geometry.Euclidean.Projection
 
 @[expose] public section
 
-open scoped Matrix
+/-- Two sets in a finite-dimensional Euclidean affine space admit a Rupert passage
+if they can be moved by affine isometries so that, after orthogonal projection
+onto a common hyperplane, the closure of the inner shadow lies in the interior
+of the outer shadow. Both topological operations take place in the hyperplane. -/
+def IsRupertPair {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [NormedAddTorsor V P] [FiniteDimensional ℝ V]
+    (inner outer : Set P) : Prop :=
+    ∃ (inner_isometry outer_isometry : AffineIsometry ℝ P P)
+      (Q : AffineSubspace ℝ P) (_ : Nonempty Q) (_ : IsCoatom Q),
+    let proj := EuclideanGeometry.orthogonalProjection Q
+    let inner_shadow := (proj ∘ inner_isometry) '' inner
+    let outer_shadow : Set Q := (proj ∘ outer_isometry) '' outer
+    closure inner_shadow ⊆ interior outer_shadow
 
-notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
-notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
-
-abbrev E (n : ℕ) := EuclideanSpace ℝ (Fin n)
-
-abbrev SO3 := Matrix.specialOrthogonalGroup (Fin 3) ℝ
-
-/-- Projects a vector from 3-space to 2-space by dropping the third coordinate. -/
-def proj_xy {k : Type} (v : EuclideanSpace k (Fin 3)) : EuclideanSpace k (Fin 2) :=
-  !₂[v 0, v 1]
-
-/-- The original coordinate formulation of the Rupert property for indexed vertices.
-`rupert_iff_rupert_vertices` identifies it with `IsRupert` of their convex hull. -/
-def IsRupertVertices {ι : Type} [Fintype ι] (vertices : ι → ℝ³) : Prop :=
-   ∃ inner_rotation ∈ SO3, ∃ inner_offset : ℝ², ∃ outer_rotation ∈ SO3,
-   let hull := convexHull ℝ { vertices i | i }
-   let inner_shadow := { inner_offset + proj_xy (inner_rotation.toEuclideanLin p) | p ∈ hull }
-   let outer_shadow := { proj_xy (outer_rotation.toEuclideanLin p) | p ∈ hull }
-   inner_shadow ⊆ interior outer_shadow
-
-/-- Equivalent to `IsRupertVertices` by convexity. Only the projections of the
-inner vertices need to lie in the interior of the outer shadow. -/
-def IsRupertVertices' {ι : Type} [Fintype ι] (vertices : ι → ℝ³) : Prop :=
-   ∃ inner_rotation ∈ SO3, ∃ inner_offset : ℝ², ∃ outer_rotation ∈ SO3,
-   let inner_shadow := { inner_offset + proj_xy (inner_rotation.toEuclideanLin (vertices i)) | i }
-   let outer_shadow := { proj_xy (outer_rotation.toEuclideanLin (vertices i)) | i }
-   inner_shadow ⊆ interior (convexHull ℝ outer_shadow)
+/-- A set is Rupert if it admits a Rupert passage through itself. -/
+def IsRupert {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [NormedAddTorsor V P] [FiniteDimensional ℝ V]
+    (S : Set P) : Prop :=
+    IsRupertPair S S

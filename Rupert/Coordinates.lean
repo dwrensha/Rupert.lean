@@ -1,10 +1,22 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Rupert.Basic
 
 @[expose] public section
 
 open scoped Matrix
+
+notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
+notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+abbrev E (n : ℕ) := EuclideanSpace ℝ (Fin n)
+
+abbrev SO3 := Matrix.specialOrthogonalGroup (Fin 3) ℝ
+
+/-- Projects a vector from 3-space to 2-space by dropping the third coordinate. -/
+def proj_xy {k : Type} (v : EuclideanSpace k (Fin 3)) : EuclideanSpace k (Fin 2) :=
+  !₂[v 0, v 1]
 
 /-- Coordinate formulation of `IsRupertPair` in three dimensions, using rotations,
 a planar offset, and projection onto the xy-plane. -/

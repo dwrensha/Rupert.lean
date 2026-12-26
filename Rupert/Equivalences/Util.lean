@@ -1,8 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Rupert.Basic
-public import Rupert.Set
+public import Rupert.Coordinates
 
 @[expose] public section
 open Pointwise

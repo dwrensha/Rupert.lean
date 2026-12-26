@@ -1,23 +1,23 @@
 module
 
-public import Rupert.Affine
 public import Rupert.Basic
+public import Rupert.Coordinates
 public import Rupert.Cube
 public import Rupert.Dodecahedron
+public import Rupert.Equivalences.AffineCoordinates
+public import Rupert.Equivalences.CoordinatesVertices
+public import Rupert.Equivalences.Vertices
 public import Rupert.GoldenShadow
 public import Rupert.Icosahedron
 public import Rupert.Nopert214
 public import Rupert.Octahedron
 public import Rupert.Quaternion
 public import Rupert.RationalShadow
-public import Rupert.Equivalences.RupertEquivRupertPrime
-public import Rupert.Equivalences.RupertEquivRupertSet
-public import Rupert.Equivalences.AffineRupertEquivRupertSet
-public import Rupert.Set
 public import Rupert.SnubCube
 public import Rupert.Square
 public import Rupert.Tetrahedron
 public import Rupert.TriakisTetrahedron
+public import Rupert.Vertices
 
 @[expose] public section
 

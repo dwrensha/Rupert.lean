@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Rupert.Affine
 public import Rupert.Equivalences.Util
 
 /-!

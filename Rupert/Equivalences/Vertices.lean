@@ -1,6 +1,7 @@
 module
 
 public import Rupert.Equivalences.Util
+public import Rupert.Vertices
 
 @[expose] public section
 open Matrix

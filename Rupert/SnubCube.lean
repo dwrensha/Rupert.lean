@@ -1,6 +1,6 @@
 module
 
-public import Rupert.Basic
+public import Rupert.Coordinates
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
-public import Rupert.Equivalences.AffineRupertEquivRupertSet
+public import Rupert.Equivalences.AffineCoordinates
+public import Rupert.Vertices
 
 @[expose] public section
 open Matrix

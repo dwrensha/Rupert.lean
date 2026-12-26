@@ -10,15 +10,19 @@ can we cut a hole in one copy, such that the other copy fits through the hole?
 
 ## Definition
 
-[`IsRupert`](Rupert/Affine.lean) applies to sets in any finite-dimensional Euclidean
+[`IsRupert`](Rupert/Basic.lean) applies to sets in any finite-dimensional Euclidean
 affine space. Two copies can be moved by isometries so that, when projected
 orthogonally onto a common hyperplane, the closure of one shadow lies in the
 interior of the other. `IsRupertPair` allows the two sets to differ.
 
-Each example defines `solid` as the convex hull of its vertices. In three
-dimensions, [`rupert_iff_rupert_vertices`](Rupert/Equivalences/RupertEquivRupertSet.lean)
-connects this definition to the original rotation-matrix formulation, now
-called [`IsRupertVertices`](Rupert/Basic.lean).
+In three dimensions, [`IsRupert3D`](Rupert/Coordinates.lean) describes the same
+property using rotation matrices, a planar translation, and projection onto
+the xy-plane. [`IsRupertVertices`](Rupert/Vertices.lean) specializes this
+description to the convex hull of a finite family of vertices.
+
+Each example defines `solid` as that convex hull.
+[`rupert_iff_rupert_vertices`](Rupert/Equivalences/CoordinatesVertices.lean)
+lets us switch between the affine and vertex formulations.
 
 ```lean
 import Rupert
