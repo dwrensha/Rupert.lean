@@ -10,6 +10,23 @@ For a visual introduction to the problem, see these videos:
 [<img src="http://img.youtube.com/vi/evKFok65t_E/maxresdefault.jpg" height="200px">](https://youtu.be/evKFok65t_E)
 [<img src="http://img.youtube.com/vi/jDTPBdxmxKw/maxresdefault.jpg" height="200px">](https://youtu.be/jDTPBdxmxKw)
 
+## Build
+
+With [elan](https://lean-lang.org/install/) installed, run
+
+```sh
+lake exe cache get
+lake build
+```
+
+The default build and CI check `Rupert`, which includes the shared definitions,
+equivalence proofs and positive results. The larger certificate proofs are opt-in.
+
+| Command | What it checks |
+| --- | --- |
+| `lake build Nopert.SnubCube` | One negative result. Substitute any target from the table above. |
+| `lake build Nopert` | All five negative results |
+
 
 ## Main Definitions
 
@@ -108,35 +125,6 @@ Each module exports `vertices`, `card_vertices`, `solid` and `not_rupert`.
 Lean's kernel checks the embedded certificates. Each build prints the axioms of
 `not_rupert` and fails if it depends on any axiom outside `propext`,
 `Classical.choice` and `Quot.sound`.
-
-## Build
-
-With [elan](https://lean-lang.org/install/) installed, run
-
-```sh
-lake exe cache get
-lake build
-```
-
-The default build and CI check `Rupert`, which includes the shared definitions,
-equivalence proofs and positive results. The larger certificate proofs are opt-in.
-
-| Command | What it checks |
-| --- | --- |
-| `lake build Nopert.SnubCube` | One negative result. Substitute any target from the table above. |
-| `lake build Nopert` | All five negative results |
-| `lake build RupertAll` | All positive and negative results |
-
-The same names work as Lean imports. For example, `import Nopert.SnubCube`
-gives you `SnubCube.not_rupert`. After `lake build RupertAll`, you can use
-positive and negative results together.
-
-```lean
-import RupertAll
-
-example : IsRupert Cube.solid := Cube.rupert
-example : ¬ IsRupert SnubCube.solid := SnubCube.not_rupert
-```
 
 ## Compile times and tree sizes
 
