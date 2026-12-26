@@ -1,15 +1,11 @@
 module
 
 public import Rupert.Affine
-public import Rupert.Attr
 public import Rupert.Basic
-public import Rupert.Convex
 public import Rupert.Cube
 public import Rupert.Dodecahedron
-public import Rupert.FinCases
 public import Rupert.GoldenShadow
 public import Rupert.Icosahedron
-public meta import Rupert.MatrixSimps
 public import Rupert.Nopert214
 public import Rupert.Octahedron
 public import Rupert.Quaternion
