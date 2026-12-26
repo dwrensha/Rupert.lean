@@ -5,10 +5,13 @@ public import Rupert.Attr
 public import Rupert.Basic
 public import Rupert.Convex
 public import Rupert.Cube
+public import Rupert.Dodecahedron
 public import Rupert.FinCases
+public import Rupert.GoldenShadow
 public import Rupert.Icosahedron
 public meta import Rupert.MatrixSimps
 public import Rupert.Nopert214
+public import Rupert.Octahedron
 public import Rupert.Quaternion
 public import Rupert.RationalShadow
 public import Rupert.Equivalences.RupertEquivRupertPrime
@@ -41,6 +44,18 @@ info: 'Tetrahedron.rupert' depends on axioms: [propext, Classical.choice, Quot.s
 -/
 #guard_msgs in
 #print axioms Tetrahedron.rupert
+
+/--
+info: 'Octahedron.rupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Octahedron.rupert
+
+/--
+info: 'Dodecahedron.rupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Dodecahedron.rupert
 
 /--
 info: 'Icosahedron.rupert' depends on axioms: [propext, Classical.choice, Quot.sound]
