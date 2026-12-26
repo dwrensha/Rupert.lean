@@ -42,6 +42,11 @@ info: 'Tetrahedron.rupert' depends on axioms: [propext, Classical.choice, Quot.s
 #guard_msgs in
 #print axioms Tetrahedron.rupert
 
+/--
+info: 'Icosahedron.rupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Icosahedron.rupert
 
 /--
 info: 'TriakisTetrahedron.rupert' depends on axioms: [propext, Classical.choice, Quot.sound]
