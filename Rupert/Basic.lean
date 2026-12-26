@@ -11,7 +11,7 @@ of the outer shadow. Both topological operations take place in the hyperplane. -
 def IsRupertPair {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [NormedAddTorsor V P] [FiniteDimensional ℝ V]
     (inner outer : Set P) : Prop :=
-    ∃ (inner_isometry outer_isometry : AffineIsometry ℝ P P)
+  ∃ (inner_isometry outer_isometry : AffineIsometry ℝ P P)
       (Q : AffineSubspace ℝ P) (_ : Nonempty Q) (_ : IsCoatom Q),
     let proj := EuclideanGeometry.orthogonalProjection Q
     let inner_shadow := (proj ∘ inner_isometry) '' inner
@@ -22,4 +22,4 @@ def IsRupertPair {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
 def IsRupert {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [NormedAddTorsor V P] [FiniteDimensional ℝ V]
     (S : Set P) : Prop :=
-    IsRupertPair S S
+  IsRupertPair S S
