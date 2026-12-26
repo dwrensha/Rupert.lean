@@ -41,17 +41,20 @@ The project covers all five Platonic solids, all 13 Archimedean solids and
 all 13 Catalan solids. Of these 31 solids, 26 are Rupert and five have
 [negative results](#negative-results).
 
+[Rupert/Solids](Rupert/Solids) contains one file per positive example.
+To import just the cube proof, use `import Rupert.Solids.Cube`.
+
 ### Platonic solids and other examples
 
 | Shape | Theorem |
 | --- | --- |
-| Square | [`Square.square_is_rupert`](Rupert/Square.lean) |
-| Cube | [`Cube.rupert`](Rupert/Cube.lean) |
-| Tetrahedron | [`Tetrahedron.rupert`](Rupert/Tetrahedron.lean) |
-| Octahedron | [`Octahedron.rupert`](Rupert/Octahedron.lean) |
-| Dodecahedron | [`Dodecahedron.rupert`](Rupert/Dodecahedron.lean) |
-| Icosahedron | [`Icosahedron.rupert`](Rupert/Icosahedron.lean) |
-| Candidate nopert #214 | [`CandidateNopert214.rupert`](Rupert/CandidateNopert214.lean) |
+| Square | [`Square.square_is_rupert`](Rupert/Solids/Square.lean) |
+| Cube | [`Cube.rupert`](Rupert/Solids/Cube.lean) |
+| Tetrahedron | [`Tetrahedron.rupert`](Rupert/Solids/Tetrahedron.lean) |
+| Octahedron | [`Octahedron.rupert`](Rupert/Solids/Octahedron.lean) |
+| Dodecahedron | [`Dodecahedron.rupert`](Rupert/Solids/Dodecahedron.lean) |
+| Icosahedron | [`Icosahedron.rupert`](Rupert/Solids/Icosahedron.lean) |
+| Candidate nopert #214 | [`CandidateNopert214.rupert`](Rupert/Solids/CandidateNopert214.lean) |
 
 ### Archimedean solids and their Catalan duals
 
@@ -61,16 +64,16 @@ independent passages for a dual pair.
 
 | Archimedean | Catalan | Support constant h |
 | --- | --- | ---: |
-| [Truncated tetrahedron](Rupert/TruncatedTetrahedron.lean) | [Triakis tetrahedron](Rupert/TriakisTetrahedron.lean) | 3 |
-| [Cuboctahedron](Rupert/Cuboctahedron.lean) | [Rhombic dodecahedron](Rupert/RhombicDodecahedron.lean) | 2 |
-| [Truncated octahedron](Rupert/TruncatedOctahedron.lean) | [Tetrakis hexahedron](Rupert/TetrakisHexahedron.lean) | 6 |
-| [Truncated cube](Rupert/TruncatedCube.lean) | [Triakis octahedron](Rupert/TriakisOctahedron.lean) | 1 |
-| [Rhombicuboctahedron](Rupert/Rhombicuboctahedron.lean) | [Deltoidal icositetrahedron](Rupert/DeltoidalIcositetrahedron.lean) | 2 + 3√2 |
-| [Truncated cuboctahedron](Rupert/TruncatedCuboctahedron.lean) | [Disdyakis dodecahedron](Rupert/DisdyakisDodecahedron.lean) | 42 + 21√2 |
-| [Icosidodecahedron](Rupert/Icosidodecahedron.lean) | [Rhombic triacontahedron](Rupert/RhombicTriacontahedron.lean) | 2 + 2φ |
-| [Truncated dodecahedron](Rupert/TruncatedDodecahedron.lean) | [Triakis icosahedron](Rupert/TriakisIcosahedron.lean) | 8 + 9φ |
-| [Truncated icosahedron](Rupert/TruncatedIcosahedron.lean) | [Pentakis dodecahedron](Rupert/PentakisDodecahedron.lean) | 9 + 21φ |
-| [Truncated icosidodecahedron](Rupert/TruncatedIcosidodecahedron.lean) | [Disdyakis triacontahedron](Rupert/DisdyakisTriacontahedron.lean) | 30 + 120φ |
+| [Truncated tetrahedron](Rupert/Solids/TruncatedTetrahedron.lean) | [Triakis tetrahedron](Rupert/Solids/TriakisTetrahedron.lean) | 3 |
+| [Cuboctahedron](Rupert/Solids/Cuboctahedron.lean) | [Rhombic dodecahedron](Rupert/Solids/RhombicDodecahedron.lean) | 2 |
+| [Truncated octahedron](Rupert/Solids/TruncatedOctahedron.lean) | [Tetrakis hexahedron](Rupert/Solids/TetrakisHexahedron.lean) | 6 |
+| [Truncated cube](Rupert/Solids/TruncatedCube.lean) | [Triakis octahedron](Rupert/Solids/TriakisOctahedron.lean) | 1 |
+| [Rhombicuboctahedron](Rupert/Solids/Rhombicuboctahedron.lean) | [Deltoidal icositetrahedron](Rupert/Solids/DeltoidalIcositetrahedron.lean) | 2 + 3√2 |
+| [Truncated cuboctahedron](Rupert/Solids/TruncatedCuboctahedron.lean) | [Disdyakis dodecahedron](Rupert/Solids/DisdyakisDodecahedron.lean) | 42 + 21√2 |
+| [Icosidodecahedron](Rupert/Solids/Icosidodecahedron.lean) | [Rhombic triacontahedron](Rupert/Solids/RhombicTriacontahedron.lean) | 2 + 2φ |
+| [Truncated dodecahedron](Rupert/Solids/TruncatedDodecahedron.lean) | [Triakis icosahedron](Rupert/Solids/TriakisIcosahedron.lean) | 8 + 9φ |
+| [Truncated icosahedron](Rupert/Solids/TruncatedIcosahedron.lean) | [Pentakis dodecahedron](Rupert/Solids/PentakisDodecahedron.lean) | 9 + 21φ |
+| [Truncated icosidodecahedron](Rupert/Solids/TruncatedIcosidodecahedron.lean) | [Disdyakis triacontahedron](Rupert/Solids/DisdyakisTriacontahedron.lean) | 30 + 120φ |
 
 The coordinates use a common orientation for each pair. For an Archimedean
 vertex $x$ and a Catalan vertex $y$, the scaling gives $x\cdot y \le h$,
@@ -78,7 +81,7 @@ with equality precisely on the face corresponding to $y$. Here $\varphi$
 is the golden ratio. This describes the coordinate choices. The Lean
 proofs establish the Rupert property directly for each explicit convex hull.
 
-The [pentagonal icositetrahedron](Rupert/PentagonalIcositetrahedron.lean)
+The [pentagonal icositetrahedron](Rupert/Solids/PentagonalIcositetrahedron.lean)
 is also Rupert, while its dual, the [snub cube](Nopert/SnubCube.lean), is not.
 Let $t$ be the [tribonacci constant](Rupert/Tribonacci.lean).
 The 38 vertices are the orbits of $(t^2,t^2,t^2)$, $(t^3,0,0)$ and
