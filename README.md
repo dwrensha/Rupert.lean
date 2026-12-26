@@ -1,7 +1,9 @@
 # Rupert.lean
 
 This project formalizes the [Rupert problem](https://en.wikipedia.org/wiki/Prince_Rupert%27s_cube)
-in [Lean](https://lean-lang.org/).
+in [Lean](https://lean-lang.org/),
+answering the problem for all 5 Platonic solids, all 13 Archimedean solids and all 13 Catalan solids.
+Among these 31 solids, we have 26 [positive results](#Positive results) and 5 [negative results](#negative-results).
 
 For a visual introduction to the problem, see these videos:
 
@@ -9,40 +11,21 @@ For a visual introduction to the problem, see these videos:
 [<img src="http://img.youtube.com/vi/jDTPBdxmxKw/maxresdefault.jpg" height="200px">](https://youtu.be/jDTPBdxmxKw)
 
 
-
 ## Main Definitions
 
 [`IsRupert`](Rupert/Basic.lean) defines a general version of the Rupert property that
 applies to sets in any finite-dimensional Euclidean
-affine space. Two copies can be moved by isometries so that, when projected
-orthogonally onto a common hyperplane, the closure of one shadow lies in the
-interior of the other. `IsRupertPair` allows the two sets to differ.
-
+affine space.
 In three dimensions, [`IsRupert3D`](Rupert/Coordinates.lean) describes the same
 property using rotation matrices, a planar translation, and projection onto
-the xy-plane.
+the xy-plane, while [Vertices](Rupert/Vertices.lean)
+formulates it in terms of finite sets of vertices.
 
-Each example defines `solid` as a convex hull. The [vertex formulations](Rupert/Vertices.lean)
-share a single rotation-and-projection criterion. Positive proofs typically use
-`IsRupertVertices` for an indexed family, while the certificate proofs use
-`IsRupertFinset` for a finite set. The [equivalence theorems](Rupert/Equivalences/CoordinatesVertices.lean)
-connect both to `IsRupert`.
-
-```lean
-import Rupert
-
-example : IsRupertVertices Cube.cube :=
-  (rupert_iff_rupert_vertices Cube.cube).mp Cube.rupert
-```
+The [equivalence theorems](Rupert/Equivalences/) show that all these definitions agree.
 
 ## Positive results
 
-The project covers all five Platonic solids, all 13 Archimedean solids and
-all 13 Catalan solids. Of these 31 solids, 26 are Rupert and five have
-[negative results](#negative-results).
-
 [Rupert/Solids](Rupert/Solids) contains one file per positive example.
-To import just the cube proof, use `import Rupert.Solids.Cube`.
 
 ### Platonic solids and other examples
 
