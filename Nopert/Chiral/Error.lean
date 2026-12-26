@@ -34,19 +34,10 @@ theorem rotate_error {ρ x y z : ℝ} (hρ : ρ ≤ 1) (hx : |x| ≤ ρ) (hy : |
     |(cayleyDenom x y z • ((cayleyMatrix x y z).toEuclideanLin X - X)) i| ≤ 12*ρ := by
   have hd := cayleyDenom_pos x y z
   fin_cases i
-  · apply le_trans (le_of_eq _) (coord hρ hx hy hz (hX 0) (hX 1) (hX 2))
-    congr 1
-    simp [cayleyMatrix,toLpLin_apply,dotProduct,Fin.sum_univ_three]
-    field_simp
-    unfold cayleyDenom
-    ring
-  · apply le_trans (le_of_eq _) (coord hρ hy hz hx (hX 1) (hX 2) (hX 0))
-    congr 1
-    simp [cayleyMatrix,toLpLin_apply,dotProduct,Fin.sum_univ_three]
-    field_simp
-    unfold cayleyDenom
-    ring
-  · apply le_trans (le_of_eq _) (coord hρ hz hx hy (hX 2) (hX 0) (hX 1))
+  on_goal 1 => apply le_trans (le_of_eq _) (coord hρ hx hy hz (hX 0) (hX 1) (hX 2))
+  on_goal 2 => apply le_trans (le_of_eq _) (coord hρ hy hz hx (hX 1) (hX 2) (hX 0))
+  on_goal 3 => apply le_trans (le_of_eq _) (coord hρ hz hx hy (hX 2) (hX 0) (hX 1))
+  all_goals
     congr 1
     simp [cayleyMatrix,toLpLin_apply,dotProduct,Fin.sum_univ_three]
     field_simp
@@ -59,8 +50,7 @@ theorem displacement {ρ p q x y z : ℝ} (hρ : ρ ≤ 1) (hx : |x| ≤ ρ) (hy
     -32*mass t*ρ ≤ cayleyDenom x y z *
       (score p q t.w.1 t.w.2 ((cayleyMatrix x y z).toEuclideanLin X) - score p q t.w.1 t.w.2 X) := by
   have hr := (abs_nonneg _).trans hx
-  have h := (abs_le.mp (project_bound t zero_le_one hp hq
-    (show 0 ≤ 12*ρ by positivity) _ (rotate_error hρ hx hy hz X hX))).1
+  have h := (abs_le.mp (project_bound t zero_le_one hp hq _ (rotate_error hρ hx hy hz X hX))).1
   have hm : (0:ℝ) ≤ mass t := by rw [mass_eq]; positivity
   simp only [project,PiLp.smul_apply,smul_eq_mul,PiLp.sub_apply] at h
   unfold score

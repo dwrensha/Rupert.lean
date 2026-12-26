@@ -1,27 +1,37 @@
 module
 public import Nopert.DeltoidalHexecontahedron.Check
-public import Nopert.Icosahedral.Contact.Interval
 public import Nopert.Icosahedral.Contact.Transfer
+public import Nopert.Icosahedral.PackedDomain
 
 @[expose] public section
 namespace Icosahedral.DH
 open Cayley.K Icosahedral.Contact
 
-/-- The three half-turn axes used near the threefold corner. -/
-def pin (i : Nat) : Fin 3 → Golden :=
-  if i = 0 then ![⟨10,-2⟩,⟨-10,6⟩,20]
-  else if i = 1 then ![⟨10,-2⟩,⟨10,-6⟩,20]
-  else ![⟨20,-4⟩,0,⟨0,8⟩]
-
 abbrev IV := Fin 3 → I
+
+def v3 (x y z : I) : IV
+  | ⟨0, _⟩ => x
+  | ⟨1, _⟩ => y
+  | ⟨2, _⟩ => z
+
+def enc (a b : Int) : I :=
+  let m := a * unit + b * 629397181890196
+  ⟨m + min 0 b, m + max 0 b⟩
+
+/-- Interval enclosures of the three half-turn axes used near the threefold corner. -/
+def pinI (i : Nat) : IV :=
+  if i = 0 then v3 (enc 10 (-2)) (enc (-10) 6) (pt 20)
+  else if i = 1 then v3 (enc 10 (-2)) (enc 10 (-6)) (pt 20)
+  else v3 (enc 20 (-4)) (pt 0) (enc 0 8)
+
 def crossI (a b : IV) : IV :=
-  ![a 1*b 2 + -(a 2*b 1), a 2*b 0 + -(a 0*b 2), a 0*b 1 + -(a 1*b 0)]
+  v3 (a 1*b 2 + -(a 2*b 1)) (a 2*b 0 + -(a 0*b 2)) (a 0*b 1 + -(a 1*b 0))
 def dotI (a b : IV) := a 0*b 0 + a 1*b 1 + a 2*b 2
 def normI (a : IV) := (a 0).sq + (a 1).sq + (a 2).sq
 
 /-- Scalar and vector parts (up to simultaneous sign) of H_n Cay(r) H_m. -/
 def closeI (n r : IV) (i : Nat) (k : Int) : Bool :=
-  let m := fun j => enclose (pin i j)
+  let m := pinI i
   let t := fun j => m j + crossI r m j
   let a := fun j => dotI r m * n j + -(crossI n t j)
   let w := dotI n t
@@ -31,23 +41,34 @@ def rotationI (b : KBox) : IV :=
   let r := rangeI b 4
   let s := if b.face % 2 = 0 then r else -r
   let (x,y,z) := gFace b.face s (r*rangeI b 2) (r*rangeI b 3)
-  ![x,y,z]
+  v3 x y z
+
+/-- Tube bounds `(a_lo, a_hi, b_hi, inv_radius)` for charts 8–11 (slopes in thousandths). -/
+def limits (m : Nat) : Int × Int × Int × Int :=
+  match m with
+  | 8 => (275,410,140,64)
+  | 9 => (320,410,50,50)
+  | 10 => (340,400,30,50)
+  | _ => (290,410,100,32)
 
 def redirect (b : KBox) (code : Nat) : Bool :=
   let u := rangeI b 0
   let v := rangeI b 1
   let d := pt 1 + -(u.sq + v.sq)
-  let n : IV := ![pt 2*u,pt 2*v,d]
+  let n : IV := v3 (pt 2*u) (pt 2*v) d
   let r := rotationI b
   let box (l h a c : Int) := slopes u d l h && slopes v d a c
+  let tube (m i : Nat) :=
+    let (a, h, c, k) := limits m
+    box a h 0 c && closeI n r i k
   decide (p2 b.K * scale b = unit ∧ 0 < d.lo) &&
   match code with
   | 1 => box 0 50 0 50 && decide (400*(normI r).hi ≤ unit)
   | 2 => box 258 307 135 200 && decide (400*(normI r).hi ≤ unit)
-  | 3 => box 275 410 0 140 && closeI n r 0 64
-  | 4 => box 320 410 0 50 && closeI n r 1 50
-  | 5 => box 340 400 0 30 && closeI n r 2 50
-  | _ => box 290 410 0 100 && closeI n r 0 32
+  | 3 => tube 8 0
+  | 4 => tube 9 1
+  | 5 => tube 10 2
+  | _ => tube 11 0
 
 inductive ProofTree where
   | split (d : Nat) (l r : ProofTree)
@@ -57,7 +78,7 @@ inductive ProofTree where
 
 def check (b : KBox) : ProofTree → Bool
   | .split d l r => Nat.blt d 5 && check (b.split d).1 l && check (b.split d).2 r
-  | .gap i p q => gap b false i p q
+  | .gap i p q => gap b i p q
   | .domain code => if code = 115 then Sep.turn (Sep.cell b false) else Packed.domain b code
   | .localCase code => redirect b code
 

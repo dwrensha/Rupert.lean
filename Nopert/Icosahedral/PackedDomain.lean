@@ -1,4 +1,5 @@
 module
+public import Nopert.Icosahedral.EndpointData
 public import Nopert.Icosahedral.GroupEndpointData
 @[expose] public section
 namespace Icosahedral.Packed
@@ -27,18 +28,18 @@ def endpointOrbit (upper : Bool) (b : KBox) (half : Bool) (g : Nat) : Bool :=
     else decide (0 < pLower (orbitGen Int.add Int.sub Int.mul (fun z => z) (fun i => pX i) b half C d))
 
 /-- A lower-corner test for leaving the outer viewing chamber. -/
-def endpointChamber (upper : Bool) (b : KBox) : Bool :=
+def endpointChamber (b : KBox) : Bool :=
   let u := b.c.getD 0 0 - b.h.getD 0 0
   let v := b.c.getD 1 0 - b.h.getD 1 0
   let U := p2 b.K
   let d := Endpoint.denominator
-  let q := Endpoint.lower + if upper then 1 else 0
+  let q := Endpoint.lower
   decide (0 ≤ u ∧ 0 ≤ v) &&
     decide (0 < (3*d+q)*u*U + (d+q)*v*U + d*(u*u+v*v-U*U))
 
 def domain (b : KBox) (code : Nat) : Bool :=
   decide (b.chart = 0 ∧ b.face < 6) &&
-    if code = 0 then endpointChamber false b && endpointChamber true b
+    if code = 0 then endpointChamber b
     else if code ≤ 120 then
       let half := 60 < code
       let g := (code - 1) % 60

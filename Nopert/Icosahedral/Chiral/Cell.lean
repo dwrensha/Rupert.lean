@@ -8,7 +8,6 @@ bounds in Cayley coordinates, from the twelve order-five neighbors. -/
 namespace IcoChiral
 open Cayley Matrix Icosahedral
 noncomputable section
-set_option maxHeartbeats 3000000
 
 theorem phi_interval : 161803/100000 ≤ phi ∧ phi ≤ 161804/100000 := by
   have h := Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)

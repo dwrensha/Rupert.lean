@@ -19,7 +19,7 @@ theorem ends_iff (s : Span) (f : ℤ → Bool) :
   · exact fun h => ⟨h _ (.inl rfl),.inr (h _ (.inr rfl))⟩
 
 /-- To bound a separately concave quadratic from below we can move one
-coordinate at a time to an endpoint. The slope here is the secant slope. -/
+coordinate at a time to an endpoint. Here `k` bounds the concavity of `f`. -/
 theorem extreme {s : Span} {x : ℝ} (hx : s.Has x) (f : ℝ → ℝ)
     (k : ℝ) (hk : 0 ≤ k)
     (shape : ∀ a b : ℝ, (b-x)*(f x-f a) - (x-a)*(f b-f x) = k*(b-a)*(x-a)*(b-x)) :

@@ -1,10 +1,10 @@
 module
-public import Nopert.Rhombicosidodecahedron.Contact.Switch
+public import Nopert.Rhombicosidodecahedron.Contact.Witness
 
 @[expose] public section
 namespace Icosahedral.RID
 open Icosahedral.Contact
-open Cayley Matrix Noperthedron
+open Cayley Matrix
 open scoped Matrix
 noncomputable section
 
@@ -46,7 +46,7 @@ theorem anchor_sym : base .upper * rot 24 = Q 0 pole * base .upper := by
   have he := congrArg evalM h
   rw [evalM_smul,evalM_smul,map_mul,map_mul,map_ofNat,map_ofNat] at he
   rw [base,rot,hh,Matrix.smul_mul,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_smul]
-  convert congrArg (fun M : Icosahedral.Sep.Mat => (1/400:ℝ) • M) he using 1 <;>
+  convert congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => (1/400:ℝ) • M) he using 1 <;>
     simp only [smul_smul] <;> norm_num
 
 theorem anchor_far : 1/16 ≤ q0 ⬝ᵥ q0 := by

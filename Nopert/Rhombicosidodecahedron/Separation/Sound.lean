@@ -1,12 +1,12 @@
 module
+public import Nopert.Rhombicosidodecahedron.HoleBounds
 public import Nopert.Rhombicosidodecahedron.Separation.Charts
 public import Nopert.Rhombicosidodecahedron.Separation.Gap
 
 @[expose] public section
 namespace Icosahedral.RID.Sep
 open Icosahedral.Sep
-open Cayley Cayley.K Cayley.Pack Noperthedron Matrix
-open scoped Matrix
+open Cayley Cayley.K Cayley.Pack Matrix
 noncomputable section
 
 def Blocked (f : ℕ) (p : Fin 5 → ℝ) : Prop :=
@@ -58,7 +58,7 @@ theorem local_proof (roots : ∀ f < 4, ∀ j < 5, Certified true (cornerRoot f 
   have hb := cornerRoot_inv f j (by omega) hj
   refine cover (fun k i X => i < 4 → CornerExcluded k i X) ?_ hb (roots f hf j hj)
     _ (kpt_mem_pts hb ht) hf
-  intro c _ tree ns ok X hx hface hh _
+  intro c _ tree ns ok X hx hface hh
   have fit := corner_fit hx hface hh
   cases tree with
   | split d l r => exact False.elim (ns d l r rfl)

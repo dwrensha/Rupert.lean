@@ -4,7 +4,6 @@ public import Nopert.Rhombicosidodecahedron.Contact.Sound
 @[expose] public section
 namespace Icosahedral.RID
 open Icosahedral.Contact
-open Cayley
 
 noncomputable section
 
@@ -78,7 +77,7 @@ theorem normalize (m : Chart) (a b x y z : ℝ)
     refine ⟨v,h,⟨sv,⟨div_nonneg ha pos.le,(div_le_one pos).mpr ah⟩,bv,by simp [v],
       by simp [v],by simp [v]⟩,⟨.inl rfl,outer _ _ rfl (fun _ => rfl)⟩,pos.le,hcap,?_,?_⟩
     · by_cases hm : m = .diagonal
-      · simp [v,alpha,hm,show (Chart.diagonal == .diagonal) = true from rfl]; field_simp
+      · simp [v,alpha,hm]; field_simp
       · have zero := le_antisymm ((ra hm).trans_eq er.symm) ha
         simp [v,alpha,zero]
     · simp [v,ex,ey,ez,← er,pos.ne']; field_simp
@@ -105,10 +104,7 @@ theorem normalize (m : Chart) (a b x y z : ℝ)
       · next hm =>
         have : u = 1 := by unfold u; rw [ite_eq_right hm,← e,div_self pr.ne']
         dsimp [v]; tauto
-  · by_cases hm : m = .diagonal
-    · simp [v,u,alpha,hm,show (Chart.diagonal == .diagonal) = true from rfl]; field_simp
-    · have he : (m == .diagonal) = false := by cases m <;> first | rfl | contradiction
-      simp [v,u,alpha,hm,he]; field_simp
+  · cases m <;> simp [v,u,alpha] <;> field_simp
   · simp [v,pos.ne']; field_simp; simp
 
 end

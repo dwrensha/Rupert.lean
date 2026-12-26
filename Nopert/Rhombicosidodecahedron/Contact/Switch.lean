@@ -1,11 +1,11 @@
 module
 public import Nopert.Rhombicosidodecahedron.Contact.Cover
+public import Nopert.Icosahedral.Moves
 
 @[expose] public section
 namespace Icosahedral.RID
 open Icosahedral.Contact
-open Cayley Matrix Noperthedron
-open scoped Matrix
+open Cayley Matrix
 noncomputable section
 
 /-- Half-turns about the viewing direction and about an inner symmetry axis

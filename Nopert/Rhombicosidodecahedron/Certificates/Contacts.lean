@@ -1,4 +1,5 @@
 module
+public import Nopert.Rhombicosidodecahedron.Contact.Sound
 public import Nopert.Rhombicosidodecahedron.Certificates.Diagonal
 public import Nopert.Rhombicosidodecahedron.Certificates.Lower
 public import Nopert.Rhombicosidodecahedron.Certificates.Upper
@@ -18,9 +19,6 @@ every join, so the decoder and the scheduling code are outside the proof.
 
 namespace Icosahedral.RID
 open Icosahedral.Contact
-
-set_option maxHeartbeats 0
-set_option maxRecDepth 100000
 
 @[expose] public def table : Chart → List (Test I)
   | .diagonal => diagonalTable
@@ -43,15 +41,15 @@ public theorem contact_join (m : Chart) (p : Box) (i : Nat)
   obtain ⟨r, hr⟩ := r
   exact ⟨.split i l r, by simp [check, hl, hr]⟩
 
-public theorem complete_cons (m : Chart) (z : Nat × Bool × Int × String)
-    (zs : List (Nat × Bool × Int × String))
-    (h : Certified m (root z.1 z.2.1 z.2.2.1))
-    (t : ∀ a ∈ zs, Certified m (root a.1 a.2.1 a.2.2.1)) :
-    ∀ a ∈ z :: zs, Certified m (root a.1 a.2.1 a.2.2.1) :=
+public theorem complete_cons (m : Chart) (z : Nat × Bool × Int)
+    (zs : List (Nat × Bool × Int))
+    (h : Certified m (root z.1 z.2.1 z.2.2))
+    (t : ∀ a ∈ zs, Certified m (root a.1 a.2.1 a.2.2)) :
+    ∀ a ∈ z :: zs, Certified m (root a.1 a.2.1 a.2.2) :=
   List.forall_mem_cons.mpr ⟨h, t⟩
 
 public theorem complete_nil (m : Chart) :
-    ∀ a ∈ ([] : List (Nat × Bool × Int × String)), Certified m (root a.1 a.2.1 a.2.2.1) := by
+    ∀ a ∈ ([] : List (Nat × Bool × Int)), Certified m (root a.1 a.2.1 a.2.2) := by
   simp
 
 open Lean Elab
@@ -86,12 +84,11 @@ private def run (worker : Option Nat) : CoreM Unit := do
       (.lower, ``Chart.lower, `lower_checked), (.upper, ``Chart.upper, `upper_checked)] do
     let m := mkConst tag
     let mut proofs := []
-    for z in plans chart do
-      let (a, pos, j, s) := z
+    for (a, pos, j, s) in plans chart do
       let some (t, []) := decode 100 s.toList | throwError "invalid contact plan for {tag}"
       let (proof, next) ← visit worker m (root a pos j) t i
       i := next
-      if worker.isNone then proofs := (z, proof) :: proofs
+      if worker.isNone then proofs := ((a, pos, j), proof) :: proofs
     if worker.isNone then
       let mut zs := []
       let mut proof := mkApp (mkConst ``complete_nil) m

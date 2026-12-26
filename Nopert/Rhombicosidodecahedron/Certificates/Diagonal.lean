@@ -1,8 +1,8 @@
 module
-public import Nopert.Rhombicosidodecahedron.Contact.Sound
+public import Nopert.Rhombicosidodecahedron.Contact.Witness
 public import Nopert.Icosahedral.Contact.ToExpr
-public meta import Nopert.Icosahedral.Contact.ToExpr
-public meta import Nopert.Rhombicosidodecahedron.Certificates.ContactPlan
+meta import Nopert.Icosahedral.Contact.ToExpr
+meta import Nopert.Rhombicosidodecahedron.Contact.Witness
 
 namespace Icosahedral.RID
 open Icosahedral.Contact

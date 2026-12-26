@@ -5,8 +5,7 @@ public import Nopert.Icosahedral.Separation.Gap
 @[expose] public section
 namespace Icosahedral.RID.Sep
 open Icosahedral.Sep
-open Cayley Matrix Noperthedron
-open scoped Matrix
+open Cayley Matrix
 noncomputable section
 
 variable {c : Cell} {u v x y z r h : ℝ}
@@ -14,8 +13,8 @@ variable {c : Cell} {u v x y z r h : ℝ}
 theorem combine_le {a b : Bool → ℝ} (le : ∀ e, a e ≤ b e) :
     (1-Icosahedral.Endpoint.weight)*a false + Icosahedral.Endpoint.weight*a true ≤
       (1-Icosahedral.Endpoint.weight)*b false + Icosahedral.Endpoint.weight*b true :=
-  add_le_add (mul_le_mul_of_nonneg_left (le false) (sub_nonneg.mpr Icosahedral.Endpoint.weight_bounds.2))
-    (mul_le_mul_of_nonneg_left (le true) Icosahedral.Endpoint.weight_bounds.1)
+  add_le_add (mul_le_mul_of_nonneg_left (le false) (sub_nonneg.mpr Icosahedral.Endpoint.weight_bounds.2.le))
+    (mul_le_mul_of_nonneg_left (le true) Icosahedral.Endpoint.weight_bounds.1.le)
 
 theorem support (hp : Positive c) (hc : Inside c u v x y z r h)
     {s : ℕ} (hs : s < 60) {p : Normal} (ok : valid c s p = true) :
@@ -38,9 +37,8 @@ theorem support (hp : Positive c) (hc : Inside c u v x y z r h)
   have pt : 0 < f (vertex T) := by
     rw [decomp]
     exact add_pos_of_pos_of_nonneg
-      (mul_pos (sub_pos.mpr (show Icosahedral.Endpoint.weight < 1 by
-        unfold Icosahedral.Endpoint.weight; linarith only [Icosahedral.Endpoint.sqrt_bounds.2])) (facts false).1)
-      (mul_nonneg Icosahedral.Endpoint.weight_bounds.1 (facts true).1.le)
+      (mul_pos (sub_pos.mpr Icosahedral.Endpoint.weight_bounds.2) (facts false).1)
+      (mul_nonneg Icosahedral.Endpoint.weight_bounds.1.le (facts true).1.le)
   have win : f (vertex T) ≤ (f.comp R.toEuclideanLin) (vertex (index s)) := by
     rw [decomp, decomp (f.comp _)]
     exact combine_le (a := fun e => f (Endpoint.point e T))

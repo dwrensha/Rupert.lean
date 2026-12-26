@@ -81,8 +81,8 @@ theorem rotation_bound (hp : Positive c) (hc : Inside c u v x y z r h)
     _ (by exact mul_nonneg (by positivity) hz) (l_shape U a b d m M r h i j k h P)
   obtain ⟨n,hn,nh⟩ := affine hc.hh (F i j k l) (by intros; simp only [F,gain,linear]; ring)
   refine le_trans ?_ (nh.trans (lh.trans (kz.trans (jy.trans (ix.trans le)))))
-  simp only [rotation, Bool.and_eq_true, ends_iff, decide_eq_true_eq] at ok
-  have row := ok.2 i hi j hj k hk l hl n hn
+  simp only [rotation, ends_iff, decide_eq_true_eq] at ok
+  have row := ok i hi j hj k hk l hl n hn
   let A := U^5*linear U a b d i j k n P
   let B := (n:ℝ)*quad U a b d m M i j k l P
   change _ ≤ r*(A+(n:ℝ)*r*quad U a b d m M i j k l P)

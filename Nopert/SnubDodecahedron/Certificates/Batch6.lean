@@ -1,6 +1,6 @@
 module
 public import Nopert.SnubDodecahedron.Certificates.Plan
-public meta import Nopert.SnubDodecahedron.Certificates.Plan
+meta import Nopert.SnubDodecahedron.Certificates.Plan
 
 set_option maxHeartbeats 0
 set_option Elab.async false

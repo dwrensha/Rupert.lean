@@ -1,11 +1,11 @@
 module
 public import Nopert.Icosahedral.EndpointData
-public import Nopert.Icosahedral.Rotations
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic
 
 @[expose] public section
 
 namespace Icosahedral.Endpoint
-open scoped Matrix
 
 theorem sqrt_bounds : (lower : ℝ) < denominator * Real.sqrt 5 ∧
     (denominator : ℝ) * Real.sqrt 5 < lower + 1 := by
@@ -23,11 +23,9 @@ theorem sqrt_bounds : (lower : ℝ) < denominator * Real.sqrt 5 ∧
 
 noncomputable def weight : ℝ := denominator * Real.sqrt 5 - lower
 
-theorem weight_bounds : 0 ≤ weight ∧ weight ≤ 1 := by
+theorem weight_bounds : 0 < weight ∧ weight < 1 := by
   have h := sqrt_bounds
   unfold weight
   constructor <;> linarith
 
 end Icosahedral.Endpoint
-
-end

@@ -1,5 +1,5 @@
 module
-public import Nopert.Cayley.Checker.KTree
+public import Nopert.Cayley.Checker.KGap
 
 @[expose] public section
 namespace Icosahedral

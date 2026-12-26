@@ -1,10 +1,9 @@
 module
 public import Nopert.Rhombicosidodecahedron.NeighborData
-public import Nopert.Rhombicosidodecahedron.Geometry
+public import Nopert.Rhombicosidodecahedron.VertexData
 
 @[expose] public section
 namespace Icosahedral.RID.Support
-open scoped Matrix
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 

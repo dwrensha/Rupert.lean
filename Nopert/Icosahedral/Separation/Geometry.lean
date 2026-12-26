@@ -4,7 +4,7 @@ public import Nopert.Cayley.Soundness.Pose
 
 @[expose] public section
 namespace Icosahedral.Sep
-open Cayley Matrix Noperthedron
+open Cayley Matrix
 open scoped Matrix
 noncomputable section
 

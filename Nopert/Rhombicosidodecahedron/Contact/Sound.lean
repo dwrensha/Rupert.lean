@@ -1,10 +1,12 @@
 module
-public import Nopert.Rhombicosidodecahedron.Certificates.ContactPlan
+public import Nopert.Rhombicosidodecahedron.Contact.Witness
+public import Nopert.Rhombicosidodecahedron.Support
+public import Nopert.Icosahedral.Separation.Gap
 
 @[expose] public section
 namespace Icosahedral.RID
 open Icosahedral.Contact
-open Cayley Matrix Noperthedron
+open Cayley Matrix
 noncomputable section
 
 variable {p : Box} {v : Params ℝ} {m : Chart} {h : ℝ} {R : Icosahedral.Sep.Mat}
@@ -49,7 +51,7 @@ theorem contact_sound (hv : InBox p v) (hh : (height m).Has h) (w : Contact)
 
 def Certified (m : Chart) (p : Box) : Prop := ∃ t, check (tests m) m p t = true
 
-def Complete (m : Chart) : Prop := ∀ z ∈ plans m, Certified m (root z.1 z.2.1 z.2.2.1)
+def Complete (m : Chart) : Prop := ∀ z ∈ faces m, Certified m (root z.1 z.2.1 z.2.2)
 
 theorem sound (hc : Certified m p) (hv : InBox p v) (hh : (height m).Has h)
     (hd : m = .upper → delta v ≤ 0) (hR : R ∈ SO3) (hr : Looks R (view m v h)) :
@@ -62,29 +64,13 @@ theorem sound (hc : Certified m p) (hv : InBox p v) (hh : (height m).Has h)
     · exact il hl ok.1
     · exact ir hr' ok.2
   | switch =>
-    simp only [check,Bool.and_eq_true,decide_eq_true_eq] at ok
-    have e : m = .upper := by
-      have ht := ok.1
-      cases m <;> first | rfl | contradiction
-    exact False.elim ((hd e).not_gt ((better_has hv).pos ok.2))
+    simp only [check,decide_eq_true_eq] at ok
+    exact False.elim ((hd ok.1).not_gt ((better_has hv).pos ok.2))
   | contact i =>
-    simp only [check,List.getD_eq_getElem?_getD,tests,List.getElem?_map] at ok
     cases he : (contacts m)[i]? with
-    | none =>
-      rw [he] at ok
-      change passes m p default = true at ok
-      have bad : ∀ m : Chart, (plane m p (default : Plane I)).lo = 0 := by
-        intro k
-        have z (x : I) : (⟨0,0⟩ : I)*x = ⟨0,0⟩ := by
-          change I.mul _ _ = _
-          simp [I.mul]
-        change (I.add ⟨0,0⟩ (height k * (⟨0,0⟩ * weight k p + ⟨0,0⟩ * p.b))).lo = _
-        rw [z,z,show (⟨0,0⟩:I) + ⟨0,0⟩ = ⟨0,0⟩ from rfl]
-        cases k <;> rfl
-      simp only [passes,Bool.and_eq_true,decide_eq_true_eq] at ok
-      exact False.elim ((ne_of_gt ok.1.2) (bad m))
+    | none => simp [check,tests,he] at ok
     | some w =>
-      rw [he] at ok
+      simp only [check,tests,List.getElem?_map,he,Option.map_some] at ok
       exact contact_sound hv hh w ok hR hr
 
 end

@@ -1,13 +1,12 @@
 module
 public import Nopert.Icosahedral.Contact.Ranges
 public import Nopert.Rhombicosidodecahedron.Contact.Anchor
-public import Nopert.Rhombicosidodecahedron.Separation.Sound
+public import Nopert.Rhombicosidodecahedron.Contact.Transfer
 
 @[expose] public section
 namespace Icosahedral.RID
 open Icosahedral.Contact
-open Cayley Matrix Noperthedron
-open scoped Matrix
+open Cayley Matrix
 noncomputable section
 
 open Cayley.K

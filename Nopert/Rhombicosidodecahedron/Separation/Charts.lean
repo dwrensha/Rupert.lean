@@ -1,12 +1,11 @@
 module
 public import Nopert.Icosahedral.Separation.Charts
-public import Nopert.Rhombicosidodecahedron.HoleBounds
+public import Nopert.Rhombicosidodecahedron.CornerRoots
 
 @[expose] public section
 namespace Icosahedral.RID.Sep
 open Icosahedral.Sep
-open Cayley Cayley.K Cayley.Pack
-open scoped Matrix
+open Cayley Cayley.K
 noncomputable section
 
 variable {b : KBox} {X : Fin 5 → ℝ}
@@ -16,7 +15,7 @@ theorem corner_fit (hx : X ∈ b.pts) (hf : b.face < 4) (hh : 0 < X 4) :
   let U : ℝ := p2 b.K
   have hU : 0 < U := by unfold U p2; positivity
   let j := min b.chart 3
-  let ratio (i : ℕ) : ℝ := if i = j then ((if b.chart = 4 then -1 else 1 : ℤ) : ℝ)
+  let ratio (i : ℕ) : ℝ := if i = j then (if b.chart = 4 then -1 else 1)
       else X ⟨(if i < j then i else i-1)%5, Nat.mod_lt _ (by decide)⟩
   let sg : ℝ := if b.face%2 = 0 then 1 else -1
   have ratios (i : ℕ) :

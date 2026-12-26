@@ -43,10 +43,8 @@ theorem interior_preserves_point_sym {n : ℕ} {S : Set (EuclideanSpace ℝ (Fin
 /--
 Taking the convex hull preserves point symmetry.
 -/
-lemma hull_preserves_pointsym {S : Set (EuclideanSpace ℝ (Fin 3))} (s_psym : PointSym S) :
+lemma hull_preserves_pointsym {n : ℕ} {S : Set (EuclideanSpace ℝ (Fin n))} (s_psym : PointSym S) :
     PointSym (convexHull ℝ S) := by
   apply pointsym_of_neg_image_eq
   rw [Set.image_neg_eq_neg, ← convexHull_neg, ← Set.image_neg_eq_neg,
     neg_image_eq_if_pointsym S s_psym]
-
-end

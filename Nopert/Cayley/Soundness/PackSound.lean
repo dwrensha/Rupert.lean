@@ -7,7 +7,7 @@ public import Nopert.Cayley.Soundness.PackDecode
 /-!
 # The checker's packed bounds are sound
 
-`pLower`, `qLower` and `pStats` (layouts `L3`, `L5` of `Nopert.Cayley.Checker.KPack`) bound polynomial
+`pLower` and `qLower` (layouts `L3`, `L5` of `Nopert.Cayley.Checker.KPack`) bound polynomial
 expressions that fit the layout and have coefficient norm below `2^(PW-1)`.
 -/
 
@@ -88,22 +88,4 @@ theorem qLower_le {e : PE} (h : L5.Fits e) (hb : e.nrm < O) {t : Fin 5 → ℝ}
   rw [qLower, onesL5_eq, evensL5_eq, qX_eq, pLowerL_eq L5_good h (by decide) hc hS]
   exact lower_le_ev L5_good h (by decide) ht
 
-/-- The packed statistics (layout `L3`). -/
-theorem pStats_sound {e : PE} (h : L3.Fits e) (hb : e.nrm < O) {t : Fin 5 → ℝ}
-    (ht : ∀ i, |t i| ≤ 1) :
-    let st := pStats (e.ev fun i => pX i)
-    (st.c0 : ℝ) - st.slack ≤ e.ev t ∧ |e.ev t - st.c0| ≤ st.abs := by
-  obtain ⟨hc, hS⟩ := sum_lt_of_nrm L3_good h hb
-  intro st
-  have hst : st = pStatsL (packN PW (fun _ => 1) L3.n) (packN PW (evI L3) L3.n) (e.ev (kron L3)) := by
-    simp only [st, pStats, onesL3_eq, evensL3_eq, pX_eq]
-  obtain ⟨h1, h2, h3⟩ := pStatsL_eq L3_good h (by decide) hc hS
-  rw [hst, h1, h2, h3]
-  refine ⟨?_, abs_ev_sub_le L3_good h (by decide) ht⟩
-  have := lower_le_ev L3_good h (by decide) ht
-  push_cast at this
-  exact this
-
 end Cayley.Pack
-
-end

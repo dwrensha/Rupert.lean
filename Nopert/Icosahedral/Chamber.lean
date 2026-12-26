@@ -1,8 +1,7 @@
 module
 
-public import Nopert.Icosahedral.Golden
-public import Mathlib.LinearAlgebra.Matrix.Notation
-public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic
 
 @[expose] public section
 

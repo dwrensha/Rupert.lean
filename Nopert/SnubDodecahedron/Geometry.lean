@@ -10,38 +10,27 @@ namespace SnubDodecahedron
 open IcoChiral Chiral.Packed
 open Icosahedral (phi rot)
 noncomputable section
-set_option maxHeartbeats 0
-set_option maxRecDepth 10000
 
 def cubic (x : ℝ) := x^3 + 2*x^2 - phi^2
 
 def xiI : I := ⟨943151259243881817126719892570,943151259243881817126719892571⟩
 
 theorem exists_xi : ∃ x, xiI.Has x ∧ cubic x = 0 := by
-  let l : ℝ := 943151259243881817126719892570 / 10^30
-  let u : ℝ := 943151259243881817126719892571 / 10^30
-  have hphi := phi_has
-  have h : (1618033988749894848204586834365:ℝ) ≤ phi*(unit:ℝ) ∧
-      phi*(unit:ℝ) ≤ 1618033988749894848204586834366 := by
-    have he : phiI = ⟨1618033988749894848204586834365,1618033988749894848204586834366⟩ := by
-      decide +kernel
-    rw [he] at hphi
-    norm_num [I.Has] at hphi
-    exact hphi
+  let l : ℝ := xiI.lo / unit
+  let u : ℝ := xiI.hi / unit
+  have ⟨hsl, hsu⟩ := sqrt_has
   have hc : ContinuousOn cubic (Set.Icc l u) := by unfold cubic; fun_prop
   have hl : cubic l ≤ 0 := by
-    rw [cubic,phi_sq]
-    norm_num [l,unit] at h ⊢
+    rw [cubic, phi_sq, phi]
+    norm_num [l, xiI, sqrtI, unit] at hsl ⊢
     linarith
   have hu : 0 ≤ cubic u := by
-    rw [cubic,phi_sq]
-    norm_num [u,unit] at h ⊢
+    rw [cubic, phi_sq, phi]
+    norm_num [u, xiI, sqrtI, unit] at hsu ⊢
     linarith
-  obtain ⟨x,⟨a,b⟩,he⟩ := intermediate_value_Icc (show l ≤ u by norm_num [l,u]) hc
-    (show (0:ℝ) ∈ Set.Icc (cubic l) (cubic u) from ⟨hl,hu⟩)
-  refine ⟨x,?_,he⟩
-  norm_num [I.Has,xiI,unit,l,u] at a b ⊢
-  constructor <;> linarith
+  obtain ⟨x, ⟨a, b⟩, he⟩ := intermediate_value_Icc
+    (div_le_div_of_nonneg_right (by norm_num [xiI]) posUnit.le) hc ⟨hl, hu⟩
+  exact ⟨x, ⟨(div_le_iff₀ posUnit).mp a, (le_div_iff₀ posUnit).mp b⟩, he⟩
 
 /-- The isolated root is the only real root. Dividing out its linear
 factor leaves a quadratic with strictly positive minimum. -/
@@ -94,7 +83,7 @@ theorem symmetry : Invariant vertices := by
   intro X
   simp [vertices,IcoChiral.image,vertex]
 
-theorem grid_valid : Valid grid := by decide +kernel
+theorem grid_valid : Valid grid := Valid.ofList (by decide)
 
 theorem close : Close grid (scaled (cloud vertex)) := by
   refine grid_close rfl (fun i => rotate i seedI) (fun i => rotate_has seed_has i) ?_

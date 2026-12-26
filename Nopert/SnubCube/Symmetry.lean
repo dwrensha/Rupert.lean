@@ -83,8 +83,7 @@ theorem symReal_mul (g h : SymIndex) :
   rw [symReal, symReal, ← Matrix.map_mul, symMatrix_mul]
   rfl
 
-theorem symReal_mem_SO3 (g : SymIndex) :
-    symReal g ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+theorem symReal_mem_SO3 (g : SymIndex) : symReal g ∈ SO3 := by
   rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
   constructor
   · rw [symReal, ← Matrix.transpose_map, ← Matrix.map_mul,
@@ -155,7 +154,6 @@ theorem exists_viewAct_inChamber (w : Fin 3 → ℝ) :
 def slot : SymIndex → Fin 24 :=
   ![0,1,2,3,13,12,15,14,18,19,16,17,5,4,7,6,8,9,10,11,22,23,20,21]
 
-set_option maxHeartbeats 0 in
 theorem vertex_slot (i : SymIndex) : vertex (slot i) =
     (symReal i).toEuclideanLin (vertex 0) := by
   ext k

@@ -1,11 +1,10 @@
 module
 public import Nopert.Icosahedral.Separation.Gap
 public import Nopert.Icosahedral.ChamberOrbit
-public import Nopert.Cayley.Soundness.Reduction
 
 @[expose] public section
 namespace Icosahedral.Sep
-open Cayley Matrix Noperthedron
+open Cayley Matrix
 open scoped Matrix
 noncomputable section
 
@@ -23,9 +22,7 @@ theorem turn_bound (u v : ℝ) (q : V)
   let R := outerRot u v
   let n := R 2
   have hR := outerRot_mem_SO3 u v
-  have hn : n 0^2 + n 1^2 + n 2^2 = 1 := by
-    have h := congrFun (congrFun (SO3_mul_transpose hR) 2) 2
-    simpa [n,R,Matrix.mul_apply,Fin.sum_univ_three,pow_two] using h
+  have hn : n 0^2 + n 1^2 + n 2^2 = 1 := view_unit hR
   have he : (Matrix.of fun i j => 2*n i*n j - (1:ℝ)*(1 : Mat) i j) = hp u v true := by
     ext i j
     have h := congrFun (congrFun (SO3_transpose_mul hR) i) j

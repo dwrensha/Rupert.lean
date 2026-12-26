@@ -1,10 +1,8 @@
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Rupert.Coordinates
 
 @[expose] public section
-open Pointwise
 open Matrix
 
 noncomputable

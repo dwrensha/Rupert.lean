@@ -1,6 +1,5 @@
 module
 public import Nopert.Icosahedral.Chiral.Cell
-public import Nopert.Cayley.Soundness.Pose
 
 /-! A translated passage implies the balanced support inequalities
 in the reduced chamber. No central symmetry or reflection is used. -/

@@ -19,7 +19,9 @@ def height : Chart → I
   | _ => ⟨0, unit / 16⟩
 
 def weight (m : Chart) (p : Box) : I :=
-  if m == .diagonal then p.a else p.s*p.a
+  match m with
+  | .diagonal => p.a
+  | _ => p.s*p.a
 
 def plane (m : Chart) (p : Box) (f : Plane I) : I :=
   f.c + height m*(f.a*weight m p + f.b*p.b)
@@ -31,8 +33,9 @@ def bound (m : Chart) (p : Box) (f : Gap I) : I :=
   let t := lin p f.a*u + lin p f.b*v +
     p.s*(quad p f.base + h*(quad p f.a*u + quad p f.b*v))
   let l := lin p f.base + h*t
-  f.base.c + h*(if m == .diagonal then f.a.c*p.a + f.b.c*v + p.s*l
-    else f.b.c*v + p.s*(f.a.c*p.a+l))
+  f.base.c + h*(match m with
+    | .diagonal => f.a.c*p.a + f.b.c*v + p.s*l
+    | _ => f.b.c*v + p.s*(f.a.c*p.a+l))
 
 def passes (m : Chart) (p : Box) (w : Test I) : Bool :=
   decide (0 ≤ (bound m p w.gap).lo) && decide (0 < (plane m p w.top).lo) &&
@@ -51,8 +54,24 @@ inductive Tree where
 
 def check (tests : List (Test I)) (m : Chart) (p : Box) : Tree → Bool
   | .split i l r => check tests m (split p i false) l && check tests m (split p i true) r
-  | .contact i => passes m p (tests.getD i default)
-  | .switch => m == .upper && decide (0 < (better p).lo)
+  | .contact i => match tests[i]? with | none => false | some w => passes m p w
+  | .switch => decide (m = .upper ∧ 0 < (better p).lo)
+
+def root (i : Nat) (positive : Bool) (j : Int) : Box :=
+  let full : I := ⟨-unit,unit⟩
+  let half : I := ⟨0,unit⟩
+  let p : Box := ⟨half,half,full,full,full,full⟩
+  let p := if j == -3 then p.set 0 (pt 1)
+    else if j == 1 then p.set 1 (pt 1)
+    else p.set 2 (pt (if j == -2 || j == -1 then -1 else 1))
+  p.set i (pt (if positive then 1 else -1))
+
+def faces (m : Chart) : List (Nat × Bool × Int) :=
+  let coords := match m with
+    | .diagonal => [(3,true),(3,false),(4,true),(4,false),(5,true),(5,false)]
+    | _ => [(1,true),(3,true),(3,false),(4,true),(4,false),(5,true),(5,false)]
+  let js : List Int := match m with | .diagonal => [-3,-2,1,2] | _ => [-3,-1,0]
+  coords.flatMap fun (a, pos) => js.map fun j => (a, pos, j)
 
 end Icosahedral.RID
 end

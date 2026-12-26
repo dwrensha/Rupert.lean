@@ -7,13 +7,12 @@ public import Nopert.Cayley.Soundness.KSem
 /-!
 # Dyadic boxes and the six faces of the Cayley parameter cube
 
-These coverage lemmas are shared by the 60- and 90-vertex proofs.
+These coverage lemmas are shared by the icosahedral proofs.
 -/
 
 namespace Cayley.Pack
 
-open Cayley.K Real
-open scoped Matrix
+open Cayley.K
 
 /-- The invariants of the boxes produced by the walk. -/
 structure Inv (b : KBox) : Prop where
@@ -139,16 +138,6 @@ theorem split_cover (b : KBox) (hb : Inv b) (d : ℕ) (hd : d < 5) {X : Fin 5 �
             push_cast; rw [pow_succ, abs_le]; constructor <;> linarith
           · simp only [getD_set_eq _ _ _ hlc2, getD_set_eq _ _ _ hlh2]
             push_cast; rw [pow_succ, abs_le]; constructor <;> linarith
-
-theorem split_big (b : KBox) (hb : Inv b) (d : ℕ) (hd : 5 ≤ d) :
-    (b.split d).1 = b ∧ (b.split d).2 = b := by
-  have hh : b.h.getD d 0 = 0 := by
-    simp [List.getD_eq_getElem?_getD, hb.lenh, hd]
-  have hc : ∀ x : ℤ, b.c.set d x = b.c := fun x => List.set_eq_of_length_le (by rw [hb.lenc]; exact hd)
-  have hh' : ∀ x : ℤ, b.h.set d x = b.h := fun x => List.set_eq_of_length_le (by rw [hb.lenh]; exact hd)
-  unfold KBox.split; dsimp only
-  rw [hh]
-  simp [hc, hh']
 
 theorem kpt_ge (b : KBox) (t : Fin 5 → ℝ) (ht : ∀ i, |t i| ≤ 1) (i : Fin 5) (hh : 0 ≤ b.h.getD i 0) :
     ((b.c.getD i 0 - b.h.getD i 0 : ℤ) : ℝ) / 2 ^ b.K ≤ kpt b t i ∧

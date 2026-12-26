@@ -1,6 +1,6 @@
 module
 public import Nopert.DeltoidalHexecontahedron.Certificates.Local
-public meta import Nopert.DeltoidalHexecontahedron.Certificates.Local
+meta import Nopert.DeltoidalHexecontahedron.Certificates.Local
 namespace Icosahedral.DH.Local
 
 set_option maxRecDepth 100000

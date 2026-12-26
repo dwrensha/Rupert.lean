@@ -1,12 +1,12 @@
 module
 public import Nopert.Rhombicosidodecahedron.Contact.Anchor
 public import Nopert.Rhombicosidodecahedron.Contact.Transfer
+public import Nopert.Icosahedral.Moves
 
 @[expose] public section
 namespace Icosahedral.RID
 open Icosahedral.Contact
-open Cayley Matrix Noperthedron
-open scoped Matrix
+open Cayley Matrix
 noncomputable section
 
 /-- Recentring at either anchor contracts the Cayley distance in our ball. -/
@@ -43,7 +43,7 @@ theorem near {p q : V} (hq : 1/16 ≤ q ⬝ᵥ q)
     unfold u
     nlinarith only [hn,sq_nonneg (p ⬝ᵥ q - q ⬝ᵥ q)]
 
-theorem recenter {p : V} {R : Icosahedral.Sep.Mat} {f : ℕ}
+theorem recenter {p : V} {R : Matrix (Fin 3) (Fin 3) ℝ} {f : ℕ}
     (h : (p-signed f q0) ⬝ᵥ (p-signed f q0) ≤ (1/16:ℝ)^2)
     (rp : RupPair R (R * cayV p)) :
     ∃ d : V, RupPair R (R * (cayV d * base .upper)) ∧

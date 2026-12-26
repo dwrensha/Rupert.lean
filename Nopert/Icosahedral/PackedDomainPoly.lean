@@ -3,7 +3,7 @@ public import Nopert.Icosahedral.PackedDomain
 public import Nopert.Cayley.Soundness.KDomPoly
 @[expose] public section
 namespace Icosahedral.Packed
-open Cayley Cayley.K Cayley.Pack
+open Cayley.K Cayley.Pack
 
 section map
 variable {R S : Type} (addR subR mulR : R → R → R) (cR : ℤ → R) (xR : Fin 5 → R)

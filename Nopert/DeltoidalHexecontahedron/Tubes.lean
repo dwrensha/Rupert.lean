@@ -3,8 +3,7 @@ public import Nopert.DeltoidalHexecontahedron.Caps
 @[expose] public section
 
 namespace Icosahedral.DH.Local
-open Icosahedral.Contact Matrix Cayley Cayley.Pack Noperthedron
-open scoped Matrix
+open Icosahedral.Contact Cayley Cayley.Pack
 noncomputable section
 
 def HasVec (a : IV) (x : V) := ∀ i, (a i).Has (x i)
@@ -13,7 +12,7 @@ variable {u v : IV} {x y : V}
 
 theorem has_cross (a : HasVec u x) (b : HasVec v y) : HasVec (crossI u v) (cp x y) := by
   intro i
-  fin_cases i <;> simp only [crossI,cp,sub_eq_add_neg] <;>
+  fin_cases i <;> simp only [crossI,v3,cp,sub_eq_add_neg] <;>
     exact ((a _).mul (b _)).add ((a _).mul (b _)).neg
 
 theorem has_dot (a : HasVec u x) (b : HasVec v y) : (dotI u v).Has (x ⬝ᵥ y) := by
@@ -24,17 +23,21 @@ theorem has_norm (a : HasVec u x) : (normI u).Has (x ⬝ᵥ x) := by
   simp only [dotProduct,Fin.sum_univ_three]
   exact ((a 0).sq.add (a 1).sq).add (a 2).sq
 
-theorem close_sound {n r : V} {i : Nat} {k : ℤ} (hk : 0 < k)
+theorem close_sound {n r : V} {i : Nat} {k : ℤ} (hi : i < 3) (hk : 0 < k)
     (hn : HasVec u n) (hr : HasVec v r) (ok : closeI u v i k = true) :
     let m := ev (pin i)
     let w := score n m r
     let d := w⁻¹ • alt n m r
     0 < w ∧ d ⬝ᵥ d ≤ (1/(k:ℝ))^2 := by
   intro m w d
-  let mi := fun j => enclose (pin i j)
+  let mi := pinI i
   let t := fun j => mi j + crossI v mi j
   let a := fun j => dotI v mi * u j + -(crossI u t j)
-  have hm : HasVec mi m := fun _ => enclose_has _
+  have hm : HasVec mi m := by
+    intro j
+    have he : pinI i j = enclose (pin i j) := by interval_cases i <;> fin_cases j <;> rfl
+    rw [show mi j = enclose (pin i j) from he]
+    exact enclose_has _
   have ht : HasVec t (m + cp r m) := fun j => (hm j).add (has_cross hr hm j)
   have hw : (dotI u t).Has w := has_dot hn ht
   have ha : HasVec a (alt n m r) := by
@@ -80,7 +83,7 @@ theorem tube (ok : Checked) (m i : Nat) (hm : 8 ≤ m ∧ m < 12) (hi : i < 3)
     (hn : HasVec u n) (hp : HasVec v r) (test : closeI u v i k = true) :
     ¬ RupPair R (R * cayV r) := by
   intro fit
-  obtain ⟨pos,dist⟩ := close_sound hk hn hp test
+  obtain ⟨pos,dist⟩ := close_sound hi hk hn hp test
   have f := flip hr look' (pin_norm i hi) pos.ne' fit
   rw [pin_eq i hi,← eq] at f
   have pk : (0:ℝ) < k := by exact_mod_cast hk

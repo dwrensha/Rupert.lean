@@ -3,8 +3,7 @@ public import Nopert.DeltoidalHexecontahedron.Flip
 public import Nopert.Icosahedral.ChamberOrbit
 @[expose] public section
 namespace Icosahedral.DH.Local
-open Icosahedral.Contact Matrix Cayley Noperthedron
-open scoped Matrix
+open Icosahedral.Contact Cayley
 noncomputable section
 
 def Checked : Prop := ∀ m < 12, Complete m
@@ -113,12 +112,12 @@ theorem diagonal (ok : Checked) (hr : R ∈ SO3) (look : Looks R (slopeV A B))
   by_cases left : 0 ≤ l
   · refine cap ok 2 (by decide) hr l w ⟨left,by unfold l u t; linarith [mul_le_mul_of_nonneg_left hx.2 (by linarith : 0 ≤ 5-r)]⟩ hw (ray_look look ?_) hd
     funext i
-    fin_cases i <;> norm_num [ray,N,X,Y,wall,K,ev,applyVec,edge1,pin,l,w,u,t,x,y,r,golden,slopeV,
+    fin_cases i <;> norm_num [ray,N,X,Y,wall,K,Icosahedral.Contact.N,Icosahedral.Contact.K,Icosahedral.Contact.Y,ev,applyVec,edge1,l,w,u,t,x,y,r,golden,slopeV,
       map_ofNat] <;> ring_nf <;> simp only [five,five3] <;> ring
   by_cases right : 0 ≤ z
   · refine cap ok 4 (by decide) hr w z hw ⟨right,by unfold z u t; linarith [mul_le_mul_of_nonneg_left hy.1 (by linarith : 0 ≤ 5-r)]⟩ (ray_look look ?_) hd
     funext i
-    fin_cases i <;> norm_num [ray,N,X,Y,wall,K,ev,applyVec,edge2,pin,z,w,u,t,x,y,r,golden,slopeV,
+    fin_cases i <;> norm_num [ray,N,X,Y,wall,K,Icosahedral.Contact.N,Icosahedral.Contact.K,Icosahedral.Contact.Y,ev,applyVec,edge2,z,w,u,t,x,y,r,golden,slopeV,
       map_ofNat] <;> ring_nf; simp only [five]; ring
   let a := -((5+2*r)/10)*x+r/10*y
   let b := -(r/10)*x-(5+2*r)/10*y
@@ -129,7 +128,7 @@ theorem diagonal (ok : Checked) (hr : R ∈ SO3) (look : Looks R (slopeV A B))
   refine cap ok 3 (by decide) hr a b ⟨pa,by unfold a; linarith⟩ ⟨pb,by unfold b; linarith⟩
     (ray_look look ?_) hd
   funext i
-  fin_cases i <;> norm_num [ray,N,X,Y,wall,ev,applyVec,edge1,edge2,pin,a,b,x,y,r,golden,slopeV,
+  fin_cases i <;> norm_num [ray,N,X,Y,wall,Icosahedral.Contact.N,ev,applyVec,edge1,edge2,a,b,x,y,r,golden,slopeV,
     map_ofNat] <;> ring_nf <;> simp only [five,five3] <;> ring
 
 end

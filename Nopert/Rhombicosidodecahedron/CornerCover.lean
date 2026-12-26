@@ -4,7 +4,6 @@ public import Mathlib.Tactic
 @[expose] public section
 
 namespace Icosahedral.RID
-open scoped Matrix
 
 /-- The five charts used by the corner certificates cover the punctured
 joint small-coordinate box. The omitted point has identity relative rotation. -/

@@ -1,10 +1,8 @@
 module
 
 public import Nopert.Chiral.DPoly
-public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Data.List.GetD
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.FieldSimp
@@ -44,8 +42,6 @@ noncomputable def evalL (n : ℕ) (l : List (DP n)) (x : ℕ → ℝ) : ℝ :=
 
 theorem eval_succ (n : ℕ) (a : DP (n + 1)) (x : ℕ → ℝ) :
     eval (n + 1) a x = evalL n (toL a) x := rfl
-
-theorem eval_zero_vars (a : DP 0) (x : ℕ → ℝ) : eval 0 a x = ((toZ a : ℤ) : ℝ) := rfl
 
 @[simp] theorem toL_ofL {n : ℕ} (l : List (DP n)) : toL (ofL l) = l := rfl
 @[simp] theorem toZ_ofZ (q : ℤ) : toZ (ofZ q) = q := rfl
@@ -107,10 +103,6 @@ theorem evalL_map_mul (n : ℕ) (a : DP n) (ih : ∀ (b : DP n) (x : ℕ → ℝ
       simp only [addL, mulL] at h ih
       simp only [convMul, h, evalL_map_mul n c (eval_mul n c), evalL_cons, eval_zero, ih]
       ring
-
-@[simp] theorem eval_sub (n : ℕ) (a b : DP n) (x : ℕ → ℝ) :
-    eval n (sub n a b) x = eval n a x - eval n b x := by
-  simp [sub]; ring
 
 theorem eval_X : ∀ (n i : ℕ), i < n → ∀ x : ℕ → ℝ, eval n (X n i) x = x i
   | 0, _, h, _ => absurd h (Nat.not_lt_zero _)

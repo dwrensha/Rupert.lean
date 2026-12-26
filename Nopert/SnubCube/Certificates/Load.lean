@@ -3,8 +3,6 @@ public import Nopert.SnubCube.Global
 public meta import Nopert.SnubCube.Global
 public meta import Nopert.Chiral.Load
 public meta import Nopert.SnubCube.Certificates.Plan
-public meta import Lean.Elab.Command
-public meta import Lean.AddDecl
 
 /- Adapted from NopertTriakisTetrahedron's FDKernel/Prove.lean (Apache-2.0).
 The split skeleton assigns subtrees to workers. Each worker submits the
@@ -33,7 +31,7 @@ private def declare (name : Name) (box proof : Expr) : CoreM Unit :=
     name, levelParams := [], type := mkApp (mkConst ``Certified) box, value := proof }
 
 private def join (b : Box) (i : Nat) (l r : Expr) : Expr :=
-  mkApp5 (mkConst ``certified_split) (boxE b) (mkRawNatLit i) reflTrue l r
+  mkApp4 (mkConst ``certified_split) (boxE b) (mkRawNatLit i) l r
 
 /-- Separate declarations let the kernel release its reduction cache between
 chunks. Using literal boxes means a join only needs to compute one split. -/

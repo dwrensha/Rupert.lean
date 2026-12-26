@@ -4,7 +4,6 @@ public import Nopert.Rhombicosidodecahedron.Contact.Check
 public meta import Nopert.Rhombicosidodecahedron.Contact.Check
 
 namespace Icosahedral.RID
-open Icosahedral.Contact
 public section
 
 deriving instance Lean.ToExpr for Tree

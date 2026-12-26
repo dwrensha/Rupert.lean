@@ -52,8 +52,11 @@ theorem orbit_real (b : KBox) (half : Bool) (C : I9) (d : Int) (t : Fin 5 → �
       simp only [transpose_mul, transpose_transpose]
       rw [trace_mul_comm]
       simp only [mul_assoc]
+    have h0 := kptm b t 0
+    have h1 := kptm b t 1
+    simp only [Fin.val_zero, Fin.val_one] at h0 h1
     simp only [orbitGen, ite_true, frob_real, nmat_m3, nmat_m3t, p2_cast,
-      kptm0, kptm1, hGen_real]
+      h0, h1, hGen_real]
     rw [hH, hn, htr]
     simp only [transpose_smul, Matrix.mul_smul, Matrix.smul_mul, trace_smul, smul_smul, smul_eq_mul, key]
     rw [show ∀ a : ℝ, a*a = a^2 from fun a => (pow_two a).symm, hdo]
@@ -103,13 +106,9 @@ theorem orbit_contradiction (b : KBox) (hc : b.chart = 0) (hf : b.face < 6)
     trace_smul, trace_smul] at hm
   simp only [smul_eq_mul] at hm
   have hθ := Endpoint.weight_bounds
-  have hpos0 := mul_nonneg (sub_nonneg.mpr hθ.2) (le_of_lt (sub_pos.mpr h0))
-  have hpos1 := mul_nonneg hθ.1 (le_of_lt (sub_pos.mpr h1))
-  by_cases hzero : Endpoint.weight = 0
-  · simp only [hzero, sub_zero, one_mul, zero_mul, add_zero] at hm
-    exact (not_lt_of_ge hm) h0
-  · have hstrict := mul_pos (lt_of_le_of_ne hθ.1 (Ne.symm hzero)) (sub_pos.mpr h1)
-    nlinarith
+  have hpos0 := mul_pos (sub_pos.mpr hθ.2) (sub_pos.mpr h0)
+  have hpos1 := mul_pos hθ.1 (sub_pos.mpr h1)
+  nlinarith
 
 /-- The domain predicate excludes the conjunction used in the geometric
 reduction: chamber membership and maximal trace in the signed group orbit. -/
@@ -123,8 +122,7 @@ theorem domain_sound (b : KBox) (code : Nat) (hok : domain b code = true)
   simp only [domain, Bool.and_eq_true, decide_eq_true_eq] at hok
   obtain ⟨⟨hc,hf⟩,hok⟩ := hok
   split_ifs at hok with h0 h120
-  · simp only [Bool.and_eq_true] at hok
-    exact endpointChamber_excludes b hh hok.1 t ht hch
+  · exact endpointChamber_excludes b hh hok t ht hch
   · simp only [Bool.and_eq_true] at hok
     obtain ⟨hlo,hhi⟩ := hok
     exact orbit_contradiction b hc hf _ ((code-1)%60) (Nat.mod_lt _ (by norm_num)) hlo hhi t ht hmax

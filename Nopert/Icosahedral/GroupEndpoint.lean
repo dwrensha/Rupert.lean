@@ -1,6 +1,7 @@
 module
 public import Nopert.Icosahedral.GroupEndpointData
 public import Nopert.Icosahedral.Endpoint
+public import Nopert.Icosahedral.Rotations
 public import Nopert.Cayley.Soundness.KDomPoly
 @[expose] public section
 namespace Icosahedral.Endpoint

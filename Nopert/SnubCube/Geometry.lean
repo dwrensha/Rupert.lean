@@ -1,9 +1,8 @@
 module
-public import Nopert.SnubCube.Tribonacci
+public import Rupert.Tribonacci
 public import Nopert.SnubCube.Check
 public import Nopert.Chiral.Geometry
 public import Nopert.Cayley.Soundness.CayleyMatrix
-public import Nopert.Cayley.Soundness.Shadow
 
 @[expose] public section
 namespace SnubCube
@@ -28,7 +27,6 @@ private def enc (a : ℝ) : ℤ :=
 
 private def code (v : ℝ³) (k : Fin 3) := enc (v k)
 
-set_option maxHeartbeats 0 in
 private theorem code_vertex (i : Fin 24) :
     code (vertex i) = let a := (orbit (1:ℤ) 2 3).getD i (0,0,0)
                       ![a.1,a.2.1,a.2.2] := by

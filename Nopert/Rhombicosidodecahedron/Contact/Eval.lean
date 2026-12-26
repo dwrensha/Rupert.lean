@@ -9,7 +9,9 @@ open Icosahedral.Contact
 noncomputable section
 
 def alpha (m : Chart) (v : Params ℝ) :=
-  if m == .diagonal then v.a else v.s*v.a
+  match m with
+  | .diagonal => v.a
+  | _ => v.s*v.a
 
 def delta (v : Params ℝ) :=
   -(4*(3*v.b))*v.s*v.x + v.s*v.s*v.a*(10*v.y + -(4*v.a)) + -((3*v.b)*(3*v.b))
@@ -17,9 +19,9 @@ def delta (v : Params ℝ) :=
 variable {p : Box} {v : Params ℝ} {m : Chart} {h : ℝ}
 
 theorem weight_has (m : Chart) (hv : InBox p v) : (weight m p).Has (alpha m v) := by
-  unfold weight alpha
-  split
+  cases m
   · exact hv.2.1
+  · exact hv.1.mul hv.2.1
   · exact hv.1.mul hv.2.1
 
 theorem plane_has (hv : InBox p v) (hh : (height m).Has h) (f : Plane Golden) :
@@ -42,18 +44,17 @@ theorem bound_has (hv : InBox p v) (hh : (height m).Has h) (f : Gap Golden) :
     ((linear_has hv f.b).mul hb)).add (hs.mul tq)))
   unfold bound
   dsimp only [Gap.map]
-  split
-  · next he =>
-    have ht := (enclose_has f.base.c).add (hh.mul ((((enclose_has f.a.c).mul hv.2.1).add
+  cases m
+  · have ht := (enclose_has f.base.c).add (hh.mul ((((enclose_has f.a.c).mul hv.2.1).add
       ((enclose_has f.b.c).mul hb)).add (hs.mul tl)))
     convert ht using 1 <;> try rfl
-    simp only [Gap.eval,Form.eval,Form.map,alpha,he,ite_true]
+    simp only [Gap.eval,Form.eval,Form.map,alpha]
     ring
-  · next he =>
+  all_goals
     have ht := (enclose_has f.base.c).add (hh.mul (((enclose_has f.b.c).mul hb).add
       (hs.mul (((enclose_has f.a.c).mul hv.2.1).add tl))))
     convert ht using 1 <;> try rfl
-    simp only [Gap.eval,Form.eval,Form.map,alpha,he,Bool.false_eq_true,ite_false]
+    simp only [Gap.eval,Form.eval,Form.map,alpha]
     ring
 
 theorem better_has (hv : InBox p v) : (better p).Has (delta v) := by

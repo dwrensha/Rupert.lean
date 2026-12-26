@@ -1,9 +1,8 @@
 module
 public import Nopert.DeltoidalHexecontahedron.SupportData
-public import Nopert.Cayley.Soundness.Reduction
+public import Nopert.DeltoidalHexecontahedron.Geometry
 @[expose] public section
 namespace Icosahedral.DH.Support
-open scoped Matrix
 
 /-- Every difference from the base vertex is a nonnegative combination of
 up to five local directions. Denominators are retained to keep data integral. -/
@@ -51,7 +50,7 @@ theorem local_maximum (f : ℝ³ →ₗ[ℝ] ℝ) (s : Fin 62)
     rw [← rot_vertex (inverseIndex g) j]
     have hm : rot g * rot (inverseIndex g) = 1 := by
       rw [rot_inverse]
-      exact Cayley.SO3_mul_transpose (rot_mem_SO3 g)
+      exact rot_orthogonal g
     simp only [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, hm, Matrix.one_mulVec,
       WithLp.toLp_ofLp]
   simpa only [F, LinearMap.comp_apply, he, g, rot_vertex, frame_base] using hh

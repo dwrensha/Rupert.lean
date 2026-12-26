@@ -6,17 +6,17 @@ public import Nopert.Icosahedral.Moves
 public import Nopert.Icosahedral.Separation.Gap
 @[expose] public section
 namespace Icosahedral.DH
-open Cayley Matrix Noperthedron Icosahedral.Sep
-open scoped Matrix
+open Cayley Matrix Icosahedral.Sep
 noncomputable section
 variable {c : Cell} {u v x y z r h : ℝ}
 
 def index (i : ℕ) : Fin 62 := ⟨i%62,Nat.mod_lt _ (by decide)⟩
 
 theorem point_vec (e : Bool) (i : Fin 62) :
-    Sep.vec (lift3 (Points.vertex e i.val)) = (132*(Points.denominator:ℝ)) •
+    Sep.vec (lift3 (Points.vertex e i.val)) = (132*(Icosahedral.Endpoint.denominator:ℝ)) •
       (Points.point e i).ofLp := by
-  have hd : (Points.denominator:ℝ) ≠ 0 := by norm_num [Points.denominator]
+  have hd : (Icosahedral.Endpoint.denominator:ℝ) ≠ 0 := by
+    norm_num [Icosahedral.Endpoint.denominator]
   funext k
   fin_cases k <;> simp [Points.point,Points.vertex,Sep.vec,lift3] <;> field_simp
 
@@ -32,8 +32,8 @@ theorem endpoint_sound (hp : Positive c) (hc : Inside c u v x y z r h)
   intro w T R
   simp only [endpoint,Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq,ends_iff,
     List.all_eq_true,List.mem_range,decide_eq_true_eq] at ok
-  let A : ℝ := 132*Points.denominator
-  have hA : 0 < A := by norm_num [A, Points.denominator]
+  let A : ℝ := 132*Icosahedral.Endpoint.denominator
+  have hA : 0 < A := by norm_num [A, Icosahedral.Endpoint.denominator]
   let P (i : ℕ) := lift3 (Points.vertex e i)
   let f (i : ℕ) (m : ℝ) := score (c.U:ℝ) p.a p.b p.d m (P i)
   have top : T.val = p.top := Nat.mod_eq_of_lt ht
@@ -73,10 +73,10 @@ theorem endpoint_sound (hp : Positive c) (hc : Inside c u v x y z r h)
     exact le_of_mul_le_mul_left gain hA
 
 theorem combine_le {a b : Bool → ℝ} (le : ∀ e, a e ≤ b e) :
-    (1-Points.weight)*a false + Points.weight*a true ≤
-      (1-Points.weight)*b false + Points.weight*b true :=
-  add_le_add (mul_le_mul_of_nonneg_left (le false) (sub_nonneg.mpr Points.weight_bounds.2))
-    (mul_le_mul_of_nonneg_left (le true) Points.weight_bounds.1)
+    (1-Icosahedral.Endpoint.weight)*a false + Icosahedral.Endpoint.weight*a true ≤
+      (1-Icosahedral.Endpoint.weight)*b false + Icosahedral.Endpoint.weight*b true :=
+  add_le_add (mul_le_mul_of_nonneg_left (le false) (sub_nonneg.mpr Icosahedral.Endpoint.weight_bounds.2.le))
+    (mul_le_mul_of_nonneg_left (le true) Icosahedral.Endpoint.weight_bounds.1.le)
 
 theorem support (hp : Positive c) (hc : Inside c u v x y z r h)
     {s : ℕ} (hs : s < 62) {p : Normal} (ok : valid c s p = true) :
@@ -94,14 +94,13 @@ theorem support (hp : Positive c) (hc : Inside c u v x y z r h)
   let T := index p.top
   let f := fn w
   have decomp (g : ℝ³ →ₗ[ℝ] ℝ) (i : Fin 62) : g (vertex i) =
-      (1-Points.weight)*g (Points.point false i) + Points.weight*g (Points.point true i) := by
+      (1-Icosahedral.Endpoint.weight)*g (Points.point false i) + Icosahedral.Endpoint.weight*g (Points.point true i) := by
     rw [Points.vertex_interpolate, map_add, map_smul, map_smul]; rfl
   have pt : 0 < f (vertex T) := by
     rw [decomp]
     exact add_pos_of_pos_of_nonneg
-      (mul_pos (sub_pos.mpr (show Points.weight < 1 by
-        unfold Points.weight; linarith only [Points.sqrt_bounds.2])) (facts false).1)
-      (mul_nonneg Points.weight_bounds.1 (facts true).1.le)
+      (mul_pos (sub_pos.mpr Icosahedral.Endpoint.weight_bounds.2) (facts false).1)
+      (mul_nonneg Icosahedral.Endpoint.weight_bounds.1.le (facts true).1.le)
   have win : f (vertex T) ≤ (f.comp R.toEuclideanLin) (vertex (index s)) := by
     rw [decomp, decomp (f.comp _)]
     exact combine_le (a := fun e => f (Points.point e T))
@@ -115,9 +114,9 @@ theorem support (hp : Positive c) (hc : Inside c u v x y z r h)
       (b := fun e => f (Points.point e T)) (fun e => (facts e).2.1 k)
   exact ⟨pt.trans_le win, fun j => (top j).trans win⟩
 
-theorem gap_sound {b : K.KBox} {small : Bool} (he : c = cell b small) (hU : 0 < (c.U:ℝ))
+theorem gap_sound {b : K.KBox} (he : c = cell b false) (hU : 0 < (c.U:ℝ))
     (hc : Inside c u v x y z r h) (hh : 0 < h) {s : ℕ} {p q : Normal}
-    (ok : gap b small s p q = true) :
+    (ok : gap b s p q = true) :
     let R := outer c.U u v h
     ¬ RupPair R (R * cayV (radiusVec c.U x y z r h)) := by
   intro R

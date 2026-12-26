@@ -1,6 +1,7 @@
 module
 public import Nopert.Chiral.Bounds
 public import Nopert.Chiral.Geometry
+public import Nopert.Cayley.Soundness.CayleyMatrix
 
 @[expose] public section
 namespace Chiral

@@ -36,7 +36,7 @@ def realQuat (q : Quaternion ℚ) : Quaternion ℝ :=
 /-- Check the nonzero quaternion condition before casting to the reals. -/
 lemma rotation_mem_SO3 (q : Quaternion ℚ) (h : q.normSq ≠ 0) :
     matrix_of_quat (realQuat q) ∈ SO3 := by
-  apply matrix_of_quat_is_s03
+  apply matrix_of_quat_is_SO3
   simp only [Quaternion.normSq_def', realQuat] at h ⊢
   exact_mod_cast h
 

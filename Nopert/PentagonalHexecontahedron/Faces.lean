@@ -16,9 +16,6 @@ open Icosahedral (phi rot inverseIndex rot_inverse)
 open SnubDodecahedron (seed seedI seed_has xi xi_pos)
 noncomputable section
 
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 10000
-
 /-- Snub dodecahedron vertex indices incident to each representative pole. -/
 @[expose] public def face : Fin 3 → Finset (Fin 60) :=
   ![{0,23,54}, {0,23,33}, {0,13,31,44,53}]
@@ -36,10 +33,8 @@ private theorem vertex_zero : SnubDodecahedron.vertex 0 = seed := by
 private theorem vertex54 : SnubDodecahedron.vertex 54 = !₂[-seed 0,-seed 1,xi] := by
   ext k
   fin_cases k <;>
-    norm_num [SnubDodecahedron.vertex, rot, Icosahedral.gZ, Icosahedral.groupData,
-      Icosahedral.evalM, Icosahedral.Golden.valHom, Zsqrtd.toReal_apply,
-      RingHom.mapMatrix_apply, toLpLin_apply, mulVec, dotProduct, Fin.sum_univ_three,
-      show seed 2 = xi from rfl] <;> ring
+    simp [SnubDodecahedron.vertex, Icosahedral.rot_z, toLpLin_apply, dotProduct,
+      Fin.sum_univ_three, show seed 2 = xi from rfl]
 
 private theorem first_face (i : Fin 60) (hi : i ∈ face 0) :
     SnubDodecahedron.vertex i ⬝ᵥ pole 0 = 1 := by
@@ -51,8 +46,7 @@ private theorem first_face (i : Fin 60) (hi : i ∈ face 0) :
     simp [pole, dotProduct, Fin.sum_univ_three, hs, hz]
     ring
   · rw [vertex23]
-    have h := neighbor_has
-    have hd := (((h 0).mul (seed_has 1)).sub ((h 1).mul (seed_has 0))).pos (by decide +kernel)
+    have hd := slope_denom_pos
     simp [pole, slope, dotProduct, Fin.sum_univ_three]
     field_simp
     ring
@@ -73,7 +67,7 @@ private theorem incident (j : Fin 3) (i : Fin 60) (hi : i ∈ face j) :
   · contradiction
   · simp [pole, seed, dotProduct, Fin.sum_univ_three]
     linear_combination (xi-1)*(phi-1)*phi_sq
-  · have hd := ((seed_has 1).add (phi_has.mul (seed_has 2))).pos (by decide +kernel)
+  · have hd := height_denom_pos
     simp [pole, height, dotProduct, Fin.sum_univ_three]
     field_simp
 

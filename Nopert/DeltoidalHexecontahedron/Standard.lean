@@ -3,8 +3,6 @@ public import Nopert.DeltoidalHexecontahedron.Geometry
 
 @[expose] public section
 namespace Icosahedral.DH
-open Matrix
-open scoped Matrix
 noncomputable section
 
 /-- McCooey's generators for the deltoidal hexecontahedron. -/
@@ -105,11 +103,6 @@ theorem card_deltoidalHexecontahedron : deltoidalHexecontahedron.card = 62 := by
     rw [Finset.coe_image,axes_image]
   rw [h,Finset.card_image_of_injective _ rotInj,vertices,Finset.card_image_of_injective _ inj]
   simp
-
-theorem centrally_symmetric : PointSym (deltoidalHexecontahedron : Set ℝ³) := by
-  rw [← axes_image,vertices_coe]
-  rintro _ ⟨_,⟨i,rfl⟩,rfl⟩
-  exact ⟨_,⟨negativeIndex i,rfl⟩,by rw [vertex_antipode,map_neg]⟩
 
 theorem standard_of_table (h : ¬ IsRupertFinset vertices) : ¬ IsRupertFinset deltoidalHexecontahedron := by
   rintro ⟨I,hI,t,O,hO,inc⟩

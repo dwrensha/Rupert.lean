@@ -2,7 +2,6 @@ module
 
 public import Nopert.DeltoidalHexecontahedron.Data
 public import Nopert.Icosahedral.Shadow
-public import Rupert.Vertices
 
 @[expose] public section
 

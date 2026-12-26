@@ -2,7 +2,6 @@ module
 
 public import Nopert.Chiral.Expressions
 public import Nopert.Chiral.DPolySound
-public import Mathlib.Topology.Algebra.Order.Polynomial
 public import Mathlib.Analysis.SpecificLimits.Basic
 
 /- Adapted from NopertTriakisTetrahedron, Noperts/Triakis/FD/Kron.lean (Apache-2.0). -/
@@ -578,138 +577,37 @@ theorem Ex.nonnegC_of_nonneg {e : Ex} (he : e.nonneg = true) : nonnegC 5 e.poly 
 
 /-! ### Variables beyond the fifth do not matter -/
 
-/-- `e` as a polynomial in `zⱼ`, the other variables being fixed. -/
-noncomputable def Ex.toP (j : ℕ) (z : ℕ → ℝ) : Ex → Polynomial ℝ
-  | .c k => Polynomial.C (k : ℝ)
-  | .aff i lo w => if i = j then Polynomial.C (lo : ℝ) + Polynomial.C (w : ℝ) * Polynomial.X
-      else Polynomial.C ((lo : ℝ) + w * z i)
-  | .add a b => a.toP j z + b.toP j z
-  | .mul a b => a.toP j z * b.toP j z
-  | .smul k a => Polynomial.C (k : ℝ) * a.toP j z
-
-theorem Ex.eval_toP (j : ℕ) (z : ℕ → ℝ) (s : ℝ) : ∀ e : Ex,
-    (e.toP j z).eval s = e.real (Function.update z j s)
-  | .c k => by simp [Ex.toP, Ex.real]
-  | .aff i lo w => by
-    by_cases h : i = j
-    · subst h; simp [Ex.toP, Ex.real]
-    · simp [Ex.toP, Ex.real, h]
-  | .add a b => by simp [Ex.toP, Ex.real, Ex.eval_toP j z s a, Ex.eval_toP j z s b]
-  | .mul a b => by simp [Ex.toP, Ex.real, Ex.eval_toP j z s a, Ex.eval_toP j z s b]
-  | .smul k a => by simp [Ex.toP, Ex.real, Ex.eval_toP j z s a]
-
-/-- A bound for the indices of the variables. -/
-def Ex.vars : Ex → ℕ
-  | .c _ => 0
-  | .aff i _ _ => i + 1
-  | .add a b => max a.vars b.vars
-  | .mul a b => max a.vars b.vars
-  | .smul _ a => a.vars
-
-theorem Ex.real_congr (z z' : ℕ → ℝ) : ∀ e : Ex, (∀ i < e.vars, z i = z' i) →
-    e.real z = e.real z'
-  | .c k, _ => rfl
-  | .aff i lo w, h => by simp [Ex.real, h i (by simp [Ex.vars])]
-  | .add a b, h => by
-    simp only [Ex.real]
-    rw [Ex.real_congr z z' a (fun i hi => h i (lt_of_lt_of_le hi (le_max_left _ _))),
-      Ex.real_congr z z' b (fun i hi => h i (lt_of_lt_of_le hi (le_max_right _ _)))]
-  | .mul a b, h => by
-    simp only [Ex.real]
-    rw [Ex.real_congr z z' a (fun i hi => h i (lt_of_lt_of_le hi (le_max_left _ _))),
-      Ex.real_congr z z' b (fun i hi => h i (lt_of_lt_of_le hi (le_max_right _ _)))]
-  | .smul k a, h => by
-    simp only [Ex.real]
-    rw [Ex.real_congr z z' a h]
-
-/-- `zᵢ = tᵢ / (1 - tᵢ)` -/
-noncomputable def hz (t : ℕ → ℝ) : ℕ → ℝ := fun i => t i / (1 - t i)
-
-/-- `t` with `N` coordinates from the fifth on set to zero. -/
-noncomputable def zN (N : ℕ) (t : ℕ → ℝ) : ℕ → ℝ := fun i => if 5 ≤ i ∧ i < 5 + N then 0 else t i
+theorem Ex.real_eq_of_deg_zero {e : Ex} (h5 : ∀ i, 5 ≤ i → e.deg i = 0)
+    (z : ℕ → ℝ) : e.real z = e.real (fun i => if i < 5 then z i else 0) := by
+  induction e with
+  | c _ => rfl
+  | aff i lo w =>
+    by_cases hi : i < 5
+    · simp [Ex.real, hi]
+    · have := h5 i (by omega)
+      simp [Ex.deg] at this
+  | add a b iha ihb =>
+    simp only [Ex.real, Ex.deg] at *
+    rw [iha fun i hi => by have := h5 i hi; omega, ihb fun i hi => by have := h5 i hi; omega]
+  | mul a b iha ihb =>
+    simp only [Ex.real, Ex.deg] at *
+    rw [iha fun i hi => by have := h5 i hi; omega, ihb fun i hi => by have := h5 i hi; omega]
+  | smul k a iha =>
+    simp only [Ex.real, Ex.deg] at *
+    rw [iha h5]
 
 section
-variable {e : Ex} (F : (ℕ → ℝ) → ℝ) (hF : Continuous F)
+variable {e : Ex} (h5 : ∀ i, 5 ≤ i → e.deg i = 0) (F : (ℕ → ℝ) → ℝ) (hF : Continuous F)
   (h : ∀ t : ℕ → ℝ, (∀ i < 5, 0 ≤ t i ∧ t i < 1) →
     F t = (∏ i ∈ Finset.range 5, (1 - t i) ^ e.deg i) * e.real (fun i => t i / (1 - t i)))
-include hF h
+include h5 hF h
 
-/-- Since `F` is continuous at `tⱼ = 1`, the polynomial `e` cannot depend on `zⱼ` for `j ≥ 5`. -/
-theorem Ex.real_update_zero (t : ℕ → ℝ) (ht : ∀ i < 5, 0 ≤ t i ∧ t i < 1) (j : ℕ) (hj : 5 ≤ j) :
-    e.real (Function.update (hz t) j 0) = e.real (hz t) := by
-  set Q := e.toP j (hz t) with hQdef
-  set P0 := ∏ i ∈ Finset.range 5, (1 - t i) ^ e.deg i with hP0def
-  have hP0 : P0 ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i hi =>
-    pow_ne_zero _ (sub_pos.mpr (ht i (mem_range.mp hi)).2).ne'
-  have hkey : ∀ τ : ℝ, F (Function.update t j τ) = P0 * Q.eval (τ / (1 - τ)) := by
-    intro τ
-    rw [h (Function.update t j τ) (fun i hi => by
-      rw [Function.update_of_ne (by omega)]; exact ht i hi), hQdef, Ex.eval_toP]
-    congr 1
-    · apply prod_congr rfl
-      intro i hi
-      rw [Function.update_of_ne (by have := mem_range.mp hi; omega)]
-    · congr 1
-      funext i
-      by_cases hij : i = j
-      · subst hij; simp
-      · simp [hz, hij]
-  have hcont : Continuous (fun τ : ℝ => F (Function.update t j τ)) :=
-    hF.comp (continuous_const.update j continuous_id)
-  have hτ : ∀ n : ℕ, ((n : ℝ) / (n + 1)) / (1 - (n : ℝ) / (n + 1)) = n := by
-    intro n
-    have : ((n : ℝ) + 1) ≠ 0 := by positivity
-    field_simp
-    ring
-  have h1 : Tendsto (fun n : ℕ => F (Function.update t j ((n : ℝ) / (n + 1)))) atTop
-      (𝓝 (F (Function.update t j 1))) :=
-    (hcont.tendsto 1).comp (tendsto_natCast_div_add_atTop (1 : ℝ))
-  by_cases hdeg : 0 < Q.degree
-  · have h2 : Tendsto (fun n : ℕ => |Q.eval (n : ℝ)|) atTop atTop :=
-      (Q.abs_tendsto_atTop hdeg).comp tendsto_natCast_atTop_atTop
-    have h3 := (h1.div_const P0).abs
-    have heq : (fun n : ℕ => |F (Function.update t j ((n : ℝ) / (n + 1))) / P0|) =
-        fun n : ℕ => |Q.eval (n : ℝ)| := by
-      funext n
-      rw [hkey, mul_div_cancel_left₀ _ hP0, hτ n]
-    rw [heq] at h3
-    exact absurd h2 (not_tendsto_atTop_of_tendsto_nhds h3)
-  · have hQ := Polynomial.eq_C_of_degree_le_zero (not_lt.mp hdeg)
-    have hc : ∀ s : ℝ, Q.eval s = Q.coeff 0 := fun s => by
-      conv_lhs => rw [hQ]
-      simp
-    rw [← Ex.eval_toP, ← hQdef, hc, ← hc (hz t j), hQdef, Ex.eval_toP, Function.update_eq_self]
-
-theorem Ex.real_zN : ∀ (N : ℕ) (t : ℕ → ℝ), (∀ i < 5, 0 ≤ t i ∧ t i < 1) →
-    e.real (hz (zN N t)) = e.real (hz t)
-  | 0, t, _ => by
-    have : zN 0 t = t := by funext i; simp [zN]
-    rw [this]
-  | N + 1, t, ht => by
-    have hD : ∀ i < 5, 0 ≤ zN N t i ∧ zN N t i < 1 := by
-      intro i hi
-      simpa [zN, show ¬ 5 ≤ i by omega] using ht i hi
-    have : hz (zN (N + 1) t) = Function.update (hz (zN N t)) (5 + N) 0 := by
-      funext i
-      by_cases hi : i = 5 + N
-      · subst hi; simp [hz, zN]
-      · have hiff : (5 ≤ i ∧ i < 5 + (N + 1)) ↔ (5 ≤ i ∧ i < 5 + N) := by omega
-        simp [hz, zN, hiff, hi]
-    rw [this, Ex.real_update_zero F hF h (zN N t) hD (5 + N) (by omega),
-      Ex.real_zN N t ht]
-
+omit hF in
 /-- On the half-open cube, `F` is the Bernstein form of `e.poly`. -/
 theorem Ex.F_eq_evalB_of_lt (t : ℕ → ℝ) (ht : ∀ i < 5, 0 ≤ t i ∧ t i < 1) :
     F t = evalB 5 e.poly (fun i => e.deg i) t := by
-  rw [evalB_eq 5 _ _ t e.degLE_poly (fun i hi => (ht i hi).2.ne), Ex.eval_poly, h t ht]
-  congr 1
-  show e.real (hz t) = _
-  rw [← Ex.real_zN F hF h e.vars t ht]
-  apply Ex.real_congr
-  intro i hi
-  by_cases h5 : i < 5
-  · simp [hz, zN, h5, show ¬ 5 ≤ i by omega]
-  · simp [hz, zN, h5, show 5 ≤ i ∧ i < 5 + e.vars by omega]
+  rw [evalB_eq 5 _ _ t e.degLE_poly (fun i hi => (ht i hi).2.ne), Ex.eval_poly, h t ht,
+    Ex.real_eq_of_deg_zero h5]
 
 /-- By continuity, also on the closed cube. -/
 theorem Ex.F_eq_evalB (t : ℕ → ℝ) (ht : ∀ i < 5, 0 ≤ t i ∧ t i ≤ 1) :
@@ -722,7 +620,7 @@ theorem Ex.F_eq_evalB (t : ℕ → ℝ) (ht : ∀ i < 5, 0 ≤ t i ∧ t i ≤ 1
   have hD : ∀ n : ℕ, F (((1 : ℝ) - 1 / ((n : ℝ) + 1)) • t) =
       evalB 5 e.poly (fun i => e.deg i) (((1 : ℝ) - 1 / ((n : ℝ) + 1)) • t) := by
     intro n
-    apply Ex.F_eq_evalB_of_lt F hF h
+    apply Ex.F_eq_evalB_of_lt h5 F h
     intro i hi
     have hpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
     have hle : 1 / ((n : ℝ) + 1) ≤ 1 := by
@@ -740,12 +638,13 @@ end
 
 /-- A continuous function that is the Bernstein form of `e` on the half-open cube is
 nonnegative on the closed cube when `e.nonneg`. -/
-theorem Ex.nonneg_sound {e : Ex} (he : e.nonneg = true) (F : (ℕ → ℝ) → ℝ) (hF : Continuous F)
+theorem Ex.nonneg_sound {e : Ex} (he : e.nonneg = true) (h5 : ∀ i, 5 ≤ i → e.deg i = 0)
+    (F : (ℕ → ℝ) → ℝ) (hF : Continuous F)
     (h : ∀ t : ℕ → ℝ, (∀ i < 5, 0 ≤ t i ∧ t i < 1) →
       F t = (∏ i ∈ Finset.range 5, (1 - t i) ^ e.deg i) * e.real (fun i => t i / (1 - t i))) :
     ∀ t : ℕ → ℝ, (∀ i < 5, 0 ≤ t i ∧ t i ≤ 1) → 0 ≤ F t := by
   intro t ht
-  rw [Ex.F_eq_evalB F hF h t ht]
+  rw [Ex.F_eq_evalB h5 F hF h t ht]
   exact evalB_nonneg 5 _ _ t (Ex.nonnegC_of_nonneg he) ht
 
 

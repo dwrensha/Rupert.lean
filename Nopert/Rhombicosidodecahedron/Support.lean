@@ -1,10 +1,9 @@
 module
 public import Nopert.Rhombicosidodecahedron.SupportData
-public import Nopert.Cayley.Soundness.Reduction
+public import Nopert.Rhombicosidodecahedron.Geometry
 
 @[expose] public section
 namespace Icosahedral.RID.Support
-open scoped Matrix
 
 /-- Every difference from the base vertex is a nonnegative combination of
 four local directions. Denominators are retained to keep data integral. -/
@@ -52,25 +51,10 @@ theorem local_maximum (f : ℝ³ →ₗ[ℝ] ℝ) (s : Fin 60)
     rw [← rot_vertex (inverseIndex g) j]
     have hm : rot g * rot (inverseIndex g) = 1 := by
       rw [rot_inverse]
-      exact Cayley.SO3_mul_transpose (rot_mem_SO3 g)
+      exact rot_orthogonal g
     simp only [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, hm, Matrix.one_mulVec,
       WithLp.toLp_ofLp]
   simpa only [F, LinearMap.comp_apply, he, g, rot_vertex, frame_zero] using hh
-
-/-- If every edge leaving a nonempty region points downhill, a maximum over
-that region is a maximum over the whole polyhedron. -/
-theorem region_bound (f : ℝ³ →ₗ[ℝ] ℝ) (A : Finset (Fin 60)) (hA : A.Nonempty)
-    (hboundary : ∀ a ∈ A, ∀ k : Fin 4, adjacent a k ∉ A →
-      f (vertex (adjacent a k)) ≤ f (vertex a))
-    (c : ℝ) (hc : ∀ a ∈ A, f (vertex a) ≤ c) :
-    ∀ j : Fin 60, f (vertex j) ≤ c := by
-  obtain ⟨a,ha,hm⟩ := Finset.exists_max_image A (fun a => f (vertex a)) hA
-  have hlocal : ∀ k : Fin 4, f (vertex (adjacent a k)) ≤ f (vertex a) := by
-    intro k
-    by_cases hk : adjacent a k ∈ A
-    · exact hm _ hk
-    · exact hboundary a ha k hk
-  exact fun j => (local_maximum f a hlocal j).trans (hc a ha)
 
 end Icosahedral.RID.Support
 end

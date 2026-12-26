@@ -2,7 +2,6 @@ module
 public import Nopert.DeltoidalHexecontahedron.Points
 public import Nopert.DeltoidalHexecontahedron.Neighbors
 public import Nopert.Icosahedral.Separation.Check
-public import Nopert.Icosahedral.PackedDomain
 
 @[expose] public section
 namespace Icosahedral.DH
@@ -24,8 +23,8 @@ def endpoint (c : Cell) (s : Nat) (w : Normal) (upper : Bool) : Bool :=
 def valid (c : Cell) (s : Nat) (w : Normal) : Bool :=
   decide (w.top < 62) && endpoint c s w false && endpoint c s w true
 
-def gap (b : KBox) (small : Bool) (s : Nat) (p q : Normal) : Bool :=
-  let c := cell b small
+def gap (b : KBox) (s : Nat) (p q : Normal) : Bool :=
+  let c := cell b false
   decide (s < 62 ∧ 0 ≤ c.h.lo ∧ 0 ≤ c.u.lo ∧ 0 ≤ c.v.lo ∧ 0 ≤ c.r.lo) &&
     viewTest c p.a p.b p.d && viewTest c (-q.a) (-q.b) (-q.d) &&
     valid c s p && valid c s q

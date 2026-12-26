@@ -14,13 +14,10 @@ private def axis2 (m : Chart) (j : Fin 4) : Int :=
     (if j.val = 1 then 2 else if j.val = 2 then -2 else 1)
   else if j.val = 1 then 0 else -1
 
-private def labels (m : Chart) :=
-  (plans m).map fun e => (e.1,e.2.1,e.2.2.1)
-
 private theorem present (m : Chart) :
     ∀ (i : Fin 7) (j : Fin 4), (i.val < 6 ∨ m ≠ .diagonal) →
-    (j.val < 3 ∨ m = .diagonal) → (axisNo i,side i,axis2 m j) ∈ labels m := by
-  cases m <;> decide +kernel
+    (j.val < 3 ∨ m = .diagonal) → (axisNo i,side i,axis2 m j) ∈ faces m := by
+  cases m <;> decide
 
 private theorem boxes {m : Chart} {v : Params ℝ} (ok : Complete m) (hv : Full v)
     (face : Face m v) : ∃ p, Certified m p ∧ InBox p v := by
@@ -50,11 +47,8 @@ private theorem boxes {m : Chart} {v : Params ℝ} (ok : Complete m) (hv : Full 
     · exact ⟨6,.inr hm,fun _ z => ⟨z.1,hp _ h,z.2.2⟩⟩
   obtain ⟨i,hi,ip⟩ := i
   have sub (j : Fin 4) (hj : j.val < 3 ∨ m = .diagonal) :
-      Certified m (root (axisNo i) (side i) (axis2 m j)) := by
-    obtain ⟨e,he,eq⟩ := List.mem_map.mp (present m i j hi hj)
-    simp only [Prod.mk.injEq] at eq
-    rw [← eq.1, ← eq.2.1, ← eq.2.2]
-    exact ok e he
+      Certified m (root (axisNo i) (side i) (axis2 m j)) :=
+    ok _ (present m i j hi hj)
   have rest : f.Has v.x ∧ f.Has v.y ∧ f.Has v.z := ⟨hf _ x,hf _ y,hf _ z⟩
   rcases face.2 with h|h|h|⟨hm,h⟩
   · exact ⟨_,sub 0 (.inl (by decide)),ip _ ⟨hp _ h,hl _ a,hf _ b,rest⟩⟩

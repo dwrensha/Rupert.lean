@@ -82,8 +82,8 @@ theorem enclose_has (v : Golden) : (enclose v).Has (Golden.valHom v) := by
   have h₁ : Real.sqrt 5 * (unit:ℝ) ≤ 629397181890197 := by
     norm_num [unit]
     nlinarith only [Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)]
-  change (enclose v).Has (Golden.val v)
-  unfold I.Has enclose Golden.val
+  unfold I.Has enclose Golden.valHom
+  simp only [Zsqrtd.toReal_apply]
   push_cast
   rcases le_total 0 (v.im:ℝ) with h|h
   · rw [min_eq_left h,max_eq_right h]

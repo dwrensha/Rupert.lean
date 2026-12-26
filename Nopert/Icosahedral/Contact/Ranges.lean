@@ -5,8 +5,6 @@ public import Nopert.Icosahedral.Separation.Charts
 
 @[expose] public section
 namespace Icosahedral.Contact
-open Cayley Matrix Noperthedron
-open scoped Matrix
 noncomputable section
 
 open Cayley.K

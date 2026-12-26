@@ -6,7 +6,6 @@ public import Nopert.Icosahedral.Contact.Ranges
 @[expose] public section
 namespace Icosahedral.DH
 open Cayley Cayley.K Cayley.Pack Icosahedral.Contact Local
-open scoped Matrix
 
 theorem rotation_has {b : KBox} {p : Fin 5 → ℝ} (hp : p ∈ b.pts)
     (sc : p2 b.K * scale b = unit) :
@@ -22,7 +21,7 @@ theorem rotation_has {b : KBox} {p : Fin 5 → ℝ} (hp : p ∈ b.pts)
   generalize b.face / 2 = k
   match k with
   | 0 | 1 | _+2 =>
-    fin_cases i <;> simp only [ite_true,ite_false,Nat.succ_ne_zero,reduceCtorEq,
+    fin_cases i <;> simp only [v3,ite_true,ite_false,Nat.succ_ne_zero,reduceCtorEq,
       Pi.smul_apply,smul_eq_mul] <;> first | exact x | exact y | exact sg
 
 theorem redirect_sound (done : Checked) {b : KBox} {p : Fin 5 → ℝ} {code : Nat}
@@ -39,13 +38,13 @@ theorem redirect_sound (done : Checked) {b : KBox} {p : Fin 5 → ℝ} {code : N
   obtain ⟨look,ch⟩ := view_slopes _ _ hpos hc
   let d := 1-(p 0*p 0+p 1*p 1)
   let n : V := ![2*p 0,2*p 1,d]
-  let ni : IV := ![pt 2*rangeI b 0,pt 2*rangeI b 1,pt 1 + -((rangeI b 0).sq + (rangeI b 1).sq)]
+  let ni : IV := v3 (pt 2*rangeI b 0) (pt 2*rangeI b 1) (pt 1 + -((rangeI b 0).sq + (rangeI b 1).sq))
   have hn : HasVec ni n := by
     intro i
     fin_cases i
-    · simpa [ni,n] using (point 2).mul u
-    · simpa [ni,n] using (point 2).mul v
-    · exact hd
+    · simpa [ni,v3,n] using (point 2).mul u
+    · simpa [ni,v3,n] using (point 2).mul v
+    · simpa [ni,v3,n,d] using hd
   have look' : Looks (outerRot (p 0) (p 1)) n := by
     obtain ⟨a,ha⟩ := look
     refine ⟨a/d,?_⟩
@@ -65,13 +64,13 @@ theorem redirect_sound (done : Checked) {b : KBox} {p : Fin 5 → ℝ} {code : N
   · exact Local.diagonal done hs look ch (by simpa using slope_bound u hd hpos ok.1.1)
       (by simpa using slope_bound v hd hpos ok.1.2) (small ok.2)
   · exact tube done 8 0 (by decide) (by decide) rfl rfl (by decide) hs look look'
-      (slope_bound u hd hpos ok.1.1) (by simpa using slope_bound v hd hpos ok.1.2) hn r ok.2
+      (slope_bound u hd hpos ok.1.1) (by simpa [limits] using slope_bound v hd hpos ok.1.2) hn r ok.2
   · exact tube done 9 1 (by decide) (by decide) rfl rfl (by decide) hs look look'
-      (slope_bound u hd hpos ok.1.1) (by simpa using slope_bound v hd hpos ok.1.2) hn r ok.2
+      (slope_bound u hd hpos ok.1.1) (by simpa [limits] using slope_bound v hd hpos ok.1.2) hn r ok.2
   · exact tube done 10 2 (by decide) (by decide) rfl rfl (by decide) hs look look'
-      (slope_bound u hd hpos ok.1.1) (by simpa using slope_bound v hd hpos ok.1.2) hn r ok.2
+      (slope_bound u hd hpos ok.1.1) (by simpa [limits] using slope_bound v hd hpos ok.1.2) hn r ok.2
   · exact tube done 11 0 (by decide) (by decide) rfl rfl (by decide) hs look look'
-      (slope_bound u hd hpos ok.1.1) (by simpa using slope_bound v hd hpos ok.1.2) hn r ok.2
+      (slope_bound u hd hpos ok.1.1) (by simpa [limits] using slope_bound v hd hpos ok.1.2) hn r ok.2
 
 end Icosahedral.DH
 end

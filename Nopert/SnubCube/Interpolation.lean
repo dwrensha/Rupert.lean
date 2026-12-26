@@ -10,7 +10,6 @@ namespace SnubCube.Contact
 open Chiral
 open FD
 noncomputable section
-set_option maxHeartbeats 4000000
 
 abbrev Cloud := Fin 24 → ℝ³
 def model (vs : List V3) : Cloud := fun i => V vs i
@@ -27,9 +26,9 @@ theorem lift_models (F : Cloud → ℝ)
     exact vertex_eq i
   apply (mul_nonneg_iff_of_pos_left (show (0:ℝ) < 1000000000000 by norm_num)).mp
   rw [← hs,he,hlin,hlin,hs]
-  exact add_nonneg (mul_nonneg weights.2.2 (hok v₀ (by decide)))
-    (add_nonneg (mul_nonneg weights.1 (hok v₁ (by decide)))
-      (mul_nonneg weights.2.1 (hok v₂ (by decide))))
+  exact add_nonneg (mul_nonneg weights.2.2 (hok v₀ (by simp [models])))
+    (add_nonneg (mul_nonneg weights.1 (hok v₁ (by simp [models])))
+      (mul_nonneg weights.2.1 (hok v₂ (by simp [models]))))
 
 def Segment (l r x : ℝ) := (l ≤ x ∧ x ≤ r) ∨ (r ≤ x ∧ x ≤ l)
 

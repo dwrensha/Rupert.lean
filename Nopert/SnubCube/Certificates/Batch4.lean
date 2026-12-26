@@ -1,6 +1,6 @@
 module
 public import Nopert.SnubCube.Certificates.Load
-public meta import Nopert.SnubCube.Certificates.Load
+meta import Nopert.SnubCube.Certificates.Load
 
 set_option maxHeartbeats 0
 set_option Elab.async false

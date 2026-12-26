@@ -9,7 +9,7 @@ deriving instance Lean.ToExpr for Tree
 
 /-- Preorder. Digits split the box. Other characters index supporting
 lines, with + for a pair and ! for switching the center. -/
-meta def decode : Nat → List Char → Option (Tree × List Char)
+private meta def decode : Nat → List Char → Option (Tree × List Char)
   | 0, _ | _, [] => none
   | n+1, c::cs => do
     if c == '!' then return (.switch,cs)

@@ -3,7 +3,7 @@ public import Nopert.Icosahedral.Contact.Quat
 
 @[expose] public section
 namespace Icosahedral.Contact
-open Cayley Matrix Noperthedron
+open Cayley Matrix
 open scoped Matrix
 noncomputable section
 

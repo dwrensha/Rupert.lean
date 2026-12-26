@@ -1,5 +1,6 @@
 module
 public import Nopert.Rhombicosidodecahedron.CornerRoots
+public import Nopert.Rhombicosidodecahedron.Geometry
 public import Nopert.Icosahedral.PackedDomainSound
 
 @[expose] public section
@@ -10,7 +11,7 @@ open scoped Matrix
 
 def CornerExcluded (chart face : Nat) (y : Fin 5 → ℝ) : Prop :=
   let p := Corner.params face chart y
-  0 < y 4 → 0 ≤ p 4 →
+  0 < y 4 →
   (∀ (e : Bool) (j : Fin 60),
     Matrix.trace (hp (p 0) (p 1) e * cayV (rOf true face p) * rot j) ≤
       Matrix.trace (cayV (rOf true face p))) →
@@ -55,7 +56,7 @@ theorem corner_hole_excluded (face : Nat) (p : Fin 5 → ℝ)
     unfold CornerExcluded at hx
     dsimp only at hx
     rw [he] at hx
-    exact hx hh hr hm
+    exact hx hh hm
 
 end Icosahedral.RID
 end

@@ -1,12 +1,17 @@
 module
-public import Nopert.DeltoidalHexecontahedron.Transfer
-public import Nopert.DeltoidalHexecontahedron.Gap
+public import Nopert.DeltoidalHexecontahedron.SupportData
+public import Nopert.DeltoidalHexecontahedron.Geometry
 public import Nopert.Icosahedral.Contact.Frame
 
 @[expose] public section
 namespace Icosahedral.DH.Local
-open Matrix Cayley Noperthedron Icosahedral.Contact
-open scoped Matrix
+open Matrix Cayley Icosahedral.Contact
+
+/-- The three half-turn axes used near the threefold corner. -/
+def pin (i : Nat) : Z :=
+  if i = 0 then Icosahedral.Contact.N .diagonal
+  else if i = 1 then ![⟨10,-2⟩,⟨10,-6⟩,20]
+  else ![⟨20,-4⟩,0,⟨0,8⟩]
 
 /-- Charts 0–1 at the twofold axis, 2–4 at the exceptional chamber wall view,
 5–7 at its half-turn, and 8–11 along the families of edge contacts.
@@ -22,9 +27,9 @@ def anchor (m : Nat) : Matrix (Fin 3) (Fin 3) Golden :=
   if m < 5 then (20:Golden) • 1 else center (if m = 9 then 1 else if m = 10 then 2 else 0)
 
 def wall (m : Nat) : Bool := 2 ≤ m && m < 8
-def N (m : Nat) : Z := if wall m then pin 0 else ![0,0,20]
-def J (m : Nat) : Z := if wall m then ![-20,⟨10,-10⟩,⟨30,-10⟩] else ![20,0,0]
-def K (m : Nat) : Z := if wall m then ![⟨10,-10⟩,20,0] else ![0,20,0]
+def N (m : Nat) : Z := if wall m then Icosahedral.Contact.N .diagonal else ![0,0,20]
+def J (m : Nat) : Z := if wall m then Icosahedral.Contact.J .diagonal else ![20,0,0]
+def K (m : Nat) : Z := if wall m then Icosahedral.Contact.K .diagonal else ![0,20,0]
 def edge0 : Z := ![20,⟨50,-10⟩,0]
 def edge1 : Z := ![-20,⟨-40,20⟩,0]
 def edge2 : Z := ![⟨40,-20⟩,-20,0]
@@ -52,7 +57,7 @@ structure Contact where
   flip : Bool
 deriving Inhabited
 
-def axis (_ : Nat) (w : Contact) : Z :=
+def axis (w : Contact) : Z :=
   let d := outerPt w.j - outerPt w.k
   if w.flip then -d else d
 
@@ -60,7 +65,7 @@ def makePlane (m : Nat) (d t : Z) : Plane Golden :=
   ⟨cp d (N m) ⬝ᵥ t,cp d (X m) ⬝ᵥ t,cp d (Y m) ⬝ᵥ t⟩
 
 def makeTest (m : Nat) (w : Contact) : Test Golden :=
-  let d := axis m w
+  let d := axis w
   let t := outerPt w.j
   let p := anchor m *ᵥ vZ w.i
   let g (n : Z) := form (J m) (K m) (N m) (cp d n) p t
@@ -68,8 +73,6 @@ def makeTest (m : Nat) (w : Contact) : Test Golden :=
     (List.finRange 5).map fun k => makePlane m d (t - outerPt (Support.adjacent w.j k))⟩
 
 noncomputable section
-
-abbrev ev := applyVec Golden.valHom
 
 def view (m : Nat) (v : Params ℝ) (h : ℝ) : V :=
   ev (N m) + (h*v.a) • ev (X m) + (h*v.b) • ev (Y m)
@@ -99,7 +102,7 @@ theorem ev_inner (m : Nat) (i : Fin 62) :
 theorem gap_eval (m : Nat) (v : Params ℝ) (h : ℝ) (w : Contact) :
     let g := ((makeTest m w).gap.map Golden.valHom).eval v (h*v.s) (h*v.a) (h*v.b)
     let D := shift m v h
-    let u := cp (ev (axis m w)) (view m v h)
+    let u := cp (ev (axis w)) (view m v h)
     g = 400*denom D*2640 * (u ⬝ᵥ ((cayV D * base m) *ᵥ (vertex w.i).ofLp - (vertex w.j).ofLp)) := by
   simp only [makeTest,Gap.map,Gap.eval,form_map,cp_map,form_eval]
   unfold shift view

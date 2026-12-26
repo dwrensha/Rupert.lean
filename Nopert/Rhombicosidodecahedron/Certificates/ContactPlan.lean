@@ -1,44 +1,12 @@
 module
-public import Nopert.Rhombicosidodecahedron.Contact.Witness
+public meta import Nopert.Icosahedral.Contact.Basic
 
-@[expose] public section
+public meta section
 namespace Icosahedral.RID
 open Icosahedral.Contact
 
 /-! Each string is a preorder tree. Digits denote split coordinates, characters from a onward
 index contacts, and ! denotes a switch of representation. -/
-
-def contacts0 : List Contact := [
-  ⟨1,1,0⟩,
-  ⟨1,1,3⟩,
-  ⟨11,1,0⟩,
-  ⟨11,11,3⟩,
-  ⟨11,11,4⟩,
-  ⟨11,4,3⟩,
-  ⟨14,14,3⟩,
-  ⟨14,15,1⟩,
-  ⟨14,5,3⟩,
-  ⟨15,15,1⟩,
-  ⟨15,5,3⟩,
-  ⟨21,11,3⟩,
-  ⟨21,21,2⟩,
-  ⟨26,14,3⟩,
-  ⟨26,26,2⟩,
-  ⟨26,26,4⟩,
-  ⟨27,14,3⟩,
-  ⟨27,15,1⟩,
-  ⟨27,5,3⟩,
-  ⟨3,1,3⟩,
-  ⟨3,3,2⟩,
-  ⟨3,3,4⟩,
-  ⟨4,1,0⟩,
-  ⟨4,4,3⟩,
-  ⟨5,15,1⟩,
-  ⟨5,3,2⟩,
-  ⟨5,5,1⟩,
-  ⟨5,5,3⟩,
-  ⟨5,5,4⟩,
-  ⟨7,1,0⟩]
 
 def plans0 : List (Nat × Bool × Int × String) := [
   (3,true,-3,"25jr4512k45k2k5kk5k2k5kk25kk452kk2k5kk52kk2k5kk2q1452q5qq2sq52q5qqq452q5qq2qq55qqq5124kk452kk2k5kk5ww25kk455uk2k5k4kx54ww4ww2q52q5qqq"),
@@ -66,32 +34,6 @@ def plans0 : List (Nat × Bool × Int × String) := [
   (5,false,1,"233{{3jj33||4f4bw"),
   (5,false,2,"33||4f3u|")]
 
-def contacts1 : List Contact := [
-  ⟨1,4,3⟩,
-  ⟨11,11,3⟩,
-  ⟨11,21,2⟩,
-  ⟨11,21,4⟩,
-  ⟨15,1,3⟩,
-  ⟨15,2,0⟩,
-  ⟨15,2,2⟩,
-  ⟨15,2,4⟩,
-  ⟨21,21,2⟩,
-  ⟨21,33,3⟩,
-  ⟨21,33,4⟩,
-  ⟨26,14,3⟩,
-  ⟨26,14,4⟩,
-  ⟨26,5,3⟩,
-  ⟨27,5,3⟩,
-  ⟨3,1,0⟩,
-  ⟨3,1,3⟩,
-  ⟨3,1,4⟩,
-  ⟨5,1,3⟩,
-  ⟨5,2,2⟩,
-  ⟨7,11,3⟩,
-  ⟨7,11,4⟩,
-  ⟨7,4,3⟩,
-  ⟨9,1,3⟩]
-
 def plans1 : List (Nat × Bool × Int × String) := [
   (1,true,-3,"2223454xo2345xa5aa45oe5aa345xe5aa45oe5oa53o2oo2345aa5aa54aaj345aa5aa54aaj454x3oo5234ooc34oo4uuc55b23oi34oo4li5234aak34o2ap4jkj3454x2of2345xe5oa45oc5oj5f4ef524o3oo5ff2345aa5aa54o2aaj35f4aa54ffj454x24xof52234oo4uuffc55b234oo4ln4f3fn52354onc3kj4f33fnnj23454xf25f34efc235f4ef5fch524f5ff34f5ff4f5b4ff2345f3aa5fp54f4faj345f5fc53aa2ah54f52fhjc454x2ff54ffc55b24f32fmn4f3mn5234f4fn42fmn342fhm4mnc344h3hh5234f52ff5ff5b4f4f32aam5i4h34f3aa5b4f3an4h2354haj54h3aac54h3a3anj44h55xfh55b234f3ll4hl34h3ll4ll524h3mn54h3nncc223454x5xh4hh55i25i4h33a4fa5b24h3aa34ha4mn35i4h243a4faa34aa44haa5b43hh5b2344f3aaa43nnn3434dad3aa43dnn524h34h3aa5534gancc34h524ha34aa44gaac4h552343hhan343ccn4nnccc454x5xh4h5gg5235b5b4h3ln5l43lll35b5b44g3hl3mn45l3ll5l3ll2534h3nn4mnc35545gg3nncc453mnu5nn3454x5x4xx4h5gc55i235i44g3hh2342aaa432adda343ada3dd5b44g5bg5b233dd3dn34dd3dd35i44g3dd25i34dad3dd5b44h3d3d5bd5b3d3dd52354g2534aa43acac5342aaaccc544gg5234cc4nc3cccc3544gg34cccc545gc3c3cccc454x5x4xx24h5gg34h5gc45ge5ge5235b424h5b34hml34h5b4hm5l4hl25b34mnl345bmm4ml45l34lll5l3ml345i235b4g34hmm5l4hm35b4h2345bgmm345bgm4ll5l45gg3ll53bl235b4mn4mm35b43mmm45lmm453ll2345wll4ll35l4ll4ll53ll234ll4ll34mm4ll235545gg3nncc4534hnn2un53nnn35454g5ggg53nncc45254gnn345gun4nn3uu53nnn23454x5x4xx54ggc55i235b3dd5b43d3d5b4gd3d3dd33d4dd5i3d43d5b4gd4dd52353ccc53c44g3cccc33cc53c44g3ccccc454x5x4xx2354ggg45ge5ge354ggg45ge54gge523453bl235b45gg2345bgm4ml345bgm4mm45l5gg5l3ml35i45gg2345bgm4mm35b4gn4mm45l4g3ll5l34llm53bl235b43mmm5l4mn35b434mmm3mn45l3mm5qm453ll235l43llm5l4ll35l43ll3ll5l43llm53ll2345lmm4mm345lm5qm5l4mn3455wi235i44g5gg235b4gm45lgm35b4gm45lgm45l4g5lg5l34mmm345i4g53blg53bl235b4gm45lgm35b4g3dn45lgm45l4g5lg5l234mm4ll34mm4mm55qq235b4234mmm34mm4mm3mm45l3mm5q3nn35b4234mm4mm345bnm4mm34mdm45l34mmm5q3mm4532lll2345w5lg5l3ml5l43ll3ll345l5lg5l3mm45l3ll5l3mm543llq2345l3mm5qm45lm5lm345l3mm5q3mn45l3mm5l3nn2354254g33nnng54g33nnng2534nnnn345ncn4nnc452345gun4nn345gun45gun3uu553nnnn3452354g4gnc54gnn354g4gnc54g3nnn3cn52345ncn4nn345ncn45nnnc452354gnn45gun354gnn54gnn3uu5253nnn34nn4nn2nn3454x5x4xx254ggg54ggg5235b3dd45b3d5b3d45bgd5b3d5bd35b4dd453bb3d5b3d45bgd5b3d5bd2345dj5d3dj453d54g3ddg3jj53d5dn3jn345dj5d3dd453d54g3ddg5ge53d5dn5nj454x5x4xx2354ggg45ge54gge54g4ggg523455w3bw2345i4g53blg53bl235b4g3dn45l3mm5ln35b43gm3dn45l3mm5lm45l53llg52ll2345lmm4mm345lmm4mm3453bw4g533bllg53bl235b45gg3dn45l3mm5lm35b45gg3dm45l3mm5l3nn453ww534wllg53ll2345lm5ln4mm343mm5ln45lmm55qq23452bb2345bnm4mm345bnm4mm5q253bbn34md4mn453ll234mmm34mm4mm5q34mnm3453bl235b4nn45lnm35b3dn45lnm5q234md4mm35bd4mm453ll234mm4mm34mm4mm5q234mn4mn34mm4mn455w3ww2345l53llg5l234lmm34mm4lm45l5lg5l34llm345l53llg53ll234mm4mm34mm4mm45l53llg52ll234mm4lm34mm4mm543llq2345l34mmm5q3mm45l3mm53ql3mm3453ll234mm4mm34mm4mm5q253mmn34mn4mn453ll234mm4mm34mm4mm53ql234mn4mn34mm4mm3455w3bw23453lw54x33bllg53bl235b45gg3dm45l4gm5l3nn35b44g5gg3d4mn45l34gmm53ll3mn453ww54x3llg53ll2345l3mm5lm45lm5ln345l3mm3mm43mm5lm3453lw54x4x3llg53b2ll23453bb4g35bdm5b3d4mn453ll4g3mm53ll3mm3453bl4g35bdm5b3d4mn453ll4g3mm53ll34mnm453ww54x3llg53ll2345l3mm5l3nn45l3mm3mm345l34gmm53ll3mn45l3mm5l3nn55qq23455qb235b5bn43mm5mn35b5bn43mm3mm5q235bd4mm35bd54mqn453ll2345lnm4mm345ln5mn45ln5mn5q234mm4mm345mnm4mm3455qb235b5bn453ll3nn3mm35b5bn453ll3nn53bmn5q234dd55bbn34dd543bmqn455q3ll2343mm3mm43mm3mm3453lln3mm43mm3mm5q23543llqn54mqn3543mmqn543mmqn455w3ww23453ww53llg53ll2345lmm4mm345lm5ln45lm5ln45l253llg35lg5l4gg53ll234mm4mm345lmm45lnm3453ww54x3llg53ll2343mm5lm45lm5ln345l3mm3mm43mm3mm453ww235l4gg5l4gg345xg5lg45xg3mm53ll2345lm5ln45lm5ln343mm3mm43mm3mm545qqq23453ll234mm4mm345lnm4mm5q234mm4mm34mm4mm453ll234mm4mm34mm45ln5mn54qq234mm4mm34m5qn54mqn3455l3ll2345ln5mn45ln5mn343mm3mm43mm3mm5q2354mqn54mqn3543mmqn543mmqn4525l3ll34ll4ll2345ln3mm43mm3mm343mm3mm43mm53mmn54qq23543llqn43mm5qn343mm5qn453mmn5qn23452354g4gnc45gu53nnu354g4g3nng45gu53nnu5gu52345ncn45nnn3543nnnn45nnn3nn452354gnn54gnn354g3nnn54g3nnn3nn52345nun45nun345nun54nnn3nn3452354g54gngg45gg53nng345gg5534gnngg45gg534nnnn5gu523543nnnn54nnn3543nnnn543nnnn3nn452354g3nnn54g3nnn345gg53nnu45gg53nnn3nn52354nnn54nnn3543nnnn543nn3nnn3nn"),
   (1,true,-1,"0f3453oo345aaa45aaa5o0p34aa4aa453oo534oacc53o4ol534aakj"),
@@ -114,32 +56,6 @@ def plans1 : List (Nat × Bool × Int × String) := [
   (5,false,-3,"22234xqbbb2i3b4xq"),
   (5,false,-1,"3bb"),
   (5,false,0,"3b4xq")]
-
-def contacts2 : List Contact := [
-  ⟨11,11,3⟩,
-  ⟨11,21,0⟩,
-  ⟨11,21,4⟩,
-  ⟨15,1,3⟩,
-  ⟨15,2,2⟩,
-  ⟨17,11,3⟩,
-  ⟨17,21,0⟩,
-  ⟨17,21,4⟩,
-  ⟨21,29,0⟩,
-  ⟨21,33,3⟩,
-  ⟨21,33,4⟩,
-  ⟨26,14,3⟩,
-  ⟨26,14,4⟩,
-  ⟨26,5,3⟩,
-  ⟨29,29,0⟩,
-  ⟨29,33,3⟩,
-  ⟨29,33,4⟩,
-  ⟨3,1,3⟩,
-  ⟨5,1,3⟩,
-  ⟨5,2,2⟩,
-  ⟨7,11,3⟩,
-  ⟨7,11,4⟩,
-  ⟨7,4,3⟩,
-  ⟨9,1,3⟩]
 
 def plans2 : List (Nat × Bool × Int × String) := [
   (1,true,-3,"23452345x4xx54xx4x5xx45x4xx5x4x5xx345x3ik5w3ai45x4xx5w4x5wx23452354xxj54xxj35cj3jj4dd5233cc45eb5cb34cc5cj53jjd452354xxj45xu5xu354xxj54xxu4dd52345ee54eee54e4eeu345eu5eu54eeu5uu345234cc4ej3cj3jj53c4cc5uu454e3ee3uu554eeuu523453a2aa234aa3aa3a4aa53aa3a4aa455ww235a43aaa45w233aa5w4x3aa5w3a4x3aa5a3a5aa35a4aa5w45w3a4x3aa3a4aa545rrr235aa5a3aa34aa5a4aa3453aw3aa53aa3aa45w235wa5w5l3a44xaa5w3a3a45w4xaa53aw3a5aa2345233cc3c4cc3c4cc235jj5jj35bb5ju5234cc3cc3cc2345bb52bbs54bnn35cj54bbn4523453cc3bb3c5cb45233c4cc45eu52eeu34ec54e2eeu3uu5234cc53cmn3c53cmn3nn33c45cuc454e3c54eeuu53c543accnn54unu52343c5cc3cc453c4mm2nn53c2mc2nn33cc453c5acn53acn55nnn3453cc53buu53cc53ccn45233cc543c4e54eeu3c45cucu3c53c545eucuu5uu53c2453acu5cn3c!5uu452345x4xx5x4x5xx45x4xx53xx4x5x4xx345x4xx5x4x5wx45x4xx53xx4x235x2ffff23452345xu5xu45xd5ed345xu5xu45xd5ed4dd52354e4eeu45eu54eeu354eeu45eu54eeu5uu452345xd5ed45dd5ed345xd5ed45dd5ed4dd52345ed54een45ed55een345ed54een45ed54een4d5uu3454e5ed4dd52354eeu54eeu54eeuu4524e5ed3hh4dd52345ed54eee23hhh3hh5nu523455ww235l45w4e325wm35wmmm5l25l3ml5l34lll5l45l4e3mm5l23mm5l3lm35w5l44e2335wmmm5w5le25l34ll4ll5l34ml4ll5l45l4e23mm3mm5l25l34ll4ll34m3mm5l4m3lm55wl235l5l43a4ll4rr45l5l23m4ll5l3l4ll5r45rrr35l45l3a24ml5l4ll3a245rr!!45w5l234m3ll5l4m2!!45l33ll2!!!2!!455w3ww2345l5l23mm34em4mm5l5l23m4mm34mm4m3mm452ll25l34mm4mm35l4mm5l4m3mm53ll235l4mm5l4m2!!35l43mm2!!2!!345l5l234em4m2mm34e3mm4f2ff5w25l34m3mm43mm23m!!35l5l43mm3m2!!5l423mff2!!453lf235f24f3mff4ff3ff55ww2435l5l3m2!!2!!!2!!55w4wr2345l25l34ll4m2!!35l4m2!!2!!5r22!!!422!!!!3422!!!!!345w5w235w44e25w5le5w5le25l343alm4mm5l343ama43mm3mm45l4e25l3m2mf323mfff5w235l43mm3mm5l43mm23mm43mf!35l43mf23m4m!34f!f4f4f!35w4234x5w5weff25w343a2mfa423mff243mf!3ff33aff4f235wfff245w5w35w3a243m2m!!!22!!!!!455ww2345w234ffff5w235w43ff2!!4f!3ff5f3ff34fff2!!2345234554e3mmuu553mmnu4553mmnu553mmnu35454e5eeu52534mmmn534mm4mmnnu5454e3mmu5253m4nnn34mm4m3mmnu5uu5234553mmnn523mm34mm4mm2nn4523m4mm53m4mmnn5234mm4mm43m5tt!5nu3455234mm4mm34mm4mmnu5235an45tt!35an!n452534mm4m2!!n453m2!!u!u2!!53uuu45234553mmnu5523mm34mm4mmnn4554e3mmnn52534nm4m2!!n354m2!!n2!!2nn34554e3m3mmnu52534mm4m2m!n5354m3nmn543nn2!!nnu4554e253nnn33fffnn5245533nn2!!nn!2!!3un52uuu52345234mm4m5mu34m5mu2!!3uu22!!!422!!!!3422!!!!!55uuu345523544e5eu2534mm4mmn534m3am43nn3mmnu454e23m3mm4e5eeu5234m3mm543nn3m4n!n3543nn3m4n!u5234f4n!ffnu5344e5eu25343mm3am423mmf24m!34n!fu35423mff3a4f!uh234f234h4h!hhhfuuu245535234m2m!43mm!343am!!u22!!!uu!!4523455234e3mfffnu5253543nf2!!n4h!n35huhu452hfn523h!h3uh35huh5uu2!!3452345x3ii54xx3ai45x4xx5x4x5xx345x3ai54xx3aa45xf5xf23453ij2uu53iju544ee4e5euu3453iiu53iiu524f5fufu523452aaa5aa45l5l3a243afaf2!45l5aa!3452aaa5aa45l5ff54lr3a2ff23453a5au2uu2!!54523b53b4f2cfu3b5fuu2!453a5auu!u3455auu53aa3uu5545fu3aouu452345x2ff5x3ff45xf5ff35ff5ff23454ee4dd553ffnu453ff4dd523fff4dn345f4dd5fn5f54dnn523452lf235ffff55l2lf2435f2!ff!35fff452ff2ff53ff23fff354fff5ff235542323hgfff242!33!ff!34fofuu45234fgg3ff5uu5235guq3gf5uu354f3ofu45f3pp52ff3up"),
@@ -164,26 +80,10 @@ def plans2 : List (Nat × Bool × Int × String) := [
   (5,false,-1,"0w34w3iw4lw"),
   (5,false,0,"3l4ff")]
 
-def contacts : Chart → List Contact
-  | .diagonal => contacts0
-  | .lower => contacts1
-  | .upper => contacts2
-
 def plans : Chart → List (Nat × Bool × Int × String)
   | .diagonal => plans0
   | .lower => plans1
   | .upper => plans2
-
-def tests (m : Chart) := (contacts m).map fun w => (makeTest m w).map enclose
-
-def root (i : Nat) (positive : Bool) (j : Int) : Box :=
-  let full : I := ⟨-unit,unit⟩
-  let half : I := ⟨0,unit⟩
-  let p : Box := ⟨half,half,full,full,full,full⟩
-  let p := if j == -3 then p.set 0 (pt 1)
-    else if j == 1 then p.set 1 (pt 1)
-    else p.set 2 (pt (if j == -2 || j == -1 then -1 else 1))
-  p.set i (pt (if positive then 1 else -1))
 
 end Icosahedral.RID
 end

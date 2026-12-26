@@ -1,10 +1,10 @@
 module
 public import Nopert.DeltoidalHexecontahedron.Normalize
+public import Nopert.Icosahedral.Moves
 
 @[expose] public section
 namespace Icosahedral.DH.Local
-open Icosahedral.Contact Matrix Cayley Noperthedron
-open scoped Matrix
+open Icosahedral.Contact Cayley
 noncomputable section
 
 theorem half_sq (m : V) (nz : m ⬝ᵥ m ≠ 0) : Q 0 m * Q 0 m = 1 := by
@@ -65,7 +65,7 @@ theorem choose_center {R : Sep.Mat} {n m d : V} (hr : R ∈ SO3) (look : Looks R
 
 theorem pin_norm (i : Nat) (hi : i < 3) : ev (pin i) ⬝ᵥ ev (pin i) ≠ 0 := by
   interval_cases i <;>
-    norm_num [ev,pin,applyVec,golden,dotProduct,Fin.sum_univ_three,map_ofNat] <;>
+    norm_num [ev,pin,Icosahedral.Contact.N,applyVec,golden,dotProduct,Fin.sum_univ_three,map_ofNat] <;>
     nlinarith [five,Real.sqrt_nonneg 5]
 
 set_option maxHeartbeats 800000 in
@@ -74,7 +74,7 @@ theorem pin_eq (i : Nat) (hi : i < 3) :
   rw [Q_half,inv_smul_eq_iff₀ (pin_norm i hi)]
   ext j k
   interval_cases i <;> fin_cases j <;> fin_cases k <;>
-    norm_num [ev,pin,applyVec,center,evalM_apply,golden,dotProduct,Fin.sum_univ_three,map_ofNat] <;>
+    norm_num [ev,pin,Icosahedral.Contact.N,applyVec,center,evalM_apply,golden,dotProduct,Fin.sum_univ_three,map_ofNat] <;>
     ring_nf <;> simp only [five,five3] <;> ring
 
 theorem cartesian (m : Nat) (hw : wall m = false) (d : V) :

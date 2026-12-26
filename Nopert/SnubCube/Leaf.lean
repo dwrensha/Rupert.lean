@@ -4,13 +4,7 @@ public import Nopert.SnubCube.Models
 @[expose] public section
 namespace SnubCube.FD
 open Chiral
-open Cayley
 noncomputable section
-set_option maxHeartbeats 3000000
-
-abbrev v₀ := orbit (1000000000000:ℤ) 1839286755214 3382975767906
-abbrev v₁ := orbit (1000000000000:ℤ) 1839286755215 3382975767906
-abbrev v₂ := orbit (1000000000000:ℤ) 1839286755214 3382975767907
 
 def a : ℝ := 1000000000000*tribonacci-1839286755214
 def b : ℝ := 1000000000000*tribonacci^2-3382975767906
@@ -91,9 +85,9 @@ theorem cert_sound {B : Box} {ts : List Term} (hok : certOKH B ts = true)
     unfold f
     rw [interpolated _ _ _ _ _ ts j ht']
     exact add_nonneg (add_nonneg
-      (mul_nonneg weights.2.2 (model_ok (hc v₀ (by decide)) rfl j hx))
-      (mul_nonneg weights.1 (model_ok (hc v₁ (by decide)) rfl j hx)))
-      (mul_nonneg weights.2.1 (model_ok (hc v₂ (by decide)) rfl j hx))
+      (mul_nonneg weights.2.2 (model_ok (hc v₀ (by simp [models])) rfl j hx))
+      (mul_nonneg weights.1 (model_ok (hc v₁ (by simp [models])) rfl j hx)))
+      (mul_nonneg weights.2.1 (model_ok (hc v₂ (by simp [models])) rfl j hx))
   have aux (l : List Term) (hl : ∀ t ∈ l, t ∈ ts) (hn : l ≠ []) :
       ((l.map (·.w.1)).sum:ℤ)*A+((l.map (·.w.2)).sum:ℤ)*D +
         (l.map (f actual j)).sum < 0 := by

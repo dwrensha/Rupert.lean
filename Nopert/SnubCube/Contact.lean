@@ -1,5 +1,6 @@
 module
-public import Nopert.SnubCube.Geometry
+public import Nopert.SnubCube.Check
+public import Mathlib.Algebra.Ring.Int.Defs
 
 /-!
 The continuous family of boundary contacts lies in the positive z chart.
@@ -52,7 +53,7 @@ def Row.k (r : Row) : Int := if r.i = r.j then 0 else if r.i = 8 then r.c else -
 def Row.bv (r : Row) : Int := if r.i = 14 ∨ r.i = 13 then 0 else r.b
 def Row.cv (r : Row) : Int := if r.i = r.j then r.c else 0
 
-/-- Coefficients of the gap, scaled by 6·128³. The five chart
+/-- Coefficients of the gap, scaled by 3·128³. The five chart
 arguments are in units of 1/128. o and t are the first two seed
 coordinates, with the same scale as the vertex (u,v,w). -/
 def coef {R : Type} [CommRing R] (m : Nat) (r : Row) (col : Col)

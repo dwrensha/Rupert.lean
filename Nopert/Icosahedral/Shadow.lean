@@ -1,7 +1,10 @@
 module
 
 public import Nopert.Cayley.Soundness.Shadow
+public import Nopert.Geometry.CommonCenter
 public import Nopert.Icosahedral.Rotations
+public import Rupert.Vertices
+public import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
 
@@ -9,7 +12,6 @@ public import Nopert.Icosahedral.Rotations
 The finite certificate only needs these facts about convex hulls. -/
 
 namespace Icosahedral.Polyhedron
-open Noperthedron
 open Cayley (lin screen screen_apply)
 open scoped Matrix
 
@@ -26,7 +28,7 @@ structure Symmetries {ι : Type} (V : ι → ℝ³) : Prop where
   rotate (i : Fin 60) :
     (rot i).toEuclideanLin '' convexHull ℝ (Set.range V) = convexHull ℝ (Set.range V)
 
-/-- It suffices to check the antipode and the rotations on the generators. -/
+/-- It suffices to check the antipode and the rotations on the vertices. -/
 theorem Symmetries.of_vertices {ι : Type} {V : ι → ℝ³}
     (neg : ∀ j, -V j ∈ Set.range V)
     (act : ∀ i j, (rot i).toEuclideanLin (V j) ∈ Set.range V) : Symmetries V where

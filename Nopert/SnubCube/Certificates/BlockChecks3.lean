@@ -2,7 +2,6 @@ module
 public import Nopert.SnubCube.Certificates.Blocks
 
 namespace SnubCube.Contact
-set_option maxHeartbeats 0
 
 public theorem checked30 : block30.verify = true := by decide +kernel
 public theorem checked31 : block31.verify = true := by decide +kernel

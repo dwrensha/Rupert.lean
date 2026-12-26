@@ -5,8 +5,7 @@ public import Nopert.Cayley.Soundness.KBoxes
 
 @[expose] public section
 namespace Icosahedral.DH.Local
-open Icosahedral.Contact Matrix Cayley Cayley.Pack Noperthedron
-open scoped Matrix
+open Icosahedral.Contact Cayley Cayley.Pack
 noncomputable section
 
 def ray (m : Nat) (a b : ℝ) := ev (N m) + a • ev (X m) + b • ev (Y m)

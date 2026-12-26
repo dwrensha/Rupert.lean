@@ -22,6 +22,9 @@ structure Grid where
   pz : Int
   ones : Int
 
+def Grid.ofList (vs : List V3) : Grid :=
+  ⟨vs, vs.length, pack vs (·.1), pack vs (·.2.1), pack vs (·.2.2), pack vs (fun _ => 1)⟩
+
 structure Row where
   term : Term
   h00 : Int

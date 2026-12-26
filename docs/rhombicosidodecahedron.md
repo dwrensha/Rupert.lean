@@ -27,8 +27,8 @@ transports a hypothetical passage through that rotation.
 ## Why the extra charts?
 
 Away from contact, the [global cover](../Nopert/Rhombicosidodecahedron/Certificates/Plan.lean)
-uses the two supporting normals and symmetry tests from the 60-vertex orbit
-proof. A separating witness only needs to rule out **strict** containment.
+uses the shared [separation](../Nopert/Icosahedral/Separation/Check.lean) and
+[packed domain](../Nopert/Icosahedral/PackedDomain.lean) checkers. A separating witness only needs to rule out **strict** containment.
 At a limiting pose a projected vertex can sit exactly on a supporting line.
 A bound that loses the cancellation at that pose can keep failing, however
 small the box gets.

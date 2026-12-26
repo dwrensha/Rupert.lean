@@ -9,7 +9,7 @@ translation coordinates. No symmetry that reverses chirality is used. -/
 namespace SnubCube
 open Chiral
 open Matrix Cayley
-open scoped Matrix RealInnerProductSpace
+open scoped Matrix
 noncomputable section
 
 abbrev Mat := Matrix (Fin 3) (Fin 3) ℝ
@@ -55,7 +55,6 @@ theorem chamber (R : Mat) (hR : R ∈ SO3) :
     change A 2 _ = _ * A 2 0
     field_simp
 
-set_option maxHeartbeats 0 in
 theorem short_rotation (R : Mat) (hR : R ∈ SO3) :
     ∃ g : SymIndex, ∃ x y z : ℝ, R * symReal g = cayleyMatrix x y z ∧
       |x| ≤ 27/64 ∧ |y| ≤ 27/64 ∧ |z| ≤ 27/64 := by

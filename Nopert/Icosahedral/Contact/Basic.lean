@@ -25,7 +25,9 @@ instance : Add I := ⟨I.add⟩
 instance : Mul I := ⟨I.mul⟩
 instance : Neg I := ⟨I.neg⟩
 
-def I.sq (p : I) : I := ⟨max 0 (p*p).lo,(p*p).hi⟩
+def I.sq (p : I) : I :=
+  let q := p * p
+  ⟨max 0 q.lo, q.hi⟩
 
 inductive Chart where | diagonal | lower | upper
 deriving Inhabited, BEq, DecidableEq

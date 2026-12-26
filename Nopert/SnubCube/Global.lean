@@ -10,9 +10,7 @@ open Chiral
 
 def points : List V3 := orbit 10000000000000000 18392867552141611 33829757679062375
 
-def grid : Chiral.Packed.Grid := ⟨points, 24,
-  Chiral.Packed.pack points (·.1), Chiral.Packed.pack points (·.2.1),
-  Chiral.Packed.pack points (·.2.2), Chiral.Packed.pack points (fun _ => 1)⟩
+def grid : Chiral.Packed.Grid := Chiral.Packed.Grid.ofList points
 
 def holeOK (b : Box) : Bool :=
   decide (b.face = 4 ∧ 9/32 + b.h 4 ≤ b.l 0 ∧ b.h 0 ≤ 1/2 ∧
@@ -28,7 +26,7 @@ inductive Tree where
   | cert (ts : List Term)
 
 def Tree.check (b : Box) : Tree → Bool
-  | .split i l r => decide (i < 5) && l.check (b.split i).1 && r.check (b.split i).2
+  | .split i l r => l.check (b.split i).1 && r.check (b.split i).2
   | .hole => holeOK b
   | .dom => decide (b.h 0 < b.l 1)
   | .packed rs => Chiral.Packed.cert grid b rs
@@ -40,11 +38,11 @@ def Certified (b : Box) : Prop := ∃ t : Tree, t.check b = true
 theorem certified_chunk (b : Box) (t : Tree) (h : t.check b = true) : Certified b :=
   ⟨t, h⟩
 
-theorem certified_split (b : Box) (i : Nat) (hi : decide (i < 5) = true)
+theorem certified_split (b : Box) (i : Nat)
     (hl : Certified (b.split i).1) (hr : Certified (b.split i).2) : Certified b := by
   obtain ⟨l, hl⟩ := hl
   obtain ⟨r, hr⟩ := hr
-  exact ⟨.split i l r, by simp [Tree.check, hi, hl, hr]⟩
+  exact ⟨.split i l r, by simp [Tree.check, hl, hr]⟩
 
 end SnubCube.FD
 end

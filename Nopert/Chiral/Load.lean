@@ -7,7 +7,7 @@ public meta import Lean.AddDecl
 /- Shared term decoding and expression construction, adapted from
 NopertTriakisTetrahedron's FDKernel/Prove.lean (Apache-2.0). -/
 namespace Chiral.Packed
-open Lean Elab
+open Lean
 
 public meta section
 

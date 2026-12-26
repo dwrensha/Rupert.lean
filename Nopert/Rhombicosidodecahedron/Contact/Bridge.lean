@@ -1,11 +1,11 @@
 module
 public import Nopert.Rhombicosidodecahedron.Contact.Regions
+public import Nopert.Icosahedral.RootBoxes
 
 @[expose] public section
 namespace Icosahedral.RID
 open Icosahedral.Contact
-open Cayley Matrix Noperthedron
-open scoped Matrix
+open Cayley
 noncomputable section
 
 open Cayley.K

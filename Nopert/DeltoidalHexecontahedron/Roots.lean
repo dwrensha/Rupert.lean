@@ -1,17 +1,10 @@
 module
 public import Nopert.DeltoidalHexecontahedron.LocalCheck
+public import Nopert.DeltoidalHexecontahedron.Transfer
 
 @[expose] public section
 namespace Icosahedral.DH.Local
 open Icosahedral.Contact
-
-/-- Lower and upper slopes in thousandths, then inverse radius. -/
-def limits (m : Nat) : Int × Int × Int × Int :=
-  match m with
-  | 8 => (275,410,140,64)
-  | 9 => (320,410,50,50)
-  | 10 => (340,400,30,50)
-  | _ => (290,410,100,32)
 
 def interval (l u d : Int) : I := ⟨l*unit/d,-(-u*unit/d)⟩
 

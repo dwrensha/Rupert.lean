@@ -7,7 +7,6 @@ public import Nopert.Cayley.Soundness.KDomPoly
 @[expose] public section
 namespace Icosahedral.Packed
 open Cayley Cayley.K Cayley.Pack
-open scoped Matrix
 
 theorem chamber_polynomial (u v : ℝ) (h : InChamber (fun k => outerRot u v 2 k)) :
     (3 + Real.sqrt 5)*u + (1 + Real.sqrt 5)*v + u*u + v*v - 1 ≤ 0 := by
@@ -27,12 +26,11 @@ theorem chamber_polynomial (u v : ℝ) (h : InChamber (fun k => outerRot u v 2 k
 
 theorem endpointChamber_excludes (b : KBox)
     (hh : ∀ i : Fin 5, 0 ≤ b.h.getD i 0)
-    (hok : endpointChamber false b = true) (t : Fin 5 → ℝ) (ht : ∀ i, |t i| ≤ 1) :
+    (hok : endpointChamber b = true) (t : Fin 5 → ℝ) (ht : ∀ i, |t i| ≤ 1) :
     ¬ InChamber (fun k => outerRot (kpt b t 0) (kpt b t 1) 2 k) := by
   intro hc
   have hP := chamber_polynomial _ _ hc
-  simp only [endpointChamber, Bool.false_eq_true, ite_false, add_zero,
-    Bool.and_eq_true, decide_eq_true_eq] at hok
+  simp only [endpointChamber, Bool.and_eq_true, decide_eq_true_eq] at hok
   obtain ⟨⟨hu0,hv0⟩,hpoly⟩ := hok
   let u0 : ℝ := ((b.c.getD 0 0 - b.h.getD 0 0 : Int) : ℝ)
   let v0 : ℝ := ((b.c.getD 1 0 - b.h.getD 1 0 : Int) : ℝ)

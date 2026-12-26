@@ -1,13 +1,11 @@
 module
 public import Nopert.Rhombicosidodecahedron.Roots
 public import Nopert.Icosahedral.RootBoxes
-public import Nopert.Rhombicosidodecahedron.Geometry
 
 @[expose] public section
 
 namespace Icosahedral.RID
 open Cayley Cayley.K Cayley.Pack
-open scoped Matrix
 
 theorem cornerRoot_inv (face chart : Nat) (hf : face < 6) (hc : chart < 5) :
     Inv (cornerRoot face chart) := by

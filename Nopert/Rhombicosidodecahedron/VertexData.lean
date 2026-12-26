@@ -99,9 +99,5 @@ theorem generator_action : ∀ i j, gZ (generatorIndex i) *ᵥ vZ j = (4 : Golde
 
 theorem vertex_negative : ∀ i, vZ (negativeIndex i) = -vZ i := by decide +kernel
 
-theorem vertex_norm : ∀ i, dotProduct (vZ i) (vZ i) = (⟨70400, 25600⟩ : Golden) := by
-  simp only [dotProduct, Fin.sum_univ_three]
-  decide +kernel
-
 end Icosahedral.RID
 end

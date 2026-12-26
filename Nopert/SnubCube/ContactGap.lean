@@ -1,5 +1,6 @@
 module
 public import Nopert.SnubCube.Contact
+public import Nopert.SnubCube.Geometry
 
 /-! The algebra at a contact. After subtracting the common translation,
 the scaled gap is a linear combination of x, y, qz, a signed multiple
@@ -9,7 +10,6 @@ namespace SnubCube.Contact
 open Chiral
 open Cayley FD Matrix
 noncomputable section
-set_option maxHeartbeats 6000000
 
 def H (p z : ℝ) := p*tribonacci^2-1-z*(p+tribonacci^2)
 

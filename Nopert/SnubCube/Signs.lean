@@ -5,7 +5,6 @@ public import Nopert.SnubCube.Interpolation
 namespace SnubCube.Contact
 open FD
 noncomputable section
-set_option maxHeartbeats 2000000
 
 structure InBlock (B : Block) (p q x y z : ℝ) : Prop where
   hp : Segment B.pl B.ph (128*p)
@@ -51,22 +50,19 @@ theorem signs {B : Block} {p q x y z : ℝ} (hi : InBlock B p q x y z)
     rcases hs with ⟨rfl,hx⟩|⟨rfl,hx⟩
     · simp at hy; exact mul_nonneg hx hy
     · simp at hy; exact mul_nonneg_of_nonpos_of_nonpos hx hy
+  have one (c : Col)
+      (hc : ∀ vs ∈ models, ∀ P ∈ [B.pl,B.ph], ∀ Q ∈ [0,2], ∀ X ∈ [0,B.sx],
+        ∀ Y ∈ [0,B.sy], ∀ Z ∈ [B.zl,B.zh], 0 ≤ B.total vs c P Q X Y Z) : 0 ≤ f c := by
+    have := col_sign hi c 1 (fun v hv P hp Q hq X hx Y hy Z hz => by
+      simpa using hc v hv P hp Q hq X hx Y hy Z hz)
+    simpa [f] using this
   refine ⟨aux _ _ _ hi.sx (col_sign hi .X B.sx ?_),aux _ _ _ hi.sy (col_sign hi .Y B.sy ?_),
-    ?_,?_,?_⟩
+    one .Q ?_, one .H ?_, one .E ?_⟩
   · intro v hv P hp Q hq X hx Y hy Z hz; exact (h v hv P hp Q hq X hx Y hy Z hz).1
   · intro v hv P hp Q hq X hx Y hy Z hz; exact (h v hv P hp Q hq X hx Y hy Z hz).2.1
-  · suffices 0 ≤ (↑(1:ℤ):ℝ)*f .Q by simpa using this
-    apply col_sign hi .Q 1
-    intro v hv P hp Q hq X hx Y hy Z hz
-    rw [one_mul]; exact (h v hv P hp Q hq X hx Y hy Z hz).2.2.1
-  · suffices 0 ≤ (↑(1:ℤ):ℝ)*f .H by simpa using this
-    apply col_sign hi .H 1
-    intro v hv P hp Q hq X hx Y hy Z hz
-    rw [one_mul]; exact (h v hv P hp Q hq X hx Y hy Z hz).2.2.2.1
-  · suffices 0 ≤ (↑(1:ℤ):ℝ)*f .E by simpa using this
-    apply col_sign hi .E 1
-    intro v hv P hp Q hq X hx Y hy Z hz
-    rw [one_mul]; exact (h v hv P hp Q hq X hx Y hy Z hz).2.2.2.2
+  · intro v hv P hp Q hq X hx Y hy Z hz; exact (h v hv P hp Q hq X hx Y hy Z hz).2.2.1
+  · intro v hv P hp Q hq X hx Y hy Z hz; exact (h v hv P hp Q hq X hx Y hy Z hz).2.2.2.1
+  · intro v hv P hp Q hq X hx Y hy Z hz; exact (h v hv P hp Q hq X hx Y hy Z hz).2.2.2.2
 
 end
 end SnubCube.Contact

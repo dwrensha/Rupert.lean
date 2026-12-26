@@ -9,9 +9,8 @@ coordinate error. The snub cube's own symmetry reduction supplies the poses. -/
 namespace SnubCube.FD
 open Chiral
 noncomputable section
-set_option maxHeartbeats 3500000
 
-theorem grid_valid : Chiral.Packed.Valid grid := by decide +kernel
+theorem grid_valid : Chiral.Packed.Valid grid := Chiral.Packed.Valid.ofList (by decide)
 
 def scaledVertex (i : ℕ) : ℝ³ := (10^16 : ℝ) • actual i
 
@@ -33,7 +32,7 @@ theorem grid_close : Chiral.Packed.Close grid scaledVertex := by
   simp only [Chiral.Packed.delta,scaledVertex,actual,hj,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul]
   norm_num at ht hu ht' hu'
   fin_cases j <;> fin_cases k <;>
-    norm_num [grid,points,vertex,vec,V,castV,orbit,List.getD] <;> assumption
+    norm_num [grid,Chiral.Packed.Grid.ofList,points,vertex,vec,V,castV,orbit,List.getD] <;> assumption
 
 theorem packed_sound {b : Box} {x : ℕ → ℝ} {rs : List Chiral.Packed.Row}
     (hx : b.InBox x) (hu : Chiral.UnitBox b) (hρ : 0 ≤ x 4)

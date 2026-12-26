@@ -1,6 +1,5 @@
 module
 public import Nopert.Rhombicosidodecahedron.VertexData
-public import Nopert.Icosahedral.Rotations
 public import Nopert.Icosahedral.Shadow
 
 @[expose] public section

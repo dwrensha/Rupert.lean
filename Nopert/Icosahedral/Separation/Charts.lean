@@ -1,12 +1,10 @@
 module
 public import Nopert.Icosahedral.Separation.Turn
 public import Nopert.Cayley.Soundness.KBoxes
-public import Nopert.Cayley.Soundness.KGapPoly
 
 @[expose] public section
 namespace Icosahedral.Sep
 open Cayley Cayley.K Cayley.Pack
-open scoped Matrix
 noncomputable section
 
 def Fits (c : Cell) (f : ℕ) (p : Fin 5 → ℝ) : Prop :=

@@ -1,18 +1,19 @@
 module
-public import Nopert.DeltoidalHexecontahedron.Sound
-public import Nopert.DeltoidalHexecontahedron.Certificates.All
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart0
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart1
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart2
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart3
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart4
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart5
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart6
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart7
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart8
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart9
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart10
-public import Nopert.DeltoidalHexecontahedron.Certificates.Chart11
+public import Nopert.DeltoidalHexecontahedron.Standard
+import Nopert.DeltoidalHexecontahedron.Sound
+import Nopert.DeltoidalHexecontahedron.Certificates.All
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart0
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart1
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart2
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart3
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart4
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart5
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart6
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart7
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart8
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart9
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart10
+import Nopert.DeltoidalHexecontahedron.Certificates.Chart11
 
 public section
 namespace Icosahedral.DH

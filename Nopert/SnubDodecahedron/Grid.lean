@@ -69,7 +69,6 @@ def points : List V3 := [
   (-4961454687768412, 7407023622961712, -3811861576768825),
   (-1488319355171488, 1685762725305205, -9431512592438818)]
 
-def grid : Grid := ⟨points, 60,
-  pack points (·.1), pack points (·.2.1), pack points (·.2.2), pack points (fun _ => 1)⟩
+def grid : Grid := Grid.ofList points
 end SnubDodecahedron
 end

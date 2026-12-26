@@ -1,10 +1,12 @@
 module
 public import Nopert.DeltoidalHexecontahedron.Bounds
+public import Nopert.DeltoidalHexecontahedron.Support
+public import Nopert.Icosahedral.Separation.Gap
 
 @[expose] public section
 namespace Icosahedral.DH.Local
 open Icosahedral.Contact
-open Cayley Matrix Noperthedron
+open Cayley Matrix
 noncomputable section
 
 variable {p : Box} {v : Params ℝ} {m : Nat} {h : ℝ} {R : Sep.Mat}
@@ -16,7 +18,7 @@ theorem contact_sound (hv : InBox p v) (hh : (height m).Has h) (w : Contact)
     (hR : R ∈ SO3) (hr : Looks R (view m v h)) :
     ¬ RupPair R (R * (cayV (shift m v h) * base m)) := by
   simp only [supportI,Test.map,Bool.and_eq_true,List.all_eq_true] at ok
-  let u := cp (ev (axis m w)) (view m v h)
+  let u := cp (ev (axis w)) (view m v h)
   let D := shift m v h
   have pos : 0 < u ⬝ᵥ (vertex w.j).ofLp := by
     have ht := (plane_has hv hh (makeTest m w).top).pos (of_decide_eq_true ok.1)
@@ -31,7 +33,7 @@ theorem contact_sound (hv : InBox p v) (hh : (height m).Has h) (w : Contact)
   have top : ∀ l, u ⬝ᵥ (vertex l).ofLp ≤ u ⬝ᵥ (vertex w.j).ofLp := by
     apply Support.local_maximum (Sep.fn u)
     intro k
-    let g := makePlane m (axis m w) (outerPt w.j - outerPt (Support.adjacent w.j k))
+    let g := makePlane m (axis w) (outerPt w.j - outerPt (Support.adjacent w.j k))
     have mem : g.map enclose ∈ (makeTest m w).neighbors.map (Plane.map enclose) :=
       List.mem_map.mpr ⟨g,List.mem_map.mpr ⟨k,List.mem_finRange k,rfl⟩,rfl⟩
     have ht := (plane_has hv hh g).nonneg (of_decide_eq_true (ok.2 _ mem))

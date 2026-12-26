@@ -1,9 +1,9 @@
 module
 public import Nopert.Rhombicosidodecahedron.Standard
-public import Nopert.Rhombicosidodecahedron.Contact.Bridge
-public import Nopert.Rhombicosidodecahedron.Certificates.ContactAll
-public import Nopert.Rhombicosidodecahedron.Separation.Sound
-public import Nopert.Rhombicosidodecahedron.Certificates.All
+import Nopert.Rhombicosidodecahedron.Contact.Bridge
+import Nopert.Rhombicosidodecahedron.Certificates.ContactAll
+import Nopert.Rhombicosidodecahedron.Separation.Sound
+import Nopert.Rhombicosidodecahedron.Certificates.All
 
 public section
 namespace Icosahedral.RID.CompleteProof

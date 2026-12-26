@@ -15,6 +15,9 @@ def Valid (g : Grid) : Prop :=
   g.vs.length = g.n ∧ g.px = pack g.vs (·.1) ∧ g.py = pack g.vs (·.2.1) ∧
   g.pz = pack g.vs (·.2.2) ∧ g.ones = pack g.vs (fun _ => 1) ∧ g.vs.all small = true
 
+theorem Valid.ofList {vs : List V3} (h : vs.all small = true) : Valid (Grid.ofList vs) :=
+  ⟨rfl, rfl, rfl, rfl, rfl, h⟩
+
 instance (g : Grid) : Decidable (Valid g) := by unfold Valid; infer_instance
 
 def point (g : Grid) (i : ℕ) : V3 := g.vs.getD i (0,0,0)

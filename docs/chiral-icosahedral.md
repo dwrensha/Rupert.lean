@@ -93,7 +93,8 @@ of the inner scores is at least the sum of the outer maxima.
 
 Three details make the bound work even at the identity rotation.
 
-1. [Interval arithmetic](../Nopert/Icosahedral/Chiral/Interval.lean) bounds every coordinate
+1. [Interval arithmetic](../Nopert/Icosahedral/Chiral/Interval.lean) and the
+   [orbit check](../Nopert/Icosahedral/Chiral/Orbit.lean) bound every coordinate
    of every vertex within one unit of its integer model after scaling by
    $10^{16}$. In a support comparison the errors of a vertex compared
    with itself cancel. Only comparisons with other vertices need the

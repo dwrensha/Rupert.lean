@@ -1,5 +1,4 @@
 module
-public import Nopert.Icosahedral.EndpointData
 public import Nopert.Cayley.Checker.KPack
 @[expose] public section
 namespace Icosahedral.Endpoint

@@ -1,5 +1,6 @@
 module
 public import Nopert.DeltoidalHexecontahedron.Bridge
+public import Nopert.DeltoidalHexecontahedron.Gap
 public import Nopert.DeltoidalHexecontahedron.Standard
 public import Nopert.Icosahedral.PackedDomainSound
 
@@ -23,7 +24,7 @@ theorem cover (done : Local.Checked) {b : KBox} (hb : Inv b) (hk : b.chart = 0)
   | gap i a c =>
     intro p hp _ _ _ _ _ _ _
     obtain ⟨hU,u,v,x,y,z,r,h,hc,hh,hu,hv,hr⟩ := Sep.global_fit hp
-    have g := gap_sound (b := b) (small := false) (s := i) (p := a) (q := c)
+    have g := gap_sound (b := b) (s := i) (p := a) (q := c)
       rfl hU hc hh (by simpa [check] using ok)
     simpa only [Sep.outer,hu,hv,hr] using g
   | domain code =>

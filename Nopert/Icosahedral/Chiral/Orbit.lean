@@ -1,5 +1,6 @@
 module
 public import Nopert.Icosahedral.Chiral.Interval
+public import Nopert.Icosahedral.Chiral.Reduction
 
 /-! Constructing an exact vertex set from one or more icosahedral
 orbits. A shorter list may be used when some stabilizers are nontrivial. -/
@@ -99,7 +100,7 @@ theorem invariant_orbit {S : Finset ℝ³} {m : ℕ} (seed : Fin m → ℝ³)
   · intro hX
     refine ⟨_,closed (inverseIndex g) X hX,?_⟩
     rw [rot_inverse]
-    simp [Matrix.toLpLin_apply,Matrix.mulVec_mulVec,Cayley.SO3_mul_transpose (rot_mem_SO3 g)]
+    simp [Matrix.toLpLin_apply,Matrix.mulVec_mulVec,rot_orthogonal g]
 
 end
 end IcoChiral

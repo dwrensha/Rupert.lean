@@ -1,5 +1,6 @@
 module
-public import Nopert.Icosahedral.Chiral.Reduction
+public import Nopert.Icosahedral.Chamber
+public import Nopert.Icosahedral.Rotations
 
 /-! Enclose the exact seeds and their rotated vertices with outward
 rounding. Uses a finer scale than Icosahedral.Contact.Interval. -/
@@ -34,9 +35,6 @@ theorem posUnit : 0 < (unit : ℝ) := by norm_num [unit]
 theorem pt_has (i : ℤ) : (pt i).Has i := by simp [I.Has,pt]
 
 variable {a b : I} {x y : ℝ}
-
-theorem I.Has.nonneg (hx : a.Has x) (h : 0 ≤ a.lo) : 0 ≤ x :=
-  nonneg_of_mul_nonneg_left ((show (0:ℝ) ≤ a.lo by exact_mod_cast h).trans hx.1) posUnit
 
 theorem I.Has.pos (hx : a.Has x) (h : 0 < a.lo) : 0 < x :=
   pos_of_mul_pos_left ((Int.cast_pos.mpr h).trans_le hx.1) posUnit.le

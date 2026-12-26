@@ -1,12 +1,10 @@
 module
 public import Nopert.Icosahedral.ChamberOrbit
 public import Nopert.Icosahedral.Moves
-public import Nopert.Cayley.Soundness.Reduction
 
 @[expose] public section
 
 namespace Icosahedral
-open Noperthedron Real
 open Cayley (outerRot cayV hp Hmat ZR RxPi)
 open scoped Matrix
 

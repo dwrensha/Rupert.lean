@@ -1,5 +1,5 @@
 module
-public import Nopert.Cayley.Checker.KTree
+public import Nopert.Cayley.Checker.KGap
 
 @[expose] public section
 
@@ -94,7 +94,6 @@ def rotation (c : Cell) (a b d : Int) (S T : Triple Int) (m : Int) : Bool :=
   let U := c.U
   let M := penalty U a b d m S T
   let E := score 1 a b d 1 T - score 1 a b d 1 S
-  decide (0 ≤ E) &&
   c.x.ends fun x => c.y.ends fun y => c.z.ends fun z =>
     c.h.ends fun l =>
       let J := quad U a b d m M x y z l S

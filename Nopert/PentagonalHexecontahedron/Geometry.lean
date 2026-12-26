@@ -4,16 +4,24 @@ public import Nopert.PentagonalHexecontahedron.Grid
 
 /-! The three orbits of facet poles of the snub dodecahedron. We use
 one pole over a general triangle, one on a threefold axis and one on a
-fivefold axis. Grid.poles lists one representative for each distinct image. -/
+fivefold axis. `poles` lists one representative for each distinct image. -/
 @[expose] public section
 namespace PentagonalHexecontahedron
 open IcoChiral Chiral.Packed
 open Icosahedral (phi rot gZ Golden evalM)
 open SnubDodecahedron (xi seed seedI seed_has xi_has xiI)
 open scoped Matrix
+
+def poles (i : Fin 92) : Fin 3 × Fin 60 :=
+  if h : i.val < 60 then (0, ⟨i.val, h⟩)
+  else if i.val < 80 then
+    (1, ([0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 15, 16, 20, 21, 25, 26, 30, 35, 40, 45] :
+      List (Fin 60)).getD (i.val - 60) 0)
+  else
+    (2, ([0, 1, 2, 3, 4, 5, 7, 8, 11, 15, 21, 25] :
+      List (Fin 60)).getD (i.val - 80) 0)
+
 noncomputable section
-set_option maxHeartbeats 0
-set_option maxRecDepth 10000
 
 /-- The third point of the triangular face through (x,y,z) and (-x,-y,z).
 These explicit coordinates make the pole independent of the rotation numbering. -/
@@ -49,24 +57,39 @@ def pole : Fin 3 → ℝ³ :=
 def vertex (i : Fin 92) : ℝ³ := (rot (poles i).2).toEuclideanLin (pole (poles i).1)
 def vertices := IcoChiral.image vertex
 
+def slopeDenI : I :=
+  let q := rotate 23 seedI
+  q 0 * seedI 1 - q 1 * seedI 0
+
+def heightDenI : I := seedI 1 + phiI * seedI 2
+
 def slopeI : I :=
   let q := rotate 23 seedI
-  (pt 1-q 2*xiI.inv)*(q 0*seedI 1-q 1*seedI 0).inv
+  (pt 1-q 2*xiI.inv)*slopeDenI.inv
 
-def heightI : I := (seedI 1+phiI*seedI 2).inv
+def heightI : I := heightDenI.inv
 
 def poleI : Fin 3 → Triple :=
   ![![seedI 1*slopeI,-seedI 0*slopeI,xiI.inv],
     ![pt 2-phiI,pt 0,pt 1],![pt 0,heightI,heightI*phiI]]
+
+private theorem slopeDenI_pos : 0 < slopeDenI.lo := by decide +kernel
+private theorem heightDenI_pos : 0 < heightDenI.lo := by decide +kernel
+
+theorem slope_denom_pos : 0 < neighbor 0 * seed 1 - neighbor 1 * seed 0 :=
+  (((neighbor_has 0).mul (seed_has 1)).sub ((neighbor_has 1).mul (seed_has 0))).pos slopeDenI_pos
+
+theorem height_denom_pos : 0 < seed 1 + phi * seed 2 :=
+  ((seed_has 1).add (phi_has.mul (seed_has 2))).pos heightDenI_pos
 
 theorem pole_has (i k : Fin 3) : (poleI i k).Has (pole i k) := by
   have h := neighbor_has
   have hi := xi_has.inv (by decide)
   have hd : slopeI.Has slope :=
     (one_has.sub ((h 2).mul hi)).mul
-      ((((h 0).mul (seed_has 1)).sub ((h 1).mul (seed_has 0))).inv (by decide +kernel))
+      ((((h 0).mul (seed_has 1)).sub ((h 1).mul (seed_has 0))).inv slopeDenI_pos)
   have hh : heightI.Has height :=
-    ((seed_has 1).add (phi_has.mul (seed_has 2))).inv (by decide +kernel)
+    ((seed_has 1).add (phi_has.mul (seed_has 2))).inv heightDenI_pos
   have hz : (pt 0).Has 0 := by simpa using pt_has 0
   fin_cases i <;> fin_cases k
   · exact (seed_has 1).mul hd
@@ -79,7 +102,7 @@ theorem pole_has (i k : Fin 3) : (poleI i k).Has (pole i k) := by
   · exact hh
   · exact hh.mul phi_has
 
-theorem grid_valid : Valid grid := by decide +kernel
+theorem grid_valid : Valid grid := Valid.ofList (by decide)
 
 theorem close : Close grid (scaled (cloud vertex)) := by
   refine grid_close rfl (fun i => rotate (poles i).2 (poleI (poles i).1))
@@ -123,12 +146,7 @@ theorem same_pole {j : Fin 3} {i k : Fin 60} (h : Same j i k) :
     simp only [rot,Matrix.toLpLin_apply,Matrix.smul_mulVec,
       Matrix.mulVec_smul,e]
 
-def rep : Fin 3 → Fin 60 → Fin 92 :=
-  ![![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59],
-    ![60, 61, 62, 63, 64, 65, 66, 67, 63, 64, 68, 69, 67, 62, 64, 70, 71, 66, 61, 63, 72, 73, 69, 60, 62, 74, 75, 68, 65, 67, 76, 73, 71, 60, 61, 77, 75, 70, 65, 66, 78, 74, 72, 68, 69, 79, 77, 76, 70, 71, 79, 78, 76, 72, 73, 79, 78, 77, 74, 75],
-    ![80, 81, 82, 83, 84, 85, 83, 86, 87, 82, 86, 88, 84, 80, 87, 89, 81, 85, 87, 84, 88, 90, 82, 81, 87, 91, 85, 88, 84, 82, 90, 80, 89, 87, 83, 89, 91, 83, 86, 84, 91, 86, 90, 82, 80, 90, 91, 81, 85, 83, 91, 88, 89, 80, 81, 89, 90, 85, 88, 86]]
-
-theorem representatives : ∀ j i, (poles (rep j i)).1 = j ∧ Same j i (poles (rep j i)).2 := by
+theorem representatives : ∀ j i, ∃ k : Fin 92, (poles k).1 = j ∧ Same j i (poles k).2 := by
   decide +kernel
 
 theorem mem_vertices (X : ℝ³) :
@@ -138,8 +156,9 @@ theorem mem_vertices (X : ℝ³) :
   · rintro ⟨k,rfl⟩
     exact ⟨(poles k).1,(poles k).2,rfl⟩
   · rintro ⟨j,i,rfl⟩
-    refine ⟨rep j i,?_⟩
-    rw [vertex,(representatives j i).1,← same_pole (representatives j i).2]
+    obtain ⟨k,h1,h2⟩ := representatives j i
+    refine ⟨k,?_⟩
+    rw [vertex,h1,← same_pole h2]
 
 theorem symmetry : Invariant vertices := invariant_orbit pole mem_vertices
 

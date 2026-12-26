@@ -7,7 +7,6 @@ public import Nopert.Icosahedral.Reduction
 
 namespace Icosahedral
 open Cayley Cayley.K Cayley.Pack
-open scoped Matrix
 
 /-- A point with normalized coordinates in `[-1,1]⁵` is a point of the box. -/
 theorem kpt_mem_pts {b : KBox} (hb : Inv b) {t : Fin 5 → ℝ} (ht : ∀ i, |t i| ≤ 1) :

@@ -5,9 +5,8 @@ public import Nopert.SnubCube.Geometry
 @[expose] public section
 namespace SnubCube.FD
 open Chiral
-open Cayley Matrix
+open Cayley
 noncomputable section
-set_option maxHeartbeats 2500000
 
 def diff (p q x y z : ℝ) (v : ℕ → ℝ³) (j : Term → Fin 24) (t : Term) :=
   score p q t.w.1 t.w.2 ((cayleyMatrix x y z).toEuclideanLin (v t.s)) -

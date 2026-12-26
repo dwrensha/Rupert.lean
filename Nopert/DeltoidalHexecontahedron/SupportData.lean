@@ -1,9 +1,8 @@
 module
 public import Nopert.DeltoidalHexecontahedron.Neighbors
-public import Nopert.DeltoidalHexecontahedron.Geometry
+public import Nopert.DeltoidalHexecontahedron.Data
 @[expose] public section
 namespace Icosahedral.DH.Support
-open scoped Matrix
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 

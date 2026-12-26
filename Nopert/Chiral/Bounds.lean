@@ -1,12 +1,12 @@
 module
 public import Nopert.Chiral.Kron
-public import Nopert.Cayley.Soundness.CayleyMatrix
+public import Rupert.Coordinates
 
 /- Adapted from NopertTriakisTetrahedron's Chart and GapSound (Apache-2.0).
 The view corners may have different supporting vertices. -/
 @[expose] public section
 namespace Chiral
-open Finset Cayley
+open Finset
 noncomputable section
 set_option maxHeartbeats 2000000
 
@@ -14,7 +14,7 @@ namespace Box
 
 def InBox (b : Box) (x : ℕ → ℝ) : Prop := ∀ i < 5, (b.l i : ℝ) ≤ x i ∧ x i ≤ b.h i
 
-noncomputable def unit (b : Box) (x : ℕ → ℝ) : ℕ → ℝ := fun i =>
+def unit (b : Box) (x : ℕ → ℝ) : ℕ → ℝ := fun i =>
   if b.h i - b.l i = 0 then 0 else (x i - b.l i) / ((b.h i - b.l i : ℚ) : ℝ)
 
 theorem unit_mem {b : Box} {x : ℕ → ℝ} (hx : b.InBox x) :
@@ -82,21 +82,17 @@ theorem B_eq {b : Box} {i : ℕ} (hi : i < 5) :
 
 def faceSgn (face : ℕ) : ℝ := if face % 2 = 0 then 1 else -1
 
-noncomputable def cR (b : Box) (x : ℕ → ℝ) : Fin 3 → ℝ :=
+def cR (b : Box) (x : ℕ → ℝ) : Fin 3 → ℝ :=
   match b.face / 2 with
   | 0 => ![faceSgn b.face, x 2, x 3]
   | 1 => ![x 2, faceSgn b.face, x 3]
   | _ => ![x 2, x 3, faceSgn b.face]
 
 /-- The Cayley vector `r = ρ c`. -/
-noncomputable def rR (b : Box) (x : ℕ → ℝ) : Fin 3 → ℝ := fun k => x 4 * b.cR x k
-
-end Box
-
-namespace Box
+def rR (b : Box) (x : ℕ → ℝ) : Fin 3 → ℝ := fun k => x 4 * b.cR x k
 
 /-- The point with box coordinates `t` (and the other coordinates of `x`). -/
-noncomputable def pt (b : Box) (x t : ℕ → ℝ) : ℕ → ℝ :=
+def pt (b : Box) (x t : ℕ → ℝ) : ℕ → ℝ :=
   fun i => if i < 5 then b.l i + (b.h i - b.l i) * t i else x i
 
 theorem pt_unit {b : Box} {x : ℕ → ℝ} (hx : b.InBox x) : b.pt x (b.unit x) = x := by
@@ -117,21 +113,10 @@ theorem pt_unit {b : Box} {x : ℕ → ℝ} (hx : b.InBox x) : b.pt x (b.unit x)
       ring
   · rfl
 
-theorem pt_mem {b : Box} {x t : ℕ → ℝ} (hx : b.InBox x) (ht : ∀ i < 5, 0 ≤ t i ∧ t i ≤ 1) :
-    b.InBox (b.pt x t) := by
-  intro i hi
-  obtain ⟨h1, h2⟩ := hx i hi
-  obtain ⟨t0, t1⟩ := ht i hi
-  have hw : (0 : ℝ) ≤ b.h i - b.l i := by linarith
-  simp only [pt, hi, ite_true]
-  constructor
-  · nlinarith
-  · nlinarith
-
 end Box
 
 /-- `zᵢ = tᵢ / (1 - tᵢ)` -/
-noncomputable def zOf (t : ℕ → ℝ) : ℕ → ℝ := fun i => t i / (1 - t i)
+def zOf (t : ℕ → ℝ) : ℕ → ℝ := fun i => t i / (1 - t i)
 
 section
 variable {b : Box} {x t : ℕ → ℝ}
@@ -346,7 +331,10 @@ theorem gap_nonneg {b : Box} {ts : List Term} {vs : List V3}
     rw [scale_gform, v1, v2, v3, v4, l0, l1, l2, l3]
     simp only [gform]
     ring
-  have h := Ex.nonneg_sound hok F hF hint (b.unit x) (fun i hi => Box.unit_mem hx i hi)
+  have h5 : ∀ i, 5 ≤ i → (gapE b ts vs).deg i = 0 := fun i hi => by
+    simp only [deg_gapE, Box.vdeg, Box.ldeg]
+    split_ifs <;> omega
+  have h := Ex.nonneg_sound hok h5 F hF hint (b.unit x) (fun i hi => Box.unit_mem hx i hi)
   simp only [F, Box.pt_unit hx] at h
   have hd : (0 : ℝ) < b.den := by exact_mod_cast Box.den_pos b
   exact (mul_nonneg_iff_of_pos_left (pow_pos hd _)).mp h

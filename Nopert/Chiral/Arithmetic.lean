@@ -5,7 +5,7 @@ public import Nopert.Chiral.Models
 /-! Interpretation of the integer gap with a rounding margin. -/
 @[expose] public section
 namespace Chiral.Packed
-open Finset Cayley
+open Finset
 noncomputable section
 set_option maxHeartbeats 3000000
 
@@ -107,7 +107,10 @@ theorem gap_nonneg {g : Grid} {b : Box} {rs : List Row}
     rw [mul_sub (PV*PL^2), scale_gform, err, v1, v2, v3, v4, l0, l1, l2, l3,hr]
     simp only [gform]
     ring
-  have h := Ex.nonneg_sound hok F hF hint (b.unit x) (fun i hi => Box.unit_mem hx i hi)
+  have h5 : ∀ i, 5 ≤ i → (gap g b rs).deg i = 0 := fun i hi => by
+    simp only [deg_gap, Box.vdeg, Box.ldeg]
+    split_ifs <;> omega
+  have h := Ex.nonneg_sound hok h5 F hF hint (b.unit x) (fun i hi => Box.unit_mem hx i hi)
   simp only [F, Box.pt_unit hx] at h
   have hd : (0 : ℝ) < b.den := by exact_mod_cast Box.den_pos b
   exact (mul_nonneg_iff_of_pos_left (pow_pos hd _)).mp h

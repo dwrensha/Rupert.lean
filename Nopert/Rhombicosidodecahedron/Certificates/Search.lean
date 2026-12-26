@@ -1,5 +1,6 @@
 module
 public import Nopert.Rhombicosidodecahedron.Separation.Tree
+import Nopert.Icosahedral.EndpointData
 
 /-!
 # Reconstruct a pair of supporting normals from a vertex index
@@ -112,7 +113,7 @@ def worst (b : Box) (i : Nat) (sign : Float) (w : V) : V × Nat := Id.run do
       let g := l0.add (slope.scale (if w.dot slope < 0 then hi else lo))
       let d := if s.z == 0 && b.small then slope else if r == 0 then g else g.sub (e.scale (1/r))
       if w.dot d < w.dot cut then cut := d
-      if b.r[0]! == 0 && top != i && w.dot (s.sub t) < w.dot cut then cut := s.sub t
+  if b.r[0]! == 0 && top != i && w.dot (s.sub t) < w.dot cut then cut := s.sub t
   return (cut,top)
 
 def propose (b : Box) (i : Nat) (sign : Float) : Option Normal := Id.run do

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Rupert.Equivalences.Util
+public import Rupert.Coordinates
 
 /-!
 # The affine and the coordinate Rupert properties agree in `ℝ³`
@@ -258,8 +258,6 @@ theorem affine_rupert_pair_iff_rupert_pair (X Y : Set ℝ³) :
   ⟨affine_rupert_pair_imp_rupert_pair X Y, rupert_pair_imp_affine_rupert_pair X Y⟩
 
 /-- For subsets of `ℝ³`, the affine Rupert property agrees with the coordinate one. -/
-theorem affine_rupert_iff_rupert_set (X : Set (EuclideanSpace ℝ (Fin 3))) :
+theorem affine_rupert_iff_rupert_set (X : Set ℝ³) :
     IsRupert X ↔ IsRupert3D X :=
   affine_rupert_pair_iff_rupert_pair X X
-
-end

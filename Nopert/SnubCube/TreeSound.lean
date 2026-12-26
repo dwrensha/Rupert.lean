@@ -3,13 +3,11 @@ public import Nopert.Chiral.Boxes
 public import Nopert.SnubCube.Cover
 public import Nopert.SnubCube.Packed
 
-/-! Combining domain, contact and both support checks. Splitting and the chart
-construction are adapted from NopertTriakisTetrahedron, FD/TreeSound. -/
+/-! Combining domain, contact and both support checks. -/
 @[expose] public section
 namespace SnubCube.FD
 open Chiral
 noncomputable section
-set_option maxHeartbeats 1500000
 
 private theorem small_mul (a b c d x y : ℝ) (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
     (hc : 0 ≤ c) (hl : -1/128 ≤ a*d) (hu : b*d ≤ 1/128) : |y*x| ≤ 1/128 := by
@@ -55,7 +53,7 @@ theorem Tree.check_sound {t : Tree} {b : Box} {x : ℕ → ℝ}
     simp only [Tree.check,Bool.and_eq_true] at h
     obtain ⟨u,v⟩ := Chiral.unit_split hu hx i
     rcases inBox_split hx i with hl|hr
-    · exact ihl (b := (b.split i).1) h.1.2 hl u
+    · exact ihl (b := (b.split i).1) h.1 hl u
     · exact ihr (b := (b.split i).2) h.2 hr v
   | hole => exact hole_sound h hx
   | packed rs => exact fun _ => packed_sound hx hu hρ h

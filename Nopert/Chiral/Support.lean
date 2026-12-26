@@ -25,7 +25,7 @@ theorem mass_eq (t : Term) : (mass t:ℝ) = |(t.w.1:ℝ)|+|(t.w.2:ℝ)| := by
   simp [mass]
 
 theorem project_bound (t : Term) {d p q R : ℝ} (hd : 0 ≤ d) (hp : |p| ≤ d)
-    (hq : |q| ≤ d) (_hR : 0 ≤ R) (X : ℝ³) (hx : ∀ k, |X k| ≤ R) :
+    (hq : |q| ≤ d) (X : ℝ³) (hx : ∀ k, |X k| ≤ R) :
     |project t d p q X| ≤ 2*mass t*d*R := by
   have aux (u : ℝ) (hu : |u| ≤ d) (k : Fin 3) : |d*X k-u*X 0| ≤ 2*d*R := by
     refine (abs_sub _ _).trans ?_
@@ -51,7 +51,7 @@ theorem corner {g : Grid} {W : Cloud} (hg : Valid g) (hc : Close g W)
   · subst j
     simpa [delta] using hw
   simp only [he,ite_false] at hw
-  have hh := project_bound t hd hp hq (show (0:ℝ) ≤ 2 by norm_num)
+  have hh := project_bound t (R := 2) hd hp hq
     (delta g W j - delta g W t.s) (by
       intro k
       rw [PiLp.sub_apply]

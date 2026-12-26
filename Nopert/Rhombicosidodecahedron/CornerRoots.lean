@@ -5,13 +5,22 @@ public import Nopert.Rhombicosidodecahedron.CornerCover
 @[expose] public section
 
 namespace Icosahedral.RID
-open Cayley Cayley.K Cayley.Pack
-open scoped Matrix
+open Cayley Cayley.K
 
 namespace Corner
 
-noncomputable def params (face chart : Nat) (t : Fin 5 → ℝ) : Fin 5 → ℝ :=
-  coordinates (·*·) (fun z => (z:ℝ)) t face chart
+/-- Coordinates for the five charts of the common corner scale. -/
+noncomputable def params (face chart : Nat) (x : Fin 5 → ℝ) : Fin 5 → ℝ :=
+  let fixed := min chart 3
+  let ratio (i : Nat) : ℝ := if i = fixed then (if chart = 4 then -1 else 1)
+    else x ⟨(if i < fixed then i else i-1)%5, Nat.mod_lt _ (by decide)⟩
+  let u := x 4 * ratio 0
+  let v := x 4 * ratio 1
+  let rho := x 4 * ratio 2
+  let cz := x 4 * ratio 3
+  fun i => if i.val = 0 then u else if i.val = 1 then v else
+    if i.val = 2 then (if face < 2 then x 3 else cz) else
+    if i.val = 3 then (if face < 2 then cz else x 3) else rho
 
 end Corner
 
@@ -54,19 +63,19 @@ theorem normalized_corner (face : Nat) (h a b c d free : ℝ)
   rcases hfix with hfix | hfix | hfix | hfix | hfix
   · refine ⟨0,by decide,![b,c,d,free,h],?_,hh,?_⟩
     · simpa [CornerBounds] using And.intro hb (And.intro hc (And.intro hd (And.intro hf (And.intro hh.le hh'))))
-    · ext i; fin_cases i <;> simp [Corner.params,Corner.coordinates,hfix]
+    · ext i; fin_cases i <;> simp [Corner.params,hfix]
   · refine ⟨1,by decide,![a,c,d,free,h],?_,hh,?_⟩
     · simpa [CornerBounds] using And.intro ha (And.intro hc (And.intro hd (And.intro hf (And.intro hh.le hh'))))
-    · ext i; fin_cases i <;> simp [Corner.params,Corner.coordinates,hfix]
+    · ext i; fin_cases i <;> simp [Corner.params,hfix]
   · refine ⟨2,by decide,![a,b,d,free,h],?_,hh,?_⟩
     · simpa [CornerBounds] using And.intro ha (And.intro hb (And.intro hd (And.intro hf (And.intro hh.le hh'))))
-    · ext i; fin_cases i <;> simp [Corner.params,Corner.coordinates,hfix]
+    · ext i; fin_cases i <;> simp [Corner.params,hfix]
   · refine ⟨3,by decide,![a,b,c,free,h],?_,hh,?_⟩
     · simpa [CornerBounds] using And.intro ha (And.intro hb (And.intro hc (And.intro hf (And.intro hh.le hh'))))
-    · ext i; fin_cases i <;> simp [Corner.params,Corner.coordinates,hfix]
+    · ext i; fin_cases i <;> simp [Corner.params,hfix]
   · refine ⟨4,by decide,![a,b,c,free,h],?_,hh,?_⟩
     · simpa [CornerBounds] using And.intro ha (And.intro hb (And.intro hc (And.intro hf (And.intro hh.le hh'))))
-    · ext i; fin_cases i <;> simp [Corner.params,Corner.coordinates,hfix]
+    · ext i; fin_cases i <;> simp [Corner.params,hfix]
 
 /-- Every nonzero point of a corner hole is in one of the five certified roots. -/
 theorem corner_roots_cover (face : Nat) (p : Fin 5 → ℝ)

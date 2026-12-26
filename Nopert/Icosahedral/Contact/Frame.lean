@@ -9,7 +9,7 @@ frame at the chamber wall. The two tilted frames handle the RID contacts
 near a fivefold axis. -/
 
 namespace Icosahedral.Contact
-open Cayley Matrix Noperthedron
+open Cayley
 open scoped Matrix
 noncomputable section
 

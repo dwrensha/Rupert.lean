@@ -1,5 +1,6 @@
 module
 public import Nopert.DeltoidalHexecontahedron.Check
+import Nopert.Icosahedral.EndpointData
 
 /-!
 # Reconstruct a pair of supporting normals from a vertex index
@@ -28,7 +29,7 @@ def V.cross (a b : V) : V := ⟨a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x�
 
 def vertices := (Array.range 62).map fun i =>
   let f (j : Nat) := ((Points.coord false j i + Points.coord true j i).toFloat /
-    (264 * Points.denominator.toFloat))
+    (264 * Icosahedral.Endpoint.denominator.toFloat))
   V.mk (f 0) (f 1) (f 2)
 
 def start (s : V) : Array V :=
@@ -80,7 +81,7 @@ def worst (b : Box) (i : Nat) (sign : Float) (w : V) : V × Nat := Id.run do
       let g := l0.add (l1.add (q.scale r))
       let d := if r == 0 then g else g.sub (e.scale (1/r))
       if w.dot d < w.dot cut then cut := d
-      if b.r[0]! == 0 && top != i && w.dot (s.sub t) < w.dot cut then cut := s.sub t
+  if b.r[0]! == 0 && top != i && w.dot (s.sub t) < w.dot cut then cut := s.sub t
   return (cut,top)
 
 def propose (b : Box) (i : Nat) (sign : Float) : Option Normal := Id.run do

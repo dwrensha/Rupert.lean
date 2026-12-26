@@ -3,13 +3,11 @@ public import Nopert.Icosahedral.Separation.Geometry
 public import Nopert.Rhombicosidodecahedron.Separation.Check
 public import Nopert.Rhombicosidodecahedron.Support
 public import Nopert.Rhombicosidodecahedron.Endpoint
-public import Nopert.Icosahedral.Moves
 
 @[expose] public section
 namespace Icosahedral.RID.Sep
 open Icosahedral.Sep
-open Cayley Matrix Noperthedron
-open scoped Matrix
+open Cayley Matrix
 noncomputable section
 
 variable {c : Cell} {u v x y z r h : ℝ}

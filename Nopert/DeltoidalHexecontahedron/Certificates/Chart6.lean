@@ -1,6 +1,6 @@
 module
 public import Nopert.DeltoidalHexecontahedron.Certificates.Local
-public meta import Nopert.DeltoidalHexecontahedron.Certificates.Local
+meta import Nopert.DeltoidalHexecontahedron.Certificates.Local
 namespace Icosahedral.DH.Local
 
 set_option maxRecDepth 100000
@@ -23,8 +23,7 @@ private def ws : List Contact := [
   ⟨17,41,25,true⟩,
   ⟨27,45,34,false⟩,
   ⟨17,44,41,true⟩,
-  ⟨3,58,45,false⟩,
-  ⟨0,61,58,false⟩]
+  ⟨3,58,45,false⟩]
 
 private def table : List (Icosahedral.Contact.Test Icosahedral.Contact.I) := eval% tests 6 ws
 private theorem table_eq : table = tests 6 ws := by rfl

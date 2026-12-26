@@ -1,12 +1,12 @@
 module
 public import Nopert.Rhombicosidodecahedron.Contact.Center
 public import Nopert.Rhombicosidodecahedron.Contact.Ranges
+public import Nopert.Rhombicosidodecahedron.Contact.Switch
 
 @[expose] public section
 namespace Icosahedral.RID
 open Icosahedral.Contact
-open Cayley Matrix Noperthedron
-open scoped Matrix
+open Cayley Matrix
 noncomputable section
 
 theorem components (m : Chart) (d : V) (hd : d ⬝ᵥ d ≤ (cap m)^2) :

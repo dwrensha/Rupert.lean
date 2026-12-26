@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.GCD.Basic
-public import Mathlib.Data.Nat.Choose.Basic
 
 /- Adapted from NopertTriakisTetrahedron, Noperts/Triakis/FD/DPoly.lean (Apache-2.0). -/
 @[expose] public section
@@ -65,8 +64,6 @@ def mul : (n : ℕ) → DP n → DP n → DP n
   | n + 1, a, b => ofL (convMul (zero n) (add n) (mul n) (toL a) (toL b))
 
 abbrev mulL (n : ℕ) (l m : List (DP n)) : List (DP n) := convMul (zero n) (add n) (mul n) l m
-
-def sub (n : ℕ) (a b : DP n) : DP n := add n a (smul n (-1) b)
 
 /-- The variable `tᵢ` (`i < n`). -/
 def X : (n : ℕ) → ℕ → DP n

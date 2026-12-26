@@ -9,9 +9,9 @@ public import Mathlib.Algebra.Order.Star.Real
 /-!
 # Soundness of the packed lower bound
 
-For a polynomial expression `e` that fits a layout and has `nrm e < 2^(PW-12)`, the checker's
+For a polynomial expression `e` that fits a layout and has `nrm e < 2^(PW-1)`, the checker's
 mask computation `pLowerL` applied to `e` evaluated at the Kronecker point is a lower bound of
-`e` on `[-1,1]⁵`; similarly for the fields of `pStatsL`.
+`e` on `[-1,1]⁵`.
 -/
 
 namespace Cayley.Pack
@@ -147,22 +147,6 @@ theorem mask_nz (L : Layout) (hn : 0 < L.n) :
     _ = _ := by
         rw [← packN_sub fun j _ => by split_ifs <;> simp]
         exact packN_congr fun j _ => by simp only [nzI, pM_eq]; split_ifs <;> simp
-
-theorem mask_evnz (L : Layout) (hn : 0 < L.n) (h0 : L.evSlot 0 = true) :
-    pM * (packN PW (evI L) L.n - 1) = packN PW (fun j => (2 ^ PW - 1) * (evI L j * nzI j)) L.n := by
-  have e1 := packN_ind0 (W := PW) hn 1
-  have hle : ∀ j < L.n, (fun j => if j = 0 then 1 else 0) j ≤ evI L j := fun j _ => by
-    by_cases hj : j = 0
-    · subst hj; simp [evI, h0]
-    · simp [hj]
-  calc pM * (packN PW (evI L) L.n - 1)
-      = pM * (packN PW (evI L) L.n - packN PW (fun j => if j = 0 then 1 else 0) L.n) := by rw [e1]
-    _ = _ := by
-        rw [← packN_sub hle, packN_mul_left, pM_eq]
-        refine packN_congr fun j _ => ?_
-        by_cases hj : j = 0
-        · subst hj; simp [evI, nzI, h0]
-        · simp [nzI, hj]
 
 /-! ## The encoding -/
 
@@ -317,76 +301,4 @@ theorem lower_le_ev {L : Layout} (hL : L.Good) {e : PE} (h : L.Fits e) (hn : 0 <
   rw [hz, ← Finset.sum_sub_distrib]
   exact Finset.sum_le_sum fun j _ => by exact_mod_cast slot_le ht j
 
-/-! ## The statistics -/
-
-/-- The absolute deviation bound. -/
-noncomputable def absC (L : Layout) (e : PE) : ℕ :=
-  ∑ j ∈ Finset.range L.n, nzI j * (posC L e j + negC L e j)
-
-theorem abs_ev_sub_le {L : Layout} (hL : L.Good) {e : PE} (h : L.Fits e) (hn : 0 < L.n)
-    {t : Fin 5 → ℝ} (ht : ∀ i, |t i| ≤ 1) :
-    |e.ev t - (L.cf e 0 : ℝ)| ≤ absC L e := by
-  rw [Layout.ev_eq_sum hL h t, absC]
-  have hz : ((L.cf e 0 : ℤ) : ℝ) =
-      ∑ j ∈ Finset.range L.n, (if j = 0 then (L.cf e j : ℝ) else 0) := by
-    rw [Finset.sum_ite_eq' (Finset.range L.n) 0 (fun j => (L.cf e j : ℝ))]
-    simp [Finset.mem_range.2 hn]
-  rw [hz, ← Finset.sum_sub_distrib]
-  push_cast
-  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
-  have hpn : ((posC L e j : ℕ) : ℝ) + negC L e j = |(L.cf e j : ℝ)| := by
-    exact_mod_cast posC_add_negC L e j
-  by_cases hj : j = 0
-  · subst hj; simp [dig_zero, nzI]
-  · simp only [hj, ↓reduceIte, sub_zero, nzI, Nat.cast_one, one_mul, hpn, abs_mul]
-    exact mul_le_of_le_one_right (abs_nonneg _) (mono_abs_le ht _)
-
-/-- The statistics of the checker, in closed form. -/
-theorem pStatsL_eq {L : Layout} (hL : L.Good) {e : PE} (h : L.Fits e) (hn : 0 < L.n)
-    (hc : ∀ j < L.n, |L.cf e j| < O) (hS : ∑ j ∈ Finset.range L.n, |L.cf e j| < (pM : ℤ)) :
-    let st := pStatsL (packN PW (fun _ => 1) L.n) (packN PW (evI L) L.n) (e.ev (kron L))
-    st.c0 = L.cf e 0 ∧ st.slack = slackC L e ∧ st.abs = absC L e := by
-  intro st
-  have hpos := fun j hj => posC_lt (hc j hj)
-  have hneg := fun j hj => negC_lt (hc j hj)
-  have hab : ∀ j < L.n, posC L e j + negC L e j < 2 ^ PW := fun j hj => by
-    have h1 := posC_add_negC L e j; have h2 := hc j hj; have := O_lt; omega
-  have hP := pParts_eq (n := L.n) (L.cf e) hc
-  have hsum : ∑ j ∈ Finset.range L.n, (posC L e j + negC L e j) < 2 ^ PW - 1 := by
-    have : ((∑ j ∈ Finset.range L.n, (posC L e j + negC L e j) : ℕ) : ℤ) =
-        ∑ j ∈ Finset.range L.n, |L.cf e j| := by
-      push_cast; exact Finset.sum_congr rfl fun j _ => by exact_mod_cast posC_add_negC L e j
-    rw [pM_eq] at hS
-    lia
-  have hle : ∀ (f : ℕ → ℕ), (∀ j, f j ≤ posC L e j + negC L e j) →
-      ∑ j ∈ Finset.range L.n, f j < 2 ^ PW - 1 :=
-    fun f hf => lt_of_le_of_lt (Finset.sum_le_sum fun j _ => hf j) hsum
-  simp only [posC, negC] at hpos hneg hab
-  refine ⟨?_, ?_, ?_⟩
-  · simp only [st, pStatsL, nat_mul]
-    simp only [enc_eq hL h hc, nat_land]
-    rw [pM_eq, packN_land_low (odig_lt hc) hn, Int.subNatNat_eq_coe, odig,
-      Int.toNat_of_nonneg (by have := abs_lt.1 (hc 0 hn); omega)]
-    simp [O]
-  · simp only [st, pStatsL, nat_mul]
-    simp only [enc_eq hL h hc, hP, nat_land, nat_sub, nat_add, nat_mod]
-    rw [← packN_add, mask_odd L, mask_evnz L hn (evSlot_zero L),
-      land_mask hab (fun j _ => oddI_le L j)]
-    rw [land_mask hneg (fun j _ => by simp only [evI, nzI]; split_ifs <;> simp), ← packN_add, pM_eq,
-      packN_mod (hle _ fun j => ?_)]
-    · simp only [slackC, posC, negC]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      by_cases hj : j = 0
-      · subst hj; simp [oddI, evI, nzI, evSlot_zero]
-      · by_cases he : L.evSlot j = true <;> simp [oddI, evI, nzI, he, hj]
-    · simp only [posC, negC, oddI, evI, nzI]
-      split_ifs <;> omega
-  · simp only [st, pStatsL, nat_mul]
-    simp only [enc_eq hL h hc, hP, nat_land, nat_sub, nat_add, nat_mod]
-    rw [← packN_add, mask_nz L hn, land_mask hab (fun j _ => nzI_le j), pM_eq,
-      packN_mod (hle _ fun j => by simp only [nzI]; split_ifs <;> simp [posC, negC])]
-    rfl
-
 end Cayley.Pack
-
-end

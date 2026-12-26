@@ -1,9 +1,10 @@
 module
 
 public import Nopert.Basic
-public import Nopert.SnubCube.Reduction
-public import Nopert.SnubCube.TreeSound
-public import Nopert.SnubCube.Certificates.All
+public import Nopert.SnubCube.Geometry
+import Nopert.SnubCube.Reduction
+import Nopert.SnubCube.TreeSound
+import Nopert.SnubCube.Certificates.All
 
 namespace SnubCube
 

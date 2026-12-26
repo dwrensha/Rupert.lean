@@ -7,15 +7,11 @@ public import Nopert.Icosahedral.Endpoint
 
 namespace Icosahedral.RID.Endpoint
 open Icosahedral.Endpoint
-open scoped Matrix
 
 theorem coord_correct : ∀ (upper : Bool) (i : Fin 60) (k : Fin 3),
     coord upper k.val i.val = (vZ i k).re * denominator +
       (vZ i k).im * (lower + if upper then 1 else 0) := by
   decide +kernel
-
-theorem coord_bound : ∀ (upper : Bool) (i : Fin 60) (k : Fin 3),
-    (coord upper k.val i.val).natAbs < 2^161 := by decide +kernel
 
 noncomputable def point (upper : Bool) (i : Fin 60) : ℝ³ :=
   WithLp.toLp 2 (fun k => (coord upper k.val i.val : ℝ) / (80 * denominator))

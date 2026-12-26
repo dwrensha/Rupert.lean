@@ -7,7 +7,6 @@ namespace SnubCube.Contact
 open Chiral
 open Cayley FD
 noncomputable section
-set_option maxHeartbeats 3000000
 
 structure Cap (p q x y z : ℝ) : Prop where
   lo : 9/32 + z ≤ p
