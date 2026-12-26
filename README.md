@@ -60,8 +60,8 @@ example : IsRupertVertices Cube.cube :=
 ## Positive results
 
 The project covers all five Platonic solids, all 13 Archimedean solids and
-12 of the 13 Catalan solids, counting the [negative results](#negative-results)
-below. The pentagonal icositetrahedron remains open in this formalization.
+all 13 Catalan solids. Of these 31 solids, 26 are Rupert and five have
+[negative results](#negative-results).
 
 ### Platonic solids and other examples
 
@@ -100,6 +100,13 @@ with equality precisely on the face corresponding to $y$. Here $\varphi$
 is the golden ratio. This describes the coordinate choices. The Lean
 proofs establish the Rupert property directly for each explicit convex hull.
 
+The [pentagonal icositetrahedron](Rupert/PentagonalIcositetrahedron.lean)
+is also Rupert, while its dual, the [snub cube](SnubCube.lean), is not.
+Let $t$ be the [tribonacci constant](Rupert/Tribonacci.lean).
+The 38 vertices are the orbits of $(t^2,t^2,t^2)$, $(t^3,0,0)$ and
+$(1,1+2t,t^2)$ under rotations of the cube. The support constant with
+the snub cube is $t^5$.
+
 ### How the positive proofs work
 
 [VertexOrbits](Rupert/VertexOrbits.lean) generates vertices by sign changes
@@ -114,6 +121,11 @@ reduces each signed area to $a + bt$ with rational $a,b$ and $t$ equal to
 $\sqrt 2$ or $\varphi$. The sign of $b$ tells us which end of a rational
 interval around $t$ gives a lower bound. Lean checks that bound using
 exact arithmetic.
+
+For the pentagonal icositetrahedron, [TribonacciShadow](Rupert/TribonacciShadow.lean)
+uses $t^3 = 1 + t + t^2$ to reduce each area to $a + bt + ct^2$.
+Bounding the last two terms separately lets the same triangle checker
+verify the passage with ten triangles.
 
 ## Negative results
 

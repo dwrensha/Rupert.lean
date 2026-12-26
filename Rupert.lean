@@ -16,6 +16,7 @@ public import Rupert.Icosahedron
 public import Rupert.Icosidodecahedron
 public import Rupert.Nopert214
 public import Rupert.Octahedron
+public import Rupert.PentagonalIcositetrahedron
 public import Rupert.PentakisDodecahedron
 public import Rupert.QuadraticShadow
 public import Rupert.Quaternion
@@ -29,6 +30,8 @@ public import Rupert.TetrakisHexahedron
 public import Rupert.TriakisIcosahedron
 public import Rupert.TriakisOctahedron
 public import Rupert.TriakisTetrahedron
+public import Rupert.Tribonacci
+public import Rupert.TribonacciShadow
 public import Rupert.TruncatedCube
 public import Rupert.TruncatedCuboctahedron
 public import Rupert.TruncatedDodecahedron
@@ -74,6 +77,7 @@ run_cmd Rupert.checkAxioms ``RhombicTriacontahedron.rupert
 run_cmd Rupert.checkAxioms ``TriakisIcosahedron.rupert
 run_cmd Rupert.checkAxioms ``PentakisDodecahedron.rupert
 run_cmd Rupert.checkAxioms ``DisdyakisTriacontahedron.rupert
+run_cmd Rupert.checkAxioms ``PentagonalIcositetrahedron.rupert
 
 -- Other examples
 run_cmd Rupert.checkAxioms ``Square.square_is_rupert

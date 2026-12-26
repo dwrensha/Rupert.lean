@@ -16,6 +16,17 @@ namespace RationalShadow
 
 open scoped Matrix
 
+/-- For a rational coefficient, use the endpoint that minimizes its contribution. -/
+def lowerBound (q lo hi : ℚ) := q * (if 0 ≤ q then lo else hi)
+
+lemma lowerBound_le (q lo hi : ℚ) {t : ℝ} (hl : (lo : ℝ) ≤ t) (hh : t ≤ (hi : ℝ)) :
+    (lowerBound q lo hi : ℝ) ≤ q * t := by
+  unfold lowerBound
+  push_cast
+  split
+  · exact mul_le_mul_of_nonneg_left hl (by exact_mod_cast ‹0 ≤ q›)
+  · exact mul_le_mul_of_nonpos_left hh (by exact_mod_cast le_of_not_ge ‹¬ 0 ≤ q›)
+
 def realPoint {n : ℕ} (p : Fin n → ℚ) : E n :=
   WithLp.toLp 2 fun i ↦ (p i : ℝ)
 

@@ -1,5 +1,6 @@
 module
 
+public import Rupert.RationalShadow
 public import Mathlib.NumberTheory.Real.GoldenRatio
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 
@@ -17,7 +18,7 @@ namespace QuadraticShadow
 variable {a b : ℚ}
 
 abbrev positive (lo hi : ℚ) (x : QuadraticAlgebra ℚ a b) : Prop :=
-  0 < x.re + x.im * (if 0 ≤ x.im then lo else hi)
+  0 < x.re + RationalShadow.lowerBound x.im lo hi
 
 theorem eval_pos (u : {t : ℝ // t * t = a • (1 : ℝ) + b • t})
     {lo hi : ℚ} (hl : (lo : ℝ) ≤ u.val) (hh : u.val ≤ (hi : ℝ))
@@ -26,11 +27,7 @@ theorem eval_pos (u : {t : ℝ // t * t = a • (1 : ℝ) + b • t})
   simp only [QuadraticAlgebra.lift_apply_apply, Rat.smul_def, mul_one]
   have hp := (Rat.cast_pos (K := ℝ)).mpr h
   push_cast at hp
-  apply hp.trans_le
-  apply add_le_add le_rfl
-  split
-  · exact mul_le_mul_of_nonneg_left hl (by exact_mod_cast ‹0 ≤ x.im›)
-  · exact mul_le_mul_of_nonpos_left hh (by exact_mod_cast le_of_not_ge ‹¬ 0 ≤ x.im›)
+  exact hp.trans_le (add_le_add le_rfl (RationalShadow.lowerBound_le _ _ _ hl hh))
 
 end QuadraticShadow
 

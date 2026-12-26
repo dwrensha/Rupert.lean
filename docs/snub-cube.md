@@ -7,7 +7,7 @@ every planar translation.
 
 ## Coordinates and symmetries
 
-Let [t](../SnubCube/Tribonacci.lean) be the unique root of
+Let [t](../Rupert/Tribonacci.lean) be the unique root of
 $t^3 = t^2 + t + 1$ in $[1,2]$. We use the [24 vertices](../SnubCube/Geometry.lean)
 obtained by applying the rotations of the cube to $(t,1,-t^2)$.
 This is the usual snub cube with coordinates scaled by $t$.
