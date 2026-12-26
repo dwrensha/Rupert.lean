@@ -73,7 +73,7 @@ all 13 Catalan solids. Of these 31 solids, 26 are Rupert and five have
 | Octahedron | [`Octahedron.rupert`](Rupert/Octahedron.lean) |
 | Dodecahedron | [`Dodecahedron.rupert`](Rupert/Dodecahedron.lean) |
 | Icosahedron | [`Icosahedron.rupert`](Rupert/Icosahedron.lean) |
-| Nopert #214 | [`Nopert214.rupert`](Rupert/Nopert214.lean) |
+| Candidate nopert #214 | [`CandidateNopert214.rupert`](Rupert/CandidateNopert214.lean) |
 
 ### Archimedean solids and their Catalan duals
 

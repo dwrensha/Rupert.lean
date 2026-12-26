@@ -17,7 +17,7 @@ public import Rupert.RationalShadow
    proof attempt (in the Noperthedron project) to the exact spot where
    its local certificate margins crossed zero. -/
 
-namespace Nopert214
+namespace CandidateNopert214
 
 export RationalShadow (realPoint realQuat)
 open RationalShadow
@@ -72,4 +72,4 @@ theorem rupert : IsRupert solid := by
     [(3, 7, 6), (3, 6, 5), (3, 5, 8), (3, 8, 12), (3, 12, 13), (3, 13, 14), (3, 14, 19)]
   decide +kernel
 
-end Nopert214
+end CandidateNopert214

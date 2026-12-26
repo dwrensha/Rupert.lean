@@ -2,6 +2,7 @@ module
 
 meta import Rupert.CheckAxioms
 public import Rupert.Basic
+public import Rupert.CandidateNopert214
 public import Rupert.Coordinates
 public import Rupert.Cube
 public import Rupert.Cuboctahedron
@@ -14,7 +15,6 @@ public import Rupert.Equivalences.CoordinatesVertices
 public import Rupert.Equivalences.Vertices
 public import Rupert.Icosahedron
 public import Rupert.Icosidodecahedron
-public import Rupert.Nopert214
 public import Rupert.Octahedron
 public import Rupert.PentagonalIcositetrahedron
 public import Rupert.PentakisDodecahedron
@@ -81,4 +81,4 @@ run_cmd Rupert.checkAxioms ``PentagonalIcositetrahedron.rupert
 
 -- Other examples
 run_cmd Rupert.checkAxioms ``Square.square_is_rupert
-run_cmd Rupert.checkAxioms ``Nopert214.rupert
+run_cmd Rupert.checkAxioms ``CandidateNopert214.rupert
