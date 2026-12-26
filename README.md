@@ -4,6 +4,7 @@ This project formalizes the [Rupert problem](https://en.wikipedia.org/wiki/Princ
 in [Lean](https://lean-lang.org/).
 
 For a visual introduction to the problem, see these videos:
+
 [<img src="http://img.youtube.com/vi/evKFok65t_E/maxresdefault.jpg" height="200px">](https://youtu.be/evKFok65t_E)
 [<img src="http://img.youtube.com/vi/jDTPBdxmxKw/maxresdefault.jpg" height="200px">](https://youtu.be/jDTPBdxmxKw)
 
