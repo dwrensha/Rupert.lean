@@ -48,3 +48,9 @@ info: 'Nopert214.rupert' depends on axioms: [propext, Classical.choice, Quot.sou
 -/
 #guard_msgs in
 #print axioms Nopert214.rupert
+
+/--
+info: 'affine_rupert_iff_rupert_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms affine_rupert_iff_rupert_set
