@@ -2,7 +2,7 @@
 
 This project formalizes the [Rupert problem](https://en.wikipedia.org/wiki/Prince_Rupert%27s_cube)
 in [Lean](https://lean-lang.org/),
-answering the problem for all 5 Platonic solids, all 13 Archimedean solids and all 13 Catalan solids.
+answering the problem for all 5 Platonic solids, all 13 Archimedean solids, and all 13 Catalan solids.
 Among these 31 solids, we have 26 [positive results](#positive-results) and 5 [negative results](#negative-results).
 
 For a visual introduction to the problem, see these videos:
