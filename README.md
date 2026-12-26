@@ -8,6 +8,27 @@ Roughly speaking, the problem asks:
 given two congruent copies of a convex polyhedron,
 can we cut a hole in one copy, such that the other copy fits through the hole?
 
+## Definition
+
+[`IsRupert`](Rupert/Affine.lean) applies to sets in any finite-dimensional Euclidean
+affine space. Two copies can be moved by isometries so that, when projected
+orthogonally onto a common hyperplane, the closure of one shadow lies in the
+interior of the other. `IsRupertPair` allows the two sets to differ.
+
+Each example defines `solid` as the convex hull of its vertices. In three
+dimensions, [`rupert_iff_rupert_vertices`](Rupert/Equivalences/RupertEquivRupertSet.lean)
+connects this definition to the original rotation-matrix formulation, now
+called [`IsRupertVertices`](Rupert/Basic.lean).
+
+```lean
+import Rupert
+
+example : IsRupert Cube.solid := Cube.rupert
+
+example : IsRupertVertices Cube.cube :=
+  (rupert_iff_rupert_vertices Cube.cube).mp Cube.rupert
+```
+
 ## Main Results
 |  |  |
 | ----- | ---- |

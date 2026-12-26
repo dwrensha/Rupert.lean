@@ -5,7 +5,8 @@ public import Rupert.Equivalences.Util
 @[expose] public section
 open Matrix
 
-theorem rupert'_imp_rupert {ι : Type} [Fintype ι] (v : ι → ℝ³) : IsRupert' v → IsRupert v := by
+theorem rupert'_imp_rupert {ι : Type} [Fintype ι] (v : ι → ℝ³) :
+    IsRupertVertices' v → IsRupertVertices v := by
  intro ⟨ inner_rot, inner_so3, offset, outer_rot,  outer_so3, rupert⟩
  use inner_rot, inner_so3, offset, outer_rot, outer_so3
  let raw_outer_shadow := Set.range fun i ↦ proj_xy (outer_rot.toEuclideanLin (v i))
@@ -29,7 +30,8 @@ theorem rupert'_imp_rupert {ι : Type} [Fintype ι] (v : ι → ℝ³) : IsRuper
     Convex.interior (convex_convexHull ℝ raw_outer_shadow)
  exact convexHull_min rupert interior_convex
 
-theorem rupert_imp_rupert' {ι : Type} [Fintype ι] (v : ι → ℝ³) : IsRupert v → IsRupert' v := by
+theorem rupert_imp_rupert' {ι : Type} [Fintype ι] (v : ι → ℝ³) :
+    IsRupertVertices v → IsRupertVertices' v := by
  intro ⟨ inner_rot, inner_so3, offset, outer_rot,  outer_so3, rupert⟩
  use inner_rot, inner_so3, offset, outer_rot, outer_so3
  let raw_outer_shadow := Set.range fun i ↦ proj_xy (outer_rot.toEuclideanLin (v i))
@@ -53,5 +55,6 @@ theorem rupert_imp_rupert' {ι : Type} [Fintype ι] (v : ι → ℝ³) : IsRuper
  intro x hx
  exact rupert (subset_convexHull ℝ raw_inner_shadow hx)
 
-theorem rupert_iff_rupert' {ι : Type} [Fintype ι] (v : ι → ℝ³) : IsRupert v ↔ IsRupert' v :=
+theorem rupert_iff_rupert' {ι : Type} [Fintype ι] (v : ι → ℝ³) :
+    IsRupertVertices v ↔ IsRupertVertices' v :=
   ⟨rupert_imp_rupert' v, rupert'_imp_rupert v⟩

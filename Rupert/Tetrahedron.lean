@@ -23,6 +23,8 @@ def inner_quat := realQuat inner_quatQ
 def outer_quat := realQuat outer_quatQ
 def inner_offset : ℝ² := realPoint inner_offsetQ
 
+noncomputable def solid : Set ℝ³ := convexHull ℝ (Set.range vertices)
+
 noncomputable def inner_rot := matrix_of_quat inner_quat
 noncomputable def outer_rot := matrix_of_quat outer_quat
 
@@ -30,7 +32,7 @@ lemma inner_rot_so3 : inner_rot ∈ SO3 := rotation_mem_SO3 inner_quatQ (by deci
 lemma outer_rot_so3 : outer_rot ∈ SO3 := rotation_mem_SO3 outer_quatQ (by decide +kernel)
 
 /-- All four inner vertices project strictly inside a single projected outer face. -/
-theorem rupert : IsRupert vertices := by
+theorem rupert : IsRupert solid := by
   apply rupert_of_triangles verticesQ inner_offsetQ inner_rot_so3 outer_rot_so3 [(0, 3, 1)]
   decide +kernel
 

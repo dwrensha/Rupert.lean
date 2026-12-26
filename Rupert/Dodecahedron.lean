@@ -36,6 +36,8 @@ def vertices {R : Type} [Ring R] (t : R) : Fin 20 → Fin 3 → R :=
 
 noncomputable def dodecahedron (i : Fin 20) : ℝ³ := WithLp.toLp 2 (vertices φ i)
 
+noncomputable def solid : Set ℝ³ := convexHull ℝ (Set.range dodecahedron)
+
 private lemma vertices_eval :
     dodecahedron = fun i ↦ mapPoint eval (vertices QuadraticAlgebra.omega i) := by
   funext i
@@ -44,8 +46,8 @@ private lemma vertices_eval :
 
 /- The two projections are (x, (63y + 16z)/65) and ((35x - 12z)/37, y).
    Three pairs of opposite triangles in the outer decagon cover all inner vertices. -/
-theorem rupert : IsRupert dodecahedron := by
-  rw [vertices_eval]
+theorem rupert : IsRupert solid := by
+  rw [solid, vertices_eval]
   apply rupert_of_triangles_map eval eval_pos (vertices QuadraticAlgebra.omega) 0
     (rotation_mem_SO3 ⟨8, -1, 0, 0⟩ (by decide +kernel))
     (rotation_mem_SO3 ⟨6, 0, -1, 0⟩ (by decide +kernel))

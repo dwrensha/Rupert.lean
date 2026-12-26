@@ -1,12 +1,12 @@
 module
 
-public import Rupert.Equivalences.Util
+public import Rupert.Equivalences.AffineRupertEquivRupertSet
 
 @[expose] public section
 open Matrix
 
 theorem rupert_imp_rupert_set {ι : Type} [Fintype ι] (v : ι → ℝ³) :
-    IsRupert v → IsRupertSet (convexHull ℝ (Set.range v)) := by
+    IsRupertVertices v → IsRupert3D (convexHull ℝ (Set.range v)) := by
   intro ⟨ inner_rot, inner_so3, inner_offset, outer_rot, outer_so3, rupert⟩
   use inner_rot, inner_so3, inner_offset, outer_rot, outer_so3
   intro inner_shadow outer_shadow
@@ -23,11 +23,18 @@ theorem rupert_imp_rupert_set {ι : Type} [Fintype ι] (v : ι → ℝ³) :
   exact rupert
 
 theorem rupert_set_imp_rupert {ι : Type} [Fintype ι] (v : ι → ℝ³) :
-    IsRupertSet (convexHull ℝ (Set.range v)) → IsRupert v := by
+    IsRupert3D (convexHull ℝ (Set.range v)) → IsRupertVertices v := by
   intro ⟨ inner_rot, inner_so3, inner_offset, outer_rot, outer_so3, rupert⟩
   use inner_rot, inner_so3, inner_offset, outer_rot, outer_so3
   intro _ _ _ _ ha
   exact rupert (subset_closure ha)
 
-theorem rupert_iff_rupert_set {ι : Type} [Fintype ι] (v : ι → ℝ³) : IsRupert v ↔ IsRupertSet (convexHull ℝ (Set.range v)) :=
+theorem rupert_iff_rupert_set {ι : Type} [Fintype ι] (v : ι → ℝ³) :
+    IsRupertVertices v ↔ IsRupert3D (convexHull ℝ (Set.range v)) :=
   ⟨rupert_imp_rupert_set v, rupert_set_imp_rupert v⟩
+
+/-- The affine Rupert property of a polyhedron agrees with the original
+rotation-and-projection criterion for any finite list of its generators. -/
+theorem rupert_iff_rupert_vertices {ι : Type} [Fintype ι] (v : ι → ℝ³) :
+    IsRupert (convexHull ℝ (Set.range v)) ↔ IsRupertVertices v :=
+  (affine_rupert_iff_rupert_set _).trans (rupert_iff_rupert_set v).symm

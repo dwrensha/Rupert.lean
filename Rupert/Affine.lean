@@ -4,30 +4,22 @@ public import Mathlib.Geometry.Euclidean.Projection
 
 @[expose] public section
 
-/-- The Rupert Property for a pair of subsets X, Y of an arbitrary
-    finite-dimensional real affine space P. X has the Rupert property
-    with respect to Y if there exist
-    - affine isometries transforming X and Y respectively
-    - an maximal nontrivial affine subspace Q of P
-    such that the orthogonal projection onto Q of the transformed image of X fits
-    "comfortably" within the projection onto Q of the transformed image of Y.
-
-    By "comfortably" we mean the closure of one set is a subset of the
-    interior of the other. This definition rules out trivial cases of
-    a set fitting inside itself. -/
-def IsAffineRupertPair {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
+/-- Two sets in a finite-dimensional Euclidean affine space admit a Rupert passage
+if they can be moved by affine isometries so that, after orthogonal projection
+onto a common hyperplane, the closure of the inner shadow lies in the interior
+of the outer shadow. Both topological operations take place in the hyperplane. -/
+def IsRupertPair {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [NormedAddTorsor V P] [FiniteDimensional ℝ V]
     (inner outer : Set P) : Prop :=
     ∃ (inner_isometry outer_isometry : AffineIsometry ℝ P P)
       (Q : AffineSubspace ℝ P) (_ : Nonempty Q) (_ : IsCoatom Q),
     let proj := EuclideanGeometry.orthogonalProjection Q
     let inner_shadow := (proj ∘ inner_isometry) '' inner
-    let outer_shadow: Set Q := (proj ∘ outer_isometry) '' outer
+    let outer_shadow : Set Q := (proj ∘ outer_isometry) '' outer
     closure inner_shadow ⊆ interior outer_shadow
 
-/-- The Rupert Property for a subset S of affine space P. S has the Rupert property
-    if it has the pairwise Rupert property with respect to itself. -/
-def IsAffineRupertSet  {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
+/-- A set is Rupert if it admits a Rupert passage through itself. -/
+def IsRupert {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [NormedAddTorsor V P] [FiniteDimensional ℝ V]
     (S : Set P) : Prop :=
-    IsAffineRupertPair S S
+    IsRupertPair S S

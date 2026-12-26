@@ -8,8 +8,8 @@ public import Rupert.Equivalences.Util
 /-!
 # The affine and the coordinate Rupert properties agree in `ℝ³`
 
-`IsAffineRupertPair` speaks of affine isometries of a Euclidean affine space and of the
-orthogonal projection to a hyperplane. `IsRupertPair` speaks of rotation matrices and of
+`IsRupertPair` speaks of affine isometries of a Euclidean affine space and of the
+orthogonal projection to a hyperplane. `IsRupertPair3D` speaks of rotation matrices and of
 dropping the third coordinate. The main result `affine_rupert_iff_rupert_set` says that for
 subsets of `ℝ³` the two agree.
 
@@ -189,8 +189,8 @@ theorem exists_affineIsometry_of_SO3 {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R �
 
 /-! ### The equivalence -/
 
-theorem affine_rupert_pair_imp_rupert_pair (X Y : Set ℝ³) (h : IsAffineRupertPair X Y) :
-    IsRupertPair X Y := by
+theorem affine_rupert_pair_imp_rupert_pair (X Y : Set ℝ³) (h : IsRupertPair X Y) :
+    IsRupertPair3D X Y := by
   obtain ⟨fi, fo, Q, _, hQ, hsub⟩ := h
   obtain ⟨ψ, φ, hφ⟩ := exists_shadow_chart (by simp) Q hQ
   -- In the chart, the shadow of a copy of `S` is the shadow of `S` under a rotation, translated.
@@ -227,8 +227,8 @@ theorem affine_rupert_pair_imp_rupert_pair (X Y : Set ℝ³) (h : IsAffineRupert
   rw [hi, ho, hin, hout, ← τ.image_closure, ← τ.image_interior] at h1
   exact (Set.image_subset_image_iff τ.injective).1 h1
 
-theorem rupert_pair_imp_affine_rupert_pair (X Y : Set ℝ³) (h : IsRupertPair X Y) :
-    IsAffineRupertPair X Y := by
+theorem rupert_pair_imp_affine_rupert_pair (X Y : Set ℝ³) (h : IsRupertPair3D X Y) :
+    IsRupertPair X Y := by
   obtain ⟨Ri, hRi, o, Ro, hRo, hsub⟩ := h
   obtain ⟨Q, hne, hQ⟩ := exists_hyperplane
   obtain ⟨ψ, φ, hφ⟩ := exists_shadow_chart (by simp) Q hQ
@@ -255,12 +255,12 @@ theorem rupert_pair_imp_affine_rupert_pair (X Y : Set ℝ³) (h : IsRupertPair X
   exact hsub
 
 theorem affine_rupert_pair_iff_rupert_pair (X Y : Set ℝ³) :
-    IsAffineRupertPair X Y ↔ IsRupertPair X Y :=
+    IsRupertPair X Y ↔ IsRupertPair3D X Y :=
   ⟨affine_rupert_pair_imp_rupert_pair X Y, rupert_pair_imp_affine_rupert_pair X Y⟩
 
 /-- For subsets of `ℝ³`, the affine Rupert property agrees with the coordinate one. -/
 theorem affine_rupert_iff_rupert_set (X : Set (EuclideanSpace ℝ (Fin 3))) :
-    IsAffineRupertSet X ↔ IsRupertSet X :=
+    IsRupert X ↔ IsRupert3D X :=
   affine_rupert_pair_iff_rupert_pair X X
 
 end

@@ -76,3 +76,9 @@ info: 'affine_rupert_iff_rupert_set' depends on axioms: [propext, Classical.choi
 -/
 #guard_msgs in
 #print axioms affine_rupert_iff_rupert_set
+
+/--
+info: 'rupert_iff_rupert_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms rupert_iff_rupert_vertices

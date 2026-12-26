@@ -3,6 +3,7 @@ module
 public import Rupert.Basic
 public import Rupert.Quaternion
 public import Rupert.Equivalences.RupertEquivRupertPrime
+public import Rupert.Equivalences.RupertEquivRupertSet
 
 @[expose] public section
 
@@ -109,7 +110,8 @@ theorem rupert_of_triangles_map {ι : Type} [Fintype ι] (f : K →ₐ[ℚ] ℝ)
       let (a, b, c) := t
       let p := fun j ↦ shadow outer (v j)
       triangleTest pos (p a) (p b) (p c) (offset + shadow inner (v i))) :
-    IsRupert (fun i ↦ mapPoint f (v i)) := by
+    IsRupert (convexHull ℝ (Set.range fun i ↦ mapPoint f (v i))) := by
+  apply (rupert_iff_rupert_vertices _).mpr
   apply rupert'_imp_rupert
   refine ⟨_, hi, mapPoint f offset, _, ho, ?_⟩
   rintro _ _ _ ⟨i, rfl⟩
@@ -131,7 +133,7 @@ theorem rupert_of_triangles {ι : Type} [Fintype ι] (v : ι → Fin 3 → ℚ)
       let (a, b, c) := t
       let p := fun j ↦ shadow outer (v j)
       insideTriangle (p a) (p b) (p c) (offset + shadow inner (v i))) :
-    IsRupert (fun i ↦ realPoint (v i)) := by
+    IsRupert (convexHull ℝ (Set.range fun i ↦ realPoint (v i))) := by
   exact rupert_of_triangles_map (Algebra.ofId ℚ ℝ) (pos := (0 < ·))
     (fun _ hx ↦ Rat.cast_pos.mpr hx) v offset hi ho triangles h
 

@@ -44,4 +44,6 @@ noncomputable def snub_cube : Fin 24 → ℝ³ :=
     !₂[     trib,  1/trib,      1]
   ]
 
-proof_wanted rupert : ¬ IsRupert snub_cube
+noncomputable def solid : Set ℝ³ := convexHull ℝ (Set.range snub_cube)
+
+proof_wanted rupert : ¬ IsRupert solid
