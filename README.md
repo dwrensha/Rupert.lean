@@ -1,12 +1,18 @@
 # Rupert.lean
 
 This project formalizes the [Rupert problem](https://en.wikipedia.org/wiki/Prince_Rupert%27s_cube)
-in [Lean](https://lean-lang.org/). Given two congruent copies of a convex
-polyhedron, can we cut a hole in one copy that the other fits through?
+in [Lean](https://lean-lang.org/).
 
-## Definition
+For a visual introduction to the problem, see these videos:
+[<img src="http://img.youtube.com/vi/evKFok65t_E/maxresdefault.jpg" height="200px">](https://youtu.be/evKFok65t_E)
+[<img src="http://img.youtube.com/vi/jDTPBdxmxKw/maxresdefault.jpg" height="200px">](https://youtu.be/jDTPBdxmxKw)
 
-[`IsRupert`](Rupert/Basic.lean) applies to sets in any finite-dimensional Euclidean
+
+
+## Main Definitions
+
+[`IsRupert`](Rupert/Basic.lean) defines a general version of the Rupert property that
+applies to sets in any finite-dimensional Euclidean
 affine space. Two copies can be moved by isometries so that, when projected
 orthogonally onto a common hyperplane, the closure of one shadow lies in the
 interior of the other. `IsRupertPair` allows the two sets to differ.
@@ -256,14 +262,3 @@ That step relies on the Lean compiler and runtime.
 This project gives kernel-only proofs for all five solids. The
 certificates are embedded in the Lean sources, and Lean’s kernel checks
 the certificate computations as part of each proof.
-
-## Videos
-
-This video explains the proof for the triakis tetrahedron.
-
-[<img src="http://img.youtube.com/vi/jDTPBdxmxKw/maxresdefault.jpg" height="300px">](https://youtu.be/jDTPBdxmxKw)
-
-Known solutions for Platonic, Catalan, and Archimedean solids are
-visualized in this video.
-
-[<img src="http://img.youtube.com/vi/evKFok65t_E/maxresdefault.jpg" height="300px">](https://youtu.be/evKFok65t_E)
