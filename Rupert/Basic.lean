@@ -7,7 +7,16 @@ public import Mathlib.Geometry.Euclidean.Projection
 /-- Two sets in a finite-dimensional Euclidean affine space admit a Rupert passage
 if they can be moved by affine isometries so that, after orthogonal projection
 onto a common hyperplane, the closure of the inner shadow lies in the interior
-of the outer shadow. Both topological operations take place in the hyperplane. -/
+of the outer shadow. Both topological operations take place in the hyperplane.
+
+The isometries are not required to preserve orientation, although a rigid motion
+of a physical body does. This makes no difference. The reflection in the hyperplane `Q`
+reverses orientation and leaves the projection onto `Q` unchanged, so every shadow
+cast by an orientation-reversing isometry is also cast by an orientation-preserving
+one. In particular a chiral solid and its mirror image cast the same shadows.
+`rupert_pair_oriented_iff_rupert_pair` proves this in every dimension, and for `ℝ³`
+`affine_rupert_pair_iff_rupert_pair` shows that this definition agrees with the one
+that uses rotations in `SO3`. -/
 def IsRupertPair {P : Type*} {V : Type*} [MetricSpace P] [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [NormedAddTorsor V P] [FiniteDimensional ℝ V]
     (inner outer : Set P) : Prop :=

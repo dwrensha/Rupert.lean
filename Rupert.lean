@@ -5,6 +5,7 @@ public import Rupert.Basic
 public import Rupert.Coordinates
 public import Rupert.Equivalences.AffineCoordinates
 public import Rupert.Equivalences.CoordinatesVertices
+public import Rupert.Equivalences.Orientation
 public import Rupert.Equivalences.Vertices
 public import Rupert.QuadraticShadow
 public import Rupert.Quaternion
@@ -43,6 +44,7 @@ public import Rupert.VertexOrbits
 public import Rupert.Vertices
 
 -- Equivalences
+run_cmd Rupert.checkAxioms ``rupert_oriented_iff_rupert
 run_cmd Rupert.checkAxioms ``affine_rupert_iff_rupert_set
 run_cmd Rupert.checkAxioms ``rupert_iff_rupert_vertices
 run_cmd Rupert.checkAxioms ``rupert_iff_rupert_finset

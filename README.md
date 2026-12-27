@@ -41,6 +41,10 @@ formulates it in terms of finite sets of vertices.
 
 The [equivalence theorems](Rupert/Equivalences/) show that all these definitions agree.
 
+`IsRupert` allows any affine isometries, including those that reverse orientation.
+[`rupert_oriented_iff_rupert`](Rupert/Equivalences/Orientation.lean) shows that, in every
+dimension, requiring them to preserve orientation gives the same property.
+
 ## Positive results
 
 [Rupert/Solids](Rupert/Solids) contains one file per positive example.
